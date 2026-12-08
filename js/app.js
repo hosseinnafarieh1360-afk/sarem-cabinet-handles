@@ -1,0 +1,855 @@
+// SAREM CO. — Multi-Page Corporate & Real-Photos-Only Catalog Controller
+
+(function () {
+  const STORAGE_LANG = "sarem_lang";
+  const pageType = document.body.dataset.page || "home";
+  const root = document.body.dataset.root || ".";
+  const detailCode = document.body.dataset.product || "";
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialCat = urlParams.get("cat") || "all";
+
+  const state = {
+    lang: localStorage.getItem(STORAGE_LANG) === "en" ? "en" : "fa",
+    heroModel: "S401",
+    heroColor: "Golden",
+    activeCategory: initialCat,
+    searchQuery: "",
+    cardColors: {},
+    detailColor: null
+  };
+
+  window.SAREM_PRODUCTS.forEach((p) => {
+    const pdfList = (window.SAREM_PDF_PHOTOS && window.SAREM_PDF_PHOTOS[p.code]) || [];
+    if (pdfList.length > 0) {
+      state.cardColors[p.code] = pdfList[0].colorKey;
+    } else {
+      state.cardColors[p.code] = p.colors.includes("Golden") ? "Golden" : p.colors[0];
+    }
+  });
+
+  if (detailCode) {
+    const dp = window.SAREM_PRODUCTS.find((p) => p.code === detailCode);
+    if (dp) {
+      const pdfList = (window.SAREM_PDF_PHOTOS && window.SAREM_PDF_PHOTOS[dp.code]) || [];
+      state.detailColor = pdfList.length > 0 ? pdfList[0].colorKey : dp.colors.includes("Golden") ? "Golden" : dp.colors[0];
+    }
+  }
+
+  function assetUrl(relPath) {
+    if (!relPath) return "";
+    if (root === ".") return relPath;
+    return `${root}/${relPath}`;
+  }
+
+  function productPageUrl(code) {
+    const slug = code.toLowerCase();
+    if (pageType === "products") return `${slug}/index.html`;
+    if (pageType === "product-detail") return `../${slug}/index.html`;
+    return `${root}/products/${slug}/index.html`;
+  }
+
+  function t(path) {
+    const dict = window.SAREM_I18N[state.lang];
+    return path.split(".").reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : path), dict);
+  }
+
+  function getColorLabel(colorKey) {
+    if (!colorKey) return state.lang === "fa" ? "نمای اصلی محصول" : "Main Product View";
+    const c = window.SAREM_COLORS[colorKey];
+    return c ? c[state.lang] : colorKey;
+  }
+
+  function getPhotosForProduct(code) {
+    return (window.SAREM_PDF_PHOTOS && window.SAREM_PDF_PHOTOS[code]) || [];
+  }
+
+  function findRealPhoto(code, colorKey) {
+    const list = getPhotosForProduct(code);
+    if (list.length === 0) return null;
+    return list.find((item) => item.colorKey === colorKey) || list[0];
+  }
+
+  function renderVisualForColor(code, colorKey, eager = false) {
+    const p = window.SAREM_PRODUCTS.find((item) => item.code === code);
+    const photo = findRealPhoto(code, colorKey);
+    if (photo) {
+      const alt = p ? `${p.name[state.lang]} - ${getColorLabel(photo.colorKey)}` : `${code} ${photo.colorKey}`;
+      const imgAttrs = eager
+        ? 'loading="eager" fetchpriority="high" decoding="sync"'
+        : 'loading="lazy" decoding="async"';
+      return `<img src="${assetUrl(photo.src)}" alt="${alt}" class="real-pdf-photo" ${imgAttrs} />`;
+    }
+    const pendingTitle = state.lang === "fa" ? `مدل ${code}` : `Model ${code}`;
+    const pendingDesc =
+      state.lang === "fa"
+        ? "تصویر استودیویی در انتظار بارگذاری"
+        : "Approved studio photo pending";
+    return `
+      <div class="brand-pending-vitrine">
+        <img src="${assetUrl("assets/brand/sarem-logo-tagline.webp")}" alt="لوگوی گروه صنعتی صارم SAREM - ${pendingTitle}" loading="lazy" decoding="async" />
+        <strong>${pendingTitle}</strong>
+        <span>${pendingDesc}</span>
+      </div>
+    `;
+  }
+
+  function buildWhatsappUrl(code, colorKey) {
+    const phone = window.SAREM_COMPANY.whatsappPrimary;
+    let msg;
+    if (code) {
+      const colorName = getColorLabel(colorKey);
+      msg =
+        state.lang === "fa"
+          ? `سلام وقت بخیر، از سایت گروه صنعتی صارم برای استعلام قیمت دستگیره مدل ${code} (${colorName}) پیام می‌دهم.`
+          : `Hello SAREM Sales Team, I would like to inquire about wholesale pricing for model ${code} (${colorName}).`;
+    } else {
+      msg =
+        state.lang === "fa"
+          ? "سلام وقت بخیر، از وب‌سایت گروه صنعتی صارم برای استعلام قیمت عمده و معرفی نمایندگی پیام می‌دهم."
+          : "Hello SAREM Sales Team, I would like to inquire about wholesale pricing and authorized dealers.";
+    }
+    return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+  }
+
+  function applyLanguage() {
+    const isFa = state.lang === "fa";
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = isFa ? "rtl" : "ltr";
+
+    if (pageType === "home") document.title = t("home.pageTitle");
+    else if (pageType === "products") document.title = t("catalog.pageTitle");
+    else if (pageType === "agents") document.title = t("agents.pageTitle");
+    else if (pageType === "about") document.title = t("about.pageTitle");
+    else if (pageType === "contact") document.title = t("contact.pageTitle");
+    else if (pageType === "product-detail" && detailCode) {
+      const p = window.SAREM_PRODUCTS.find((item) => item.code === detailCode);
+      if (p) {
+        document.title =
+          state.lang === "fa"
+            ? `${p.name.fa} | سایزها، رنگ‌بندی و مشخصات | گروه صنعتی صارم`
+            : `${p.name.en} | Specs, Sizes & Finish Gallery | SAREM CO.`;
+      }
+    }
+
+    document.querySelectorAll(".lang-pill").forEach((el) => {
+      el.classList.toggle("active", el.dataset.lang === state.lang);
+    });
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const val = t(key);
+      if (typeof val === "string") {
+        el.textContent = val;
+      }
+    });
+
+    const searchInput = document.getElementById("catalogSearch");
+    if (searchInput) {
+      searchInput.placeholder = t("catalog.searchPlaceholder");
+    }
+
+    if (pageType === "home") renderHomePage();
+    if (pageType === "products") renderProductsPage();
+    if (pageType === "product-detail") renderProductDetailPage();
+    if (pageType === "agents") renderAgentsPage();
+    if (pageType === "about") renderAboutPage();
+    if (pageType === "contact") renderContactPage();
+    syncMobileMenuContent();
+  }
+
+  function renderProductCardHtml(p) {
+    const activeColor = state.cardColors[p.code] || p.colors[0];
+    const photos = getPhotosForProduct(p.code);
+    const badgeLabel =
+      photos.length > 0
+        ? state.lang === "fa"
+          ? `${photos.length} عکس واقعی`
+          : `${photos.length} real photos`
+        : state.lang === "fa"
+          ? `${p.colors.length} رنگ`
+          : `${p.colors.length} finishes`;
+    const href = productPageUrl(p.code);
+
+    const swatchesHtml = p.colors
+      .map((colorKey) => {
+        const c = window.SAREM_COLORS[colorKey];
+        const isActive = colorKey === activeColor ? "active" : "";
+        return `
+          <button
+            type="button"
+            class="swatch-btn ${isActive}"
+            style="background: ${c.swatch};"
+            title="${getColorLabel(colorKey)}"
+            aria-label="${p.code} ${getColorLabel(colorKey)}"
+            data-card-code="${p.code}"
+            data-swatch-color="${colorKey}"
+          ></button>
+        `;
+      })
+      .join("");
+
+    const sizesHtml = p.sizes.map((s) => `<span class="size-pill">${s}</span>`).join("");
+
+    return `
+      <article class="product-card" id="product-${p.code}" data-code="${p.code}">
+        <a href="${href}" class="card-stage">
+          <div class="card-stage-top">
+            <span class="card-code">CODE ${p.code}</span>
+            <span class="card-photo-count">${badgeLabel}</span>
+          </div>
+          <div class="card-img-box" id="card-svg-box-${p.code}">
+            ${renderVisualForColor(p.code, activeColor)}
+          </div>
+        </a>
+
+        <div class="card-body">
+          <div>
+            <span class="card-tag">${p.shortTag[state.lang]}</span>
+            <h3 class="card-title"><a href="${href}">${p.name[state.lang]}</a></h3>
+            <p class="card-desc">${p.desc[state.lang]}</p>
+          </div>
+
+          <div class="card-swatches-row">
+            <div class="card-swatch-header">
+              <span>${t("catalog.colorsLabel")}</span>
+              <span class="card-active-color" id="color-label-${p.code}">${getColorLabel(activeColor)}</span>
+            </div>
+            <div class="card-swatches">
+              ${swatchesHtml}
+            </div>
+          </div>
+
+          <div class="card-sizes">
+            ${sizesHtml}
+          </div>
+
+          <div class="card-actions">
+            <a href="${href}" class="btn-card">
+              ${t("catalog.viewDetails")}
+            </a>
+            <button type="button" class="btn-card btn-card--gold" data-open-inquiry="${p.code}">
+              ${t("catalog.inquiryAction")}
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderHomePage() {
+    renderHeroShowcase();
+
+    const catsGrid = document.getElementById("homeCatsGrid");
+    if (catsGrid) {
+      const cats = window.SAREM_I18N[state.lang].catalog.categories;
+      catsGrid.innerHTML = Object.keys(cats)
+        .map((key) => {
+          const count = window.SAREM_PRODUCTS.filter((p) => p.category === key).length;
+          const countTxt = state.lang === "fa" ? `${count} مدل تولیدی` : `${count} models`;
+          return `
+            <a href="products/index.html?cat=${key}" class="home-cat-card">
+              <strong>${cats[key]}</strong>
+              <span>${countTxt}</span>
+            </a>
+          `;
+        })
+        .join("");
+    }
+
+    const featuredGrid = document.getElementById("homeFeaturedGrid");
+    if (featuredGrid) {
+      const featuredCodes = ["S401", "S501", "S901", "S704", "S1001", "S1002"];
+      const featured = featuredCodes
+        .map((c) => window.SAREM_PRODUCTS.find((p) => p.code === c))
+        .filter(Boolean);
+      featuredGrid.innerHTML = featured.map(renderProductCardHtml).join("");
+    }
+
+    renderFaqList();
+  }
+
+  function renderHeroShowcase() {
+    const svgBox = document.getElementById("heroSvgStage");
+    const capEl = document.getElementById("heroShowcaseCaption");
+    const swatchesEl = document.getElementById("heroSwatchesRow");
+    if (!svgBox || !capEl) return;
+
+    const p = window.SAREM_PRODUCTS.find((item) => item.code === state.heroModel) || window.SAREM_PRODUCTS[2];
+    const photos = getPhotosForProduct(p.code);
+    if (photos.length > 0 && !photos.some((ph) => ph.colorKey === state.heroColor)) {
+      state.heroColor = photos[0].colorKey;
+    }
+
+    svgBox.innerHTML = renderVisualForColor(p.code, state.heroColor, true);
+    capEl.textContent = `${p.name[state.lang]} — ${getColorLabel(state.heroColor)}`;
+
+    document.querySelectorAll("#heroModelTabs .model-tab").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.model === p.code);
+    });
+
+    if (swatchesEl) {
+      const photoKeys = photos
+        .map((ph) => ph.colorKey)
+        .filter((k) => k && window.SAREM_COLORS[k]);
+      const rawKeys = photoKeys.length > 0 ? photoKeys : p.colors;
+      const swatchKeys = [...new Set(rawKeys)].filter((k) => k && window.SAREM_COLORS[k]);
+      swatchesEl.innerHTML = swatchKeys
+        .map((colorKey) => {
+          const c = window.SAREM_COLORS[colorKey];
+          const active = colorKey === state.heroColor ? "active" : "";
+          return `
+            <button type="button" class="modal-color-pill ${active}" data-hero-color="${colorKey}">
+              <span class="swatch-dot" style="background: ${c.swatch};"></span>
+              <span>${getColorLabel(colorKey)}</span>
+            </button>
+          `;
+        })
+        .join("");
+    }
+  }
+
+  function renderProductsPage() {
+    renderCategoryTabs();
+    renderCatalogGrid();
+  }
+
+  function renderCategoryTabs() {
+    const tabsEl = document.getElementById("categoryTabs");
+    if (!tabsEl) return;
+    const cats = window.SAREM_I18N[state.lang].catalog.categories;
+    const allItems = [
+      { key: "all", label: t("catalog.allCategories"), count: window.SAREM_PRODUCTS.length },
+      ...Object.keys(cats).map((key) => ({
+        key,
+        label: cats[key],
+        count: window.SAREM_PRODUCTS.filter((p) => p.category === key).length
+      }))
+    ];
+
+    tabsEl.innerHTML = allItems
+      .map(
+        (cat) => `
+        <button type="button" class="cat-tab ${state.activeCategory === cat.key ? "active" : ""}" data-category="${cat.key}" role="tab">
+          <span>${cat.label}</span>
+          <span class="cat-count">(${cat.count})</span>
+        </button>
+      `
+      )
+      .join("");
+  }
+
+  function renderCatalogGrid() {
+    const grid = document.getElementById("productsGrid");
+    if (!grid) return;
+    const emptyState = document.getElementById("emptyState");
+    const countNum = document.getElementById("resultsCountNum");
+
+    const q = state.searchQuery.trim().toLowerCase();
+    const list = window.SAREM_PRODUCTS.filter((p) => {
+      if (state.activeCategory !== "all" && p.category !== state.activeCategory) return false;
+      if (q) {
+        const hay = [p.code, p.name.fa, p.name.en, p.shortTag.fa, p.shortTag.en, p.desc.fa, p.desc.en, ...p.sizes, ...p.colors]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (countNum) countNum.textContent = list.length;
+
+    if (list.length === 0) {
+      grid.innerHTML = "";
+      if (emptyState) emptyState.classList.remove("hidden");
+      return;
+    }
+
+    if (emptyState) emptyState.classList.add("hidden");
+    grid.innerHTML = list.map(renderProductCardHtml).join("");
+  }
+
+  function renderProductDetailPage() {
+    const p = window.SAREM_PRODUCTS.find((item) => item.code === detailCode);
+    if (!p) return;
+
+    const bcHome = document.getElementById("bcHome");
+    const bcProducts = document.getElementById("bcProducts");
+    const bcCurrent = document.getElementById("bcCurrent");
+    if (bcHome) bcHome.textContent = t("productDetail.breadcrumbHome");
+    if (bcProducts) bcProducts.textContent = t("productDetail.breadcrumbProducts");
+    if (bcCurrent) bcCurrent.textContent = `${p.code} — ${p.shortTag[state.lang]}`;
+
+    const mainStage = document.getElementById("detailMainSvg");
+    const captionEl = document.getElementById("detailActiveCaption");
+    if (mainStage) {
+      mainStage.innerHTML = renderVisualForColor(p.code, state.detailColor, true);
+    }
+    if (captionEl) {
+      captionEl.textContent = getColorLabel(state.detailColor);
+    }
+
+    // Gallery Grid: show ONLY real approved photos for this product (zero graphic handle illustrations)
+    const galleryGrid = document.getElementById("detailGalleryGrid");
+    const photos = getPhotosForProduct(p.code);
+    if (galleryGrid) {
+      if (photos.length > 0) {
+        galleryGrid.innerHTML = photos
+          .map((ph) => {
+            const activeClass = ph.colorKey === state.detailColor ? "active" : "";
+            const cap = state.lang === "fa" ? ph.labelFa : ph.labelEn;
+            return `
+              <button type="button" class="gallery-thumb-card ${activeClass}" data-detail-color="${ph.colorKey}">
+                <div class="gallery-thumb-svg">
+                  <img src="${assetUrl(ph.src)}" alt="${p.name[state.lang]} - ${cap}" class="real-pdf-photo" loading="lazy" decoding="async" />
+                </div>
+                <span class="gallery-thumb-caption">${cap}</span>
+              </button>
+            `;
+          })
+          .join("");
+      } else {
+        const noPhotoMsg =
+          state.lang === "fa"
+            ? "تصاویر واقعی این مدل پس از تأیید نهایی شرکت در این بخش قرار می‌گیرند. برای دریافت تصویر کاتالوگ از واحد فروش استعلام بگیرید."
+            : "Approved studio photos for this model will be added here soon. Contact our sales team for the official catalog sheet.";
+        galleryGrid.innerHTML = `<p style="margin:0; font-size:0.86rem; color:var(--text-secondary); grid-column:1/-1;">${noPhotoMsg}</p>`;
+      }
+    }
+
+    const catPill = document.getElementById("detailCategoryPill");
+    const titleEl = document.getElementById("detailTitle");
+    const descEl = document.getElementById("detailDesc");
+    if (catPill) catPill.textContent = t(`catalog.categories.${p.category}`);
+    if (titleEl) titleEl.textContent = p.name[state.lang];
+    if (descEl) descEl.textContent = p.desc[state.lang];
+
+    const specCatVal = document.getElementById("specCategoryVal");
+    const specSizesVal = document.getElementById("specSizesVal");
+    const specMatVal = document.getElementById("specMaterialVal");
+    const specColorsVal = document.getElementById("specColorsCountVal");
+    if (specCatVal) specCatVal.textContent = t(`catalog.categories.${p.category}`);
+    if (specSizesVal) {
+      const sep = state.lang === "fa" ? " ، " : ", ";
+      specSizesVal.innerHTML = p.sizes
+        .map((s) => `<bdi dir="auto" class="spec-size-token">${s}</bdi>`)
+        .join(sep);
+    }
+    if (specMatVal) specMatVal.textContent = t(`catalog.materials.${p.material}`);
+    if (specColorsVal) {
+      specColorsVal.textContent =
+        state.lang === "fa" ? `${p.colors.length} رنگ رسمی` : `${p.colors.length} official finishes`;
+    }
+
+    const colorsWrap = document.getElementById("detailColorsGrid");
+    if (colorsWrap) {
+      colorsWrap.innerHTML = p.colors
+        .map((colorKey) => {
+          const c = window.SAREM_COLORS[colorKey];
+          const active = colorKey === state.detailColor ? "active" : "";
+          return `
+            <button type="button" class="modal-color-pill ${active}" data-detail-color="${colorKey}">
+              <span class="swatch-dot" style="background: ${c.swatch};"></span>
+              <span>${getColorLabel(colorKey)}</span>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    const waBtn = document.getElementById("detailWhatsappBtn");
+    if (waBtn) waBtn.href = buildWhatsappUrl(p.code, state.detailColor);
+
+    const relatedGrid = document.getElementById("relatedProductsGrid");
+    if (relatedGrid) {
+      const related = window.SAREM_PRODUCTS.filter((item) => item.category === p.category && item.code !== p.code).slice(0, 3);
+      relatedGrid.innerHTML = related.map(renderProductCardHtml).join("");
+    }
+  }
+
+  function renderAgentsPage() {
+    const cardsGrid = document.getElementById("dealersCardsGrid");
+    if (!cardsGrid) return;
+    const faCards = [
+      {
+        badge: "دفتر مرکزی پخش و هماهنگی",
+        title: "دفتر مرکزی فروش صارم — تهران",
+        address: "تهران، بزرگراه جلال آل‌احمد، محدوده شهرک آزمایش",
+        managers: "مدیریت و هماهنگی فروش: آقای اکبری و آقای اسماعیلی",
+        note: "معرفی نزدیک‌ترین نمایندگی فعال در استان شما، ثبت سفارش عمده همکاران و هماهنگی ارسال بار به سراسر کشور."
+      },
+      {
+        badge: "شبکه نمایندگی‌های استانی",
+        title: "عاملان پخش و نمایندگی‌های مجاز (از جمله صارم یراق)",
+        address: "پوشش سراسری در تهران و مراکز استان‌های ایران",
+        managers: "تأمین ویژه بنکداران، فروشندگان یراق‌آلات و کارگاه‌های کابینت‌سازی",
+        note: "برای دریافت آدرس و شماره تماس دقیق نمایندگی رسمی صارم در شهر یا استان خود، از طریق تماس، واتساپ یا تلگرام با واحد فروش در ارتباط باشید."
+      },
+      {
+        badge: "همکاری و اعطای نمایندگی",
+        title: "درخواست اخذ نمایندگی فروش صارم",
+        address: "ویژه پخش‌کنندگان معتبر یراق‌آلات کابینت در سراسر کشور",
+        managers: "شرایط همکاری عمده و تأمین مستمر سبد کامل ۳۱ مدل صارم",
+        note: "مجموعه‌های فعال در زمینه توزیع یراق‌آلات دکوراسیون می‌توانند جهت بررسی شرایط اخذ نمایندگی با دپارتمان فروش تماس بگیرند."
+      }
+    ];
+    const enCards = [
+      {
+        badge: "Central Distribution Hub",
+        title: "SAREM Central Sales Office — Tehran",
+        address: "Jalal Al-Ahmad Hwy, Shahrak-e Azmayesh, Tehran",
+        managers: "Sales Coordination: Mr. Akbari & Mr. Esmaeili",
+        note: "Locate your nearest provincial dealer, coordinate bulk orders, and arrange nationwide freight dispatch."
+      },
+      {
+        badge: "Provincial Dealers",
+        title: "Authorized Distributors (Including Sarem Yaragh)",
+        address: "Serving Tehran and major provinces across Iran",
+        managers: "Dedicated supply for hardware wholesalers and cabinetry workshops",
+        note: "Contact our sales department via Phone, WhatsApp, or Telegram to receive exact local dealer contact details."
+      },
+      {
+        badge: "Dealer Partnership",
+        title: "Apply for Authorized Dealership",
+        address: "Open to established cabinet hardware distributors nationwide",
+        managers: "Full 31-model product line support & wholesale terms",
+        note: "Established hardware distributors interested in representing SAREM in their province can reach out directly."
+      }
+    ];
+    const list = state.lang === "fa" ? faCards : enCards;
+    cardsGrid.innerHTML = list
+      .map(
+        (c) => `
+        <article class="dealer-card">
+          <span class="dealer-badge">${c.badge}</span>
+          <h3>${c.title}</h3>
+          <p class="dealer-address">${c.address}</p>
+          <p class="dealer-managers">${c.managers}</p>
+          <p class="dealer-note">${c.note}</p>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  function renderAboutPage() {
+    const pillarsGrid = document.getElementById("pillarsGrid");
+    if (pillarsGrid) {
+      pillarsGrid.innerHTML = window.SAREM_I18N[state.lang].about.pillars
+        .map(
+          (item) => `
+          <article class="pillar-card">
+            <span class="pillar-num gold-gradient-text">${item.num}</span>
+            <h3>${item.title}</h3>
+            <p>${item.text}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    const craftGrid = document.getElementById("craftGrid");
+    if (craftGrid) {
+      craftGrid.innerHTML = window.SAREM_I18N[state.lang].about.craftCards
+        .map(
+          (c) => `
+          <article class="craft-card">
+            <span class="craft-badge">${c.badge}</span>
+            <h3>${c.title}</h3>
+            <p>${c.text}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    const strip = document.getElementById("paletteStrip");
+    if (strip) {
+      strip.innerHTML = Object.keys(window.SAREM_COLORS)
+        .map((key) => {
+          const c = window.SAREM_COLORS[key];
+          return `
+            <div class="palette-chip">
+              <span class="palette-chip-swatch" style="background: ${c.swatch};"></span>
+              <span class="palette-chip-name">${c[state.lang]}</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+  }
+
+  function renderContactPage() {
+    const info = window.SAREM_COMPANY;
+    const fac = document.getElementById("factoryAddressText");
+    const off = document.getElementById("officeAddressText");
+    if (fac) fac.textContent = info.factory[state.lang];
+    if (off) off.textContent = info.office[state.lang];
+
+    const phonesList = document.getElementById("phonesList");
+    if (phonesList) {
+      phonesList.innerHTML = info.salesContacts
+        .map(
+          (c) => `
+          <a href="tel:${c.number}" class="phone-box">
+            <span>${state.lang === "fa" ? c.labelFa : c.labelEn}</span>
+            <strong>${state.lang === "fa" ? c.displayFa : c.displayEn}</strong>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    renderFaqList();
+  }
+
+  function renderFaqList() {
+    const list = document.getElementById("faqList");
+    if (!list) return;
+    const items = window.SAREM_I18N[state.lang].faq.items;
+    list.innerHTML = items
+      .map(
+        (item, idx) => `
+        <details class="faq-item" ${idx === 0 ? "open" : ""}>
+          <summary>${item.q}</summary>
+          <p>${item.a}</p>
+        </details>
+      `
+      )
+      .join("");
+  }
+
+  function setMobileNavOpen(isOpen) {
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileNav = document.getElementById("mobileNav");
+    if (!mobileMenuBtn || !mobileNav) return;
+    mobileNav.classList.toggle("open", isOpen);
+    mobileMenuBtn.classList.toggle("is-open", isOpen);
+    mobileMenuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  }
+
+  function syncMobileMenuContent() {
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileNav = document.getElementById("mobileNav");
+    if (!mobileNav) return;
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.setAttribute("aria-label", state.lang === "fa" ? "باز و بسته کردن منو" : "Toggle navigation menu");
+    }
+
+    const activeKeyMap = {
+      home: "nav.home",
+      products: "nav.products",
+      "product-detail": "nav.products",
+      agents: "nav.agents",
+      about: "nav.about",
+      contact: "nav.contact"
+    };
+    const activeI18n = activeKeyMap[pageType] || "nav.home";
+    mobileNav.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("data-i18n") === activeI18n);
+    });
+
+    let footerBox = mobileNav.querySelector(".mobile-nav-footer");
+    if (!footerBox) {
+      footerBox = document.createElement("div");
+      footerBox.className = "mobile-nav-footer";
+      mobileNav.appendChild(footerBox);
+    }
+
+    const inquiryLabel = t("nav.inquiryBtn");
+    const waLabel = state.lang === "fa" ? "واتساپ فروش" : "WhatsApp Sales";
+    const tgLabel = state.lang === "fa" ? "تلگرام صارم" : "Telegram";
+    footerBox.innerHTML = `
+      <button type="button" class="btn btn-gold mobile-nav-inquiry" id="mobileNavInquiryBtn">
+        ${inquiryLabel}
+      </button>
+      <div class="mobile-nav-socials">
+        <a href="${buildWhatsappUrl(detailCode || null, state.detailColor)}" target="_blank" rel="noopener noreferrer" class="mobile-social-chip mobile-social-chip--wa">${waLabel}</a>
+        <a href="https://t.me/dastgire_sarem" target="_blank" rel="noopener noreferrer" class="mobile-social-chip">${tgLabel}</a>
+      </div>
+    `;
+  }
+
+  function openInquiryModal(code = null) {
+    setMobileNavOpen(false);
+    const modal = document.getElementById("inquiryModal");
+    if (!modal) return;
+    const p = code ? window.SAREM_PRODUCTS.find((item) => item.code === code) : null;
+    const colorKey = p ? state.cardColors[p.code] || p.colors[0] : null;
+    const waLink = document.getElementById("globalWhatsappLink");
+    if (waLink) waLink.href = buildWhatsappUrl(code, colorKey);
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeInquiryModal() {
+    const modal = document.getElementById("inquiryModal");
+    if (!modal) return;
+    modal.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  function bindEvents() {
+    const langBtn = document.getElementById("langToggle");
+    if (langBtn) {
+      langBtn.addEventListener("click", () => {
+        state.lang = state.lang === "fa" ? "en" : "fa";
+        localStorage.setItem(STORAGE_LANG, state.lang);
+        applyLanguage();
+      });
+    }
+
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileNav = document.getElementById("mobileNav");
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !mobileNav.classList.contains("open");
+        setMobileNavOpen(willOpen);
+      });
+      mobileNav.addEventListener("click", (e) => {
+        if (e.target.closest(".mobile-nav-link")) {
+          setMobileNavOpen(false);
+          return;
+        }
+        if (e.target.closest("#mobileNavInquiryBtn")) {
+          openInquiryModal(detailCode || null);
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (mobileNav.classList.contains("open") && !e.target.closest("#siteHeader")) {
+          setMobileNavOpen(false);
+        }
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 1080 && mobileNav.classList.contains("open")) {
+          setMobileNavOpen(false);
+        }
+      });
+    }
+
+    const heroModelTabs = document.getElementById("heroModelTabs");
+    if (heroModelTabs) {
+      heroModelTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".model-tab");
+        if (!btn) return;
+        state.heroModel = btn.dataset.model;
+        renderHeroShowcase();
+      });
+    }
+
+    const openGlobalBtn = document.getElementById("openGlobalInquiryBtn");
+    if (openGlobalBtn) openGlobalBtn.addEventListener("click", () => openInquiryModal());
+
+    const inquiryCloseBtn = document.getElementById("inquiryCloseBtn");
+    if (inquiryCloseBtn) inquiryCloseBtn.addEventListener("click", closeInquiryModal);
+
+    const inquiryModal = document.getElementById("inquiryModal");
+    if (inquiryModal) {
+      inquiryModal.addEventListener("click", (e) => {
+        if (e.target.id === "inquiryModal") closeInquiryModal();
+      });
+    }
+
+    const categoryTabs = document.getElementById("categoryTabs");
+    if (categoryTabs) {
+      categoryTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".cat-tab");
+        if (!btn) return;
+        state.activeCategory = btn.dataset.category;
+        renderCategoryTabs();
+        renderCatalogGrid();
+      });
+    }
+
+    const searchInput = document.getElementById("catalogSearch");
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderCatalogGrid();
+      });
+    }
+
+    const resetBtn = document.getElementById("resetFiltersBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        state.activeCategory = "all";
+        state.searchQuery = "";
+        if (searchInput) searchInput.value = "";
+        renderCategoryTabs();
+        renderCatalogGrid();
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      const heroColorBtn = e.target.closest("[data-hero-color]");
+      if (heroColorBtn) {
+        state.heroColor = heroColorBtn.dataset.heroColor;
+        renderHeroShowcase();
+        return;
+      }
+
+      const swatchBtn = e.target.closest("[data-swatch-color]");
+      if (swatchBtn) {
+        const code = swatchBtn.dataset.cardCode;
+        const color = swatchBtn.dataset.swatchColor;
+        state.cardColors[code] = color;
+
+        const card = swatchBtn.closest(".product-card");
+        if (card) {
+          card.querySelectorAll(".swatch-btn").forEach((b) => {
+            b.classList.toggle("active", b.dataset.swatchColor === color);
+          });
+          const svgBox = card.querySelector(`#card-svg-box-${code}`);
+          if (svgBox) {
+            svgBox.innerHTML = renderVisualForColor(code, color);
+          }
+          const lbl = card.querySelector(".card-active-color");
+          if (lbl) lbl.textContent = getColorLabel(color);
+        }
+        return;
+      }
+
+      const inquiryBtn = e.target.closest("[data-open-inquiry]");
+      if (inquiryBtn) {
+        openInquiryModal(inquiryBtn.dataset.openInquiry);
+        return;
+      }
+
+      const detailColorBtn = e.target.closest("[data-detail-color]");
+      if (detailColorBtn) {
+        state.detailColor = detailColorBtn.dataset.detailColor;
+        renderProductDetailPage();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        setMobileNavOpen(false);
+        closeInquiryModal();
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const header = document.getElementById("siteHeader");
+      if (header) header.classList.toggle("scrolled", window.scrollY > 24);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.01 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  }
+
+  bindEvents();
+  applyLanguage();
+})();

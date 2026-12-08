@@ -1,2 +1,16 @@
-# sarem-cabinet-handles
-SAREM Industrial Group — Official Corporate &amp; 31-Model Luxury Cabinet Handles Catalog (Glassmorphism, Responsive, WebP)
+# وب‌سایت رسمی گروه صنعتی صارم (SAREM CO.)
+
+وب‌سایت چندصفحه‌ای (Multi-Page) معرفی شرکت و کاتالوگ محصولات تولیدی **گروه صنعتی صارم** با طراحی شیشه‌ای مات (Glassmorphism)، بهینه‌سازی کامل سئو و هوش مصنوعی (SEO + GEO) و آماده استقرار روی **GitHub Pages**.
+
+## ساختار صفحات (Multi-Page URLs)
+- `/` (`index.html`) — صفحه اصلی، معرفی سریع، دسته‌بندی‌ها، مدل‌های منتخب و سوالات متداول (FAQ)
+- `/products/` (`products/index.html`) — آرشیو کامل ۳۱ مدل محصول صارم با فیلتر دسته‌بندی و جستجو
+- `/products/<model>/` (`products/s201/` تا `products/v6/`) — ۳۱ صفحه اختصاصی و مستقل برای هر مدل شامل جدول سایز/آکس، رنگ‌بندی کامل، گالری تمام تصاویر واقعی و اسکیمای `Product`
+- `/agents/` (`agents/index.html`) — صفحه نمایندگی‌ها و پوشش استانی و شهرهای بزرگ ایران
+- `/about/` (`about/index.html`) — معرفی کارخانه شهریار، دفتر مرکزی تهران، متریال زاماک و آلومینیوم و آبکاری PVD
+- `/contact/` (`contact/index.html`) — راه‌های ارتباطی مستقیم (تلفن، واتساپ، تلگرام، اینستاگرام) و سوالات متداول
+
+## انتشار روی GitHub Pages
+1. کل پوشه پروژه را در ریپازیتوری گیت‌هاب Push کنید.
+2. در مسیر **Settings → Pages** گزینه **Deploy from a branch** روی `main` و `/ (root)` را فعال کنید.
+3. فایل‌های `sitemap.xml`، `robots.txt` و `llms.txt` به‌صورت خودکار در دسترس موتورهای جستجو و هوش‌های مصنوعی قرار می‌گیرند.

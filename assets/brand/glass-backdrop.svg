@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bgBase" cx="55%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#171410"/>
+      <stop offset="45%" stop-color="#0a0a0d"/>
+      <stop offset="100%" stop-color="#030305"/>
+    </radialGradient>
+
+    <radialGradient id="goldAura1" cx="72%" cy="32%" r="45%">
+      <stop offset="0%" stop-color="#f5d073" stop-opacity="0.32"/>
+      <stop offset="45%" stop-color="#c68d2e" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="goldAura2" cx="25%" cy="70%" r="50%">
+      <stop offset="0%" stop-color="#e5b454" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#8c5a14" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="ribbonDark1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d1c22"/>
+      <stop offset="50%" stop-color="#0a0a0e"/>
+      <stop offset="100%" stop-color="#161412"/>
+    </linearGradient>
+
+    <linearGradient id="ribbonDark2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#221e19"/>
+      <stop offset="55%" stop-color="#08080b"/>
+      <stop offset="100%" stop-color="#1a181e"/>
+    </linearGradient>
+
+    <linearGradient id="goldEdgeBright" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#fff0ba" stop-opacity="0.95"/>
+      <stop offset="30%" stop-color="#e4b354" stop-opacity="0.92"/>
+      <stop offset="65%" stop-color="#8e5d18" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#f7d983" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <linearGradient id="goldEdgeSoft" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde59d" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#c99335" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#5d3b0b" stop-opacity="0.25"/>
+    </linearGradient>
+
+    <filter id="glowBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <!-- Deep Obsidian Base -->
+  <rect width="1920" height="1080" fill="url(#bgBase)"/>
+  <rect width="1920" height="1080" fill="url(#goldAura1)"/>
+  <rect width="1920" height="1080" fill="url(#goldAura2)"/>
+
+  <!-- Sweeping Upper-Left to Bottom-Right Dark Silk Ribbon -->
+  <path d="M-160,-60 C260,120 420,420 760,640 C1120,870 1520,860 2060,1040 L2060,1220 C1420,1060 980,990 610,730 C260,480 80,190 -160,90 Z" fill="url(#ribbonDark1)"/>
+  <path d="M-140,85 C100,195 275,475 615,725 C985,985 1420,1055 2040,1205" fill="none" stroke="url(#goldEdgeBright)" stroke-width="18" filter="url(#glowBlur)" opacity="0.55"/>
+  <path d="M-140,85 C100,195 275,475 615,725 C985,985 1420,1055 2040,1205" fill="none" stroke="url(#goldEdgeBright)" stroke-width="4.5"/>
+
+  <!-- Sweeping Center Diagonal Luxury Ribbon -->
+  <path d="M220,-120 C560,140 760,360 1160,470 C1520,570 1780,540 2060,460 L2060,660 C1720,760 1340,740 980,600 C610,455 360,210 40,-120 Z" fill="url(#ribbonDark2)"/>
+  <path d="M220,-115 C560,145 760,365 1160,475 C1520,575 1780,545 2060,465" fill="none" stroke="url(#goldEdgeSoft)" stroke-width="22" filter="url(#glowBlur)" opacity="0.6"/>
+  <path d="M220,-115 C560,145 760,365 1160,475 C1520,575 1780,545 2060,465" fill="none" stroke="url(#goldEdgeBright)" stroke-width="5"/>
+  <path d="M45,-115 C365,215 615,460 985,605 C1345,745 1720,765 2060,665" fill="none" stroke="url(#goldEdgeBright)" stroke-width="14" filter="url(#softGlow)" opacity="0.55"/>
+  <path d="M45,-115 C365,215 615,460 985,605 C1345,745 1720,765 2060,665" fill="none" stroke="url(#goldEdgeBright)" stroke-width="3.5"/>
+
+  <!-- Upper-Right Flowing Crest Ribbon -->
+  <path d="M680,-120 C1020,80 1320,250 1980,290 L1980,395 C1360,350 1000,170 620,-120 Z" fill="url(#ribbonDark1)" opacity="0.92"/>
+  <path d="M625,-115 C1005,175 1360,355 1980,400" fill="none" stroke="url(#goldEdgeBright)" stroke-width="16" filter="url(#glowBlur)" opacity="0.5"/>
+  <path d="M625,-115 C1005,175 1360,355 1980,400" fill="none" stroke="url(#goldEdgeBright)" stroke-width="4"/>
+
+  <!-- Lower-Left Wave Ribbon -->
+  <path d="M-120,620 C240,600 540,760 920,1040 L920,1180 C500,900 200,770 -120,800 Z" fill="url(#ribbonDark2)" opacity="0.9"/>
+  <path d="M-120,622 C240,602 540,762 920,1042" fill="none" stroke="url(#goldEdgeSoft)" stroke-width="14" filter="url(#glowBlur)" opacity="0.5"/>
+  <path d="M-120,622 C240,602 540,762 920,1042" fill="none" stroke="url(#goldEdgeBright)" stroke-width="3.2"/>
+
+  <!-- Subtle Fine Specular Gold Hairlines -->
+  <path d="M-100,290 C280,430 620,680 1120,820 C1480,920 1760,910 2020,840" fill="none" stroke="url(#goldEdgeSoft)" stroke-width="1.8" opacity="0.48"/>
+  <path d="M460,-80 C840,180 1220,390 1960,490" fill="none" stroke="url(#goldEdgeBright)" stroke-width="1.6" opacity="0.55"/>
+</svg>

@@ -1,0 +1,411 @@
+// SAREM CO. — Bilingual Multi-Page Corporate, Catalog, Agents & SEO Dictionary (FA / EN)
+
+window.SAREM_I18N = {
+  fa: {
+    brandName: "گروه صنعتی صارم",
+    brandSub: "LUXURY CABINET ACCESSORIES",
+    nav: {
+      home: "صفحه اصلی",
+      products: "محصولات",
+      agents: "نمایندگی‌ها",
+      about: "درباره ما و متریال",
+      contact: "تماس با ما",
+      inquiryBtn: "استعلام قیمت"
+    },
+    home: {
+      pageTitle: "گروه صنعتی صارم | تولیدکننده تخصصی دستگیره کابینت و یراق‌آلات لوکس",
+      eyebrow: "وب‌سایت رسمی گروه صنعتی صارم · کاتالوگ ۱۴۰۴ / ۲۰۲۵",
+      titleLine1: "تولیدکننده تخصصی دستگیره کابینت",
+      titleLine2: "و یراق‌آلات لوکس دکوراسیون",
+      subtitle:
+        "گروه صنعتی صارم (SAREM) طراح و تولیدکننده ۳۱ مدل دستگیره خطی دوپیچ، تک‌پیچ، پروفیلی سری V، توکار و ترکیبی سنگی با آلیاژ زاماک، آلومینیوم و آبکاری PVD در ایران است.",
+      ctaCatalog: "مشاهده آرشیو ۳۱ محصول",
+      ctaAgents: "شبکه نمایندگی‌های سراسر ایران",
+      statModels: "۳۱",
+      statModelsLabel: "صفحه اختصاصی محصول",
+      statColors: "۱۵+",
+      statColorsLabel: "تنوع رنگ و آبکاری سطح",
+      statLocation: "سراسر ایران",
+      statLocationLabel: "عرضه از طریق نمایندگی‌های مجاز",
+      showcaseBadge: "SAREM OFFICIAL SHOWCASE",
+      showcaseTitle: "نمای واقعی محصولات تولیدی",
+      showcaseHint: "این وب‌سایت جهت معرفی شرکت و محصولات است؛ خرید عمده از طریق نمایندگی‌های مجاز انجام می‌شود.",
+      catsEyebrow: "دسته‌بندی محصولات صارم",
+      catsTitle: "گروه‌های اصلی تولیدی",
+      featuredEyebrow: "مدل‌های شاخص کاتالوگ",
+      featuredTitle: "منتخب دستگیره‌های پرکاربرد صارم",
+      featuredLead: "برای مشاهده جدول سایزها، گالری کامل رنگ‌ها و استعلام قیمت هر مدل، وارد صفحه اختصاصی همان محصول شوید.",
+      viewAllProducts: "مشاهده همه ۳۱ محصول صارم",
+      agentsBannerTitle: "خرید عمده در سراسر ایران از طریق نمایندگی‌های مجاز",
+      agentsBannerDesc: "ساختار عرضه صارم غیرفروشگاهی است. برای استعلام نماینده استان خود یا درخواست همکاری عمده وارد صفحه نمایندگی‌ها شوید.",
+      agentsBannerBtn: "ورود به صفحه نمایندگی‌ها"
+    },
+    catalog: {
+      pageTitle: "آرشیو محصولات تولیدی صارم | کاتالوگ ۳۱ مدل دستگیره کابینت و کمد",
+      eyebrow: "آرشیو رسمی محصولات تولیدی",
+      title: "کاتالوگ کامل دستگیره کابینت و کمد صارم",
+      subtitle:
+        "تمامی ۳۱ مدل تولیدی گروه صنعتی صارم همراه با رنگ‌بندی و سایز آکس. با کلیک روی هر مدل، وارد صفحه اختصاصی همان دستگیره شامل گالری تمام رنگ‌ها و جدول ابعاد شوید.",
+      searchPlaceholder: "جستجو با کد مدل (مثل S201، S401، V3) یا نام محصول...",
+      allCategories: "همه محصولات",
+      categories: {
+        linear: "دستگیره خطی و دوپیچ",
+        knobs: "تک‌پیچ، دکمه‌ای و قلاب",
+        profile: "پروفیلی و شاخه‌ای (سری V)",
+        recessed: "توکار و درب ریلی",
+        classic: "کلاسیک و ترکیبی سنگی"
+      },
+      colorsLabel: "رنگ‌های تولیدی این مدل:",
+      materialLabel: "متریال:",
+      materials: {
+        zamak: "آلیاژ زاماک + آبکاری مقاوم",
+        aluminum: "پروفیل آلومینیوم اکسترودشده",
+        zamak_stone: "آلیاژ زاماک + سنگ تزئینی"
+      },
+      viewDetails: "صفحه محصول و تمام رنگ‌ها",
+      inquiryAction: "استعلام قیمت",
+      resultsCount: "مدل تولیدی",
+      emptyTitle: "مدلی با این جستجو یافت نشد",
+      emptyDesc: "کد مدل دیگری وارد کنید یا دسته‌بندی را روی «همه محصولات» قرار دهید.",
+      resetFilters: "نمایش همه مدل‌ها"
+    },
+    productDetail: {
+      breadcrumbHome: "صفحه اصلی",
+      breadcrumbProducts: "محصولات",
+      allPhotosTitle: "گالری تمام تصاویر و رنگ‌بندی‌های واقعی این مدل",
+      allPhotosHint: "روی هر تصویر کلیک کنید تا در نمای بزرگ‌تر مشاهده شود",
+      specsHeading: "جدول مشخصات فنی و سایزها (آکس)",
+      specCode: "کد اختصاصی محصول",
+      specCategory: "گروه محصول",
+      specSizes: "سایزها / فاصله پیچ (آکس)",
+      specMaterial: "متریال و پوشش سطح",
+      specColorsCount: "تنوع رنگ تولیدی",
+      specCatalogPage: "شماره صفحه کاتالوگ رسمی",
+      availableColors: "رنگ‌بندی رسمی تولیدشده:",
+      inquiryHeading: "استعلام قیمت همکار و ارتباط مستقیم برای این مدل:",
+      btnCall: "تماس: ۰۹۱۲۱۲۰۰۵۰۸",
+      btnWhatsapp: "استعلام در واتساپ",
+      btnTelegram: "کانال تلگرام صارم",
+      agentsNote: "خرید عمده در سراسر ایران از طریق نمایندگی‌های مجاز صارم انجام می‌شود.",
+      agentsLink: "مشاهده صفحه نمایندگی‌ها",
+      relatedTitle: "مدل‌های مشابه در این دسته‌بندی"
+    },
+    agents: {
+      pageTitle: "نمایندگی‌ها و مراکز پخش مجاز گروه صنعتی صارم در سراسر ایران",
+      eyebrow: "شبکه فروش عمده و نمایندگی‌ها",
+      title: "نمایندگی‌ها و مراکز پخش مجاز صارم در سراسر ایران",
+      lead:
+        "گروه صنعتی صارم فروش مستقیم خرده‌فروشی و اینترنتی ندارد. تمامی خریداران عمده، همکاران صنف یراق‌آلات، نمایشگاه‌داران و مجریان پروژه‌های ساختمانی در سراسر ایران می‌توانند خرید خود را از طریق نمایندگی‌های مجاز و عاملان فروش صارم انجام دهند.",
+      provincesTitle: "پوشش استانی و شهرهای بزرگ تحت سرویس نمایندگی‌های صارم",
+      provincesIntro:
+        "محصولات گروه صنعتی صارم از طریق دفتر مرکزی تهران و شبکه عاملان پخش و نمایندگی‌ها (از جمله صارم یراق) در استان‌ها و کلان‌شهرهای زیر عرضه می‌شود. برای دریافت آدرس و شماره تماس دقیق نماینده شهر خود، با دپارتمان فروش تماس بگیرید.",
+      bannerTitle: "استعلام نمایندگی استان یا درخواست اخذ نمایندگی",
+      bannerDesc: "برای معرفی نزدیک‌ترین نماینده رسمی در استان شما یا بررسی شرایط اخذ نمایندگی فروش عمده:",
+      btnCall: "تماس: ۰۹۱۲۱۲۰۰۵۰۸",
+      btnWhatsapp: "پیام در واتساپ",
+      btnTelegram: "کانال تلگرام صارم"
+    },
+    about: {
+      pageTitle: "درباره گروه صنعتی صارم | کارخانه، متریال زاماک و آلومینیوم و آبکاری PVD",
+      eyebrow: "معرفی شرکت و فناوری تولید",
+      title: "درباره گروه صنعتی صارم؛ از قالب‌سازی دقیق تا آبکاری PVD",
+      lead:
+        "گروه صنعتی صارم (SAREM) یکی از مجموعه‌های تخصصی در طراحی، قالب‌سازی، تولید و عرضه یراق‌آلات دکوراسیون داخلی و دستگیره‌های لوکس کابینت و کمد در ایران است.",
+      pillars: [
+        {
+          num: "۰۱",
+          title: "کارخانه و خطوط تولید شهریار",
+          text: "تمامی مراحل قالب‌سازی، ریخته‌گری آلیاژ زاماک، برش پروفیل آلومینیوم و آبکاری الکتروشیمیایی و PVD در کارخانه‌های صارم در شهریار استان تهران انجام می‌شود."
+        },
+        {
+          num: "۰۲",
+          title: "دفتر مرکزی فروش و پخش تهران",
+          text: "هدایت فروش عمده، معرفی نمایندگی‌های استانی و هماهنگی ارسال سراسری از دفتر مرکزی تهران در بزرگراه جلال آل‌احمد (محدوده شهرک آزمایش) انجام می‌پذیرد."
+        },
+        {
+          num: "۰۳",
+          title: "طیف کامل سبک‌های مدرن تا کلاسیک",
+          text: "تولید ۳۱ مدل رسمی شامل دستگیره‌های خطی دوپیچ، تک‌پیچ، شاخه‌ای سری V مخصوص کمد دیواری، مدل‌های توکار و دستگیره‌های ترکیبی با سنگ."
+        }
+      ],
+      craftEyebrow: "متریال و پوشش‌دهی",
+      craftTitle: "استاندارد ساخت و طیف رنگ تخصصی صارم",
+      craftSubtitle:
+        "ثبات رنگ در برابر رطوبت آشپزخانه و خط‌وخش، نتیجه ترکیب آلیاژهای استاندارد زاماک و آلومینیوم با آبکاری چندمرحله‌ای است.",
+      craftCards: [
+        {
+          badge: "ZAMAK ALLOY",
+          title: "آلیاژ زاماک با چگالی بالا",
+          text: "تولید دستگیره‌های خطی، کلاسیک، توکار و تک‌پیچ از آلیاژ زاماک مرغوب با دقت بالای قالب‌گیری و ایستایی مطلوب."
+        },
+        {
+          badge: "ALUMINUM PROFILE",
+          title: "پروفیل آلومینیوم سری V",
+          text: "تولید دستگیره‌های شاخه‌ای بلند (از ۱۵ تا ۹۰ سانتی‌متر) از پروفیل آلومینیوم مقاوم برای درب‌های قدی کمد دیواری."
+        },
+        {
+          badge: "PVD & PLATING",
+          title: "آبکاری الکتروشیمیایی و PVD",
+          text: "اجرای پوشش‌های مقاوم در ۱۵ طیف رنگی از جمله مشکی، طلایی، مشکی‌طلایی، سفید‌طلایی، زیتونی، ساتن، کروم، دودی و طوسی."
+        }
+      ],
+      paletteTitle: "طیف رنگ‌های تولیدی در محصولات صارم",
+      paletteHint: "تنوع رنگی متناسب با کابینت‌های سفید، طوسی، مشکی، چوب و طرح سنگ"
+    },
+    contact: {
+      pageTitle: "تماس با گروه صنعتی صارم | تلفن فروش، واتساپ، تلگرام و آدرس کارخانه",
+      eyebrow: "ارتباط مستقیم با واحد فروش",
+      title: "تماس با ما؛ تلفن، واتساپ، تلگرام و اینستاگرام صارم",
+      subtitle:
+        "برای استعلام قیمت همکار، دریافت کاتالوگ، معرفی نمایندگی استان خود و همکاری عمده مستقیماً از راه‌های ارتباطی زیر استفاده کنید.",
+      factoryTitle: "موقعیت کارخانه و واحدهای تولید",
+      officeTitle: "دفتر مرکزی فروش و توزیع",
+      phonesTitle: "تماس، واتساپ و شبکه‌های رسمی",
+      wholesaleNote: "پاسخگویی دپارتمان فروش (آقای اکبری و آقای اسماعیلی) از طریق تماس تلفنی، واتساپ و تلگرام.",
+      openInstagram: "صفحه اینستاگرام صارم",
+      openTelegram: "کانال تلگرام صارم",
+      openWhatsapp: "چت واتساپ فروش"
+    },
+    faq: {
+      eyebrow: "پاسخ به پرسش‌های متداول",
+      title: "سوالات متداول خرید عمده، نمایندگی‌ها و مشخصات فنی صارم",
+      items: [
+        {
+          q: "نحوه خرید محصولات و دستگیره‌های کابینت صارم در ایران چگونه است؟",
+          a: "وب‌سایت گروه صنعتی صارم جهت معرفی شرکت و کاتالوگ محصولات تولیدی است و فروش اینترنتی مستقیم ندارد. خریداران عمده، کابینت‌سازان و مشتریان در سراسر ایران می‌توانند از طریق نمایندگی‌های مجاز صارم یا استعلام از دپارتمان فروش مرکزی (۰۹۱۲۱۲۰۰۵۰۸ و ۰۹۱۲۱۱۳۴۶۷۳) اقدام به خرید کنند."
+        },
+        {
+          q: "جنس دستگیره‌های کابینت صارم چیست و چه نوع آبکاری دارند؟",
+          a: "دستگیره‌های خطی دوپیچ، دکمه‌ای، توکار و کلاسیک صارم از آلیاژ زاماک مرغوب و دستگیره‌های شاخه‌ای سری V از پروفیل آلومینیوم تولید می‌شوند و با آبکاری الکتروشیمیایی و پوشش‌های مقاوم PVD در برابر رطوبت و سایش محافظت می‌گردند."
+        },
+        {
+          q: "چگونه لیست قیمت همکار و موجودی رنگ‌های هر مدل را استعلام بگیریم؟",
+          a: "با کلیک روی دکمه «استعلام قیمت» در هر صفحه یا داخل صفحه اختصاصی هر مدل (مثل S201 تا V6)، می‌توانید مستقیماً از طریق تماس تلفنی، واتساپ یا کانال تلگرام (t.me/dastgire_sarem) با واحد فروش در ارتباط باشید."
+        },
+        {
+          q: "کارخانه و دفتر مرکزی فروش گروه صنعتی صارم در کجا قرار دارند؟",
+          a: "کارخانه‌ها و واحدهای قالب‌سازی و آبکاری صارم در شهریار استان تهران مستقر هستند و دفتر مرکزی فروش و هماهنگی توزیع در تهران، محدوده بزرگراه جلال آل‌احمد و شهرک آزمایش واقع شده است."
+        }
+      ]
+    },
+    inquiryDialog: {
+      title: "استعلام قیمت و ارتباط با واحد فروش صارم",
+      subtitle: "این وب‌سایت فروشگاهی نیست. برای دریافت قیمت عمده، کاتالوگ کامل و معرفی نمایندگی مجاز استان خود، یکی از راه‌های زیر را انتخاب کنید:",
+      salesPerson: "دپارتمان فروش (آقای اکبری / آقای اسماعیلی)",
+      callPrimary: "تماس با ۰۹۱۲-۱۲۰۰۵۰۸",
+      callSecondary: "تماس با ۰۹۱۲-۱۱۳۴۶۷۳",
+      callOffice: "دفتر مرکزی: ۰۲۱-۶۵۵۵۵۲۱۱",
+      whatsappBtn: "استعلام قیمت در واتساپ",
+      telegramBtn: "کانال تلگرام (t.me/dastgire_sarem)",
+      instagramBtn: "اینستاگرام (dastgire_sarem)"
+    },
+    footer: {
+      rights: "© ۲۰۲۵–۲۰۲۶ گروه صنعتی صارم (SAREM CO.) — تمامی حقوق محفوظ است.",
+      sub: "تولیدکننده تخصصی دستگیره کابینت و یراق‌آلات لوکس دکوراسیون داخلی در ایران"
+    }
+  },
+
+  en: {
+    brandName: "SAREM CO.",
+    brandSub: "LUXURY CABINET ACCESSORIES",
+    nav: {
+      home: "Home",
+      products: "Products",
+      agents: "Dealers",
+      about: "About & Materials",
+      contact: "Contact",
+      inquiryBtn: "Price Inquiry"
+    },
+    home: {
+      pageTitle: "SAREM Industrial Group | Luxury Cabinet Handles & Architectural Hardware",
+      eyebrow: "OFFICIAL CORPORATE & PRODUCT SHOWCASE · 2025 / 1404",
+      titleLine1: "Specialized Manufacturer of",
+      titleLine2: "Luxury Cabinet Handles & Hardware",
+      subtitle:
+        "SAREM Industrial Group designs and manufactures 31 official models of linear two-screw pulls, single-screw knobs, V-series aluminum profiles, flush handles, and stone-inlaid hardware with PVD finishes in Iran.",
+      ctaCatalog: "Browse All 31 Products",
+      ctaAgents: "Authorized Dealers Network",
+      statModels: "31",
+      statModelsLabel: "Dedicated Product Pages",
+      statColors: "15+",
+      statColorsLabel: "Metallic & Stone Finishes",
+      statLocation: "Iran-Wide",
+      statLocationLabel: "Supplied via Authorized Dealers",
+      showcaseBadge: "SAREM OFFICIAL SHOWCASE",
+      showcaseTitle: "Real Manufactured Hardware",
+      showcaseHint: "Corporate & product showcase — wholesale orders across Iran are fulfilled through authorized SAREM dealers.",
+      catsEyebrow: "SAREM PRODUCT LINES",
+      catsTitle: "Main Manufactured Categories",
+      featuredEyebrow: "FEATURED MODELS",
+      featuredTitle: "Signature SAREM Cabinet Handles",
+      featuredLead: "Open any model's dedicated page to inspect its center-to-center size table, full multi-color gallery, and direct inquiry channels.",
+      viewAllProducts: "View All 31 SAREM Models",
+      agentsBannerTitle: "Nationwide Wholesale Supply via Authorized Dealers",
+      agentsBannerDesc: "SAREM is a non-retail manufacturer. Visit the Dealers page to locate your provincial distributor or apply for dealership.",
+      agentsBannerBtn: "Go to Dealers Page"
+    },
+    catalog: {
+      pageTitle: "SAREM Product Archive | 31 Cabinet Handles, Knobs & V-Series Profiles",
+      eyebrow: "OFFICIAL MANUFACTURED ARCHIVE",
+      title: "Complete SAREM Cabinet Hardware Catalog",
+      subtitle:
+        "Explore all 31 official SAREM models. Click any product to open its dedicated specification page with size table, color finishes, and complete real-photo gallery.",
+      searchPlaceholder: "Search by model code (e.g. S201, S401, V3) or name...",
+      allCategories: "All Products",
+      categories: {
+        linear: "Linear & 2-Screw Pulls",
+        knobs: "Knobs & Wall Hooks",
+        profile: "Profile Handles (V-Series)",
+        recessed: "Recessed & Flush Pulls",
+        classic: "Classic & Stone-Inlaid"
+      },
+      colorsLabel: "Available Finishes:",
+      materialLabel: "Material:",
+      materials: {
+        zamak: "Zamak Alloy · Durable Plating",
+        aluminum: "Extruded Aluminum Profile",
+        zamak_stone: "Zamak Alloy + Decorative Stone"
+      },
+      viewDetails: "Product Page & All Photos",
+      inquiryAction: "Price Inquiry",
+      resultsCount: "models",
+      emptyTitle: "No matching model found",
+      emptyDesc: "Try searching another model code or switch back to All Products.",
+      resetFilters: "Show All Models"
+    },
+    productDetail: {
+      breadcrumbHome: "Home",
+      breadcrumbProducts: "Products",
+      allPhotosTitle: "All Real Photos & Color Variants for This Model",
+      allPhotosHint: "Click any photo below to inspect it in the main viewer",
+      specsHeading: "Technical Specifications & Center-to-Center Sizes",
+      specCode: "Model Code (SKU)",
+      specCategory: "Product Category",
+      specSizes: "Sizes / Center-to-Center (CC)",
+      specMaterial: "Material & Surface Finish",
+      specColorsCount: "Produced Color Variants",
+      specCatalogPage: "Official Catalog Page",
+      availableColors: "Official Produced Finishes:",
+      inquiryHeading: "Direct Wholesale Inquiry for This Model:",
+      btnCall: "Call: +98 912 120 0508",
+      btnWhatsapp: "WhatsApp Inquiry",
+      btnTelegram: "Telegram Channel",
+      agentsNote: "Wholesale purchasing across Iran is handled through authorized SAREM dealers.",
+      agentsLink: "View Dealers Page",
+      relatedTitle: "Related Models in This Category"
+    },
+    agents: {
+      pageTitle: "Authorized Dealers & Nationwide Distribution | SAREM Industrial Group",
+      eyebrow: "WHOLESALE & AUTHORIZED DEALERS",
+      title: "Authorized SAREM Dealers & Distributors Across Iran",
+      lead:
+        "SAREM Industrial Group does not operate an online retail webshop. Wholesale buyers, cabinetry workshops, and construction projects across Iran purchase through SAREM's authorized provincial dealers and distribution centers.",
+      provincesTitle: "Provinces & Major Cities Served by Authorized SAREM Dealers",
+      provincesIntro:
+        "SAREM hardware is supplied via our central Tehran hub and authorized distributors (including Sarem Yaragh) across the following provinces and major cities of Iran. Contact our sales team for exact local dealer details.",
+      bannerTitle: "Find Your Regional Dealer or Request Dealership",
+      bannerDesc: "Contact SAREM's central sales department directly via Phone, WhatsApp, or Telegram:",
+      btnCall: "Call: +98 912 120 0508",
+      btnWhatsapp: "WhatsApp Sales",
+      btnTelegram: "Telegram Channel"
+    },
+    about: {
+      pageTitle: "About SAREM Industrial Group | Factory, Zamak, Aluminum & PVD Plating",
+      eyebrow: "COMPANY PROFILE & ENGINEERING",
+      title: "About SAREM; Precision Tooling to Lasting PVD Finishes",
+      lead:
+        "SAREM Industrial Group is a specialized manufacturer of architectural interior hardware and luxury cabinet handles in Iran.",
+      pillars: [
+        {
+          num: "01",
+          title: "Shahriar Production & Plating Plant",
+          text: "Mold tooling, Zamak die-casting, aluminum profile finishing, and electrochemical / PVD plating take place in SAREM's Shahriar facilities."
+        },
+        {
+          num: "02",
+          title: "Tehran Central Sales & Distribution Hub",
+          text: "Wholesale coordination, provincial dealer referrals, and nationwide dispatch managed from Jalal Al-Ahmad Hwy (Shahrak-e Azmayesh), Tehran."
+        },
+        {
+          num: "03",
+          title: "31 Official Modern to Classic Models",
+          text: "Complete portfolio spanning linear two-screw pulls, single-screw knobs, V-series wardrobe profiles, flush handles, and stone-inlaid designs."
+        }
+      ],
+      craftEyebrow: "MATERIALS & COATINGS",
+      craftTitle: "Standardized Alloys & Signature Finishes",
+      craftSubtitle:
+        "Long-lasting color fidelity against kitchen humidity achieved by pairing certified Zamak and aluminum with multi-stage PVD coatings.",
+      craftCards: [
+        {
+          badge: "ZAMAK ALLOY",
+          title: "High-Density Zamak Casting",
+          text: "Linear, classic, recessed, and knob models precision-cast in Zamak alloy for crisp edges and balanced tactile weight."
+        },
+        {
+          badge: "ALUMINUM PROFILE",
+          title: "V-Series Extruded Aluminum",
+          text: "Long-span branch handles from 150 mm to 900 mm crafted from rigid architectural aluminum for tall wardrobe doors."
+        },
+        {
+          badge: "PVD & PLATING",
+          title: "Electrochemical Plating & PVD",
+          text: "Durable coatings across 15 curated finishes including Black, Golden, Golden Black, Golden White, Olive, Satin, Chrome, Gray, and Dingy Gray."
+        }
+      ],
+      paletteTitle: "Official SAREM Finish Spectrum",
+      paletteHint: "Engineered to complement white, gray, black, natural wood, and stone cabinetry"
+    },
+    contact: {
+      pageTitle: "Contact SAREM Industrial Group | Sales Phone, WhatsApp, Telegram & Factory",
+      eyebrow: "DIRECT CORPORATE CONTACT",
+      title: "Contact SAREM; Phone, WhatsApp, Telegram & Instagram",
+      subtitle:
+        "Reach SAREM Industrial Group directly for wholesale inquiries, dealer referrals, technical specifications, and catalog updates.",
+      factoryTitle: "Factory & Plating Facilities",
+      officeTitle: "Central Sales & Distribution Office",
+      phonesTitle: "Direct Phone, WhatsApp & Official Channels",
+      wholesaleNote: "Direct response from SAREM Sales Management (Mr. Akbari & Mr. Esmaeili) via Phone, WhatsApp, and Telegram.",
+      openInstagram: "SAREM Instagram",
+      openTelegram: "SAREM Telegram Channel",
+      openWhatsapp: "WhatsApp Sales"
+    },
+    faq: {
+      eyebrow: "FREQUENTLY ASKED QUESTIONS",
+      title: "Wholesale Purchasing, Dealers & Technical Specs FAQ",
+      items: [
+        {
+          q: "How can wholesale buyers purchase SAREM cabinet handles in Iran?",
+          a: "SAREM's website is a corporate and product showcase (non-retail). Wholesale buyers across Iran purchase through SAREM's authorized provincial dealers or by contacting our central sales office (+98 912 120 0508 / +98 912 113 4673)."
+        },
+        {
+          q: "What materials and coatings are used in SAREM products?",
+          a: "Linear, classic, recessed, and knob handles are produced from high-density Zamak alloy, while V-series profile handles are crafted from extruded aluminum, finished with electrochemical plating and PVD coatings."
+        },
+        {
+          q: "How do I request wholesale pricing or check finish availability?",
+          a: "Click any Price Inquiry button on the site or inside a product page to contact our sales team directly via Phone Call, WhatsApp, or our Telegram channel (t.me/dastgire_sarem)."
+        },
+        {
+          q: "Where are SAREM's factory and central sales office located?",
+          a: "SAREM's tooling, casting, and plating facilities are located in Shahriar, Tehran Province, and the central sales & distribution office is located near Jalal Al-Ahmad Hwy / Shahrak-e Azmayesh in Tehran."
+        }
+      ]
+    },
+    inquiryDialog: {
+      title: "Price Inquiry & Direct Sales Contact",
+      subtitle: "SAREM is a manufacturer (non-retail). For wholesale pricing, stock availability, or your nearest authorized dealer, connect directly via:",
+      salesPerson: "Sales Department (Mr. Akbari / Mr. Esmaeili)",
+      callPrimary: "Call +98 912 120 0508",
+      callSecondary: "Call +98 912 113 4673",
+      callOffice: "Central Office: +98 21 6555 5211",
+      whatsappBtn: "Inquire on WhatsApp",
+      telegramBtn: "Telegram (t.me/dastgire_sarem)",
+      instagramBtn: "Instagram (@dastgire_sarem)"
+    },
+    footer: {
+      rights: "© 2025–2026 SAREM Industrial Group (SAREM CO.) — All Rights Reserved.",
+      sub: "Specialized Manufacturer of Luxury Cabinet Handles & Architectural Hardware in Iran"
+    }
+  }
+};
