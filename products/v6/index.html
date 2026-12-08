@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -22,7 +22,7 @@
   <link rel="alternate" hreflang="en" href="?lang=en" />
   <link rel="alternate" hreflang="ar" href="?lang=ar" />
   <link rel="alternate" hreflang="x-default" href="?lang=fa" />
-  <link rel="stylesheet" href="../../css/styles.css" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261208c" />
 
   <script type="application/ld+json">
 {
@@ -100,10 +100,31 @@
       </nav>
 
       <div class="header-actions">
-        <div class="lang-toggle" id="langToggle" role="group" aria-label="تغییر زبان فارسی، انگلیسی و عربی">
-          <button type="button" class="lang-pill active" data-lang="fa" aria-pressed="true">FA</button>
-          <button type="button" class="lang-pill" data-lang="en" aria-pressed="false">EN</button>
-          <button type="button" class="lang-pill" data-lang="ar" aria-pressed="false">AR</button>
+        <div class="lang-dropdown" id="langToggle">
+          <button type="button" class="lang-trigger" id="langTriggerBtn" aria-expanded="false" aria-haspopup="listbox" aria-label="انتخاب زبان / Language / اللغة">
+            <svg class="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19" />
+            </svg>
+            <span id="langTriggerLabel">FA</span>
+            <svg class="icon-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </button>
+          <div class="lang-menu hidden" id="langMenu" role="listbox" aria-label="Language options">
+            <button type="button" class="lang-option active" data-lang="fa" role="option" aria-selected="true">
+              <span class="lang-opt-name">فارسی</span>
+              <span class="lang-opt-code">FA</span>
+            </button>
+            <button type="button" class="lang-option" data-lang="en" role="option" aria-selected="false">
+              <span class="lang-opt-name">English</span>
+              <span class="lang-opt-code">EN</span>
+            </button>
+            <button type="button" class="lang-option" data-lang="ar" role="option" aria-selected="false">
+              <span class="lang-opt-name">العربية</span>
+              <span class="lang-opt-code">AR</span>
+            </button>
+          </div>
         </div>
 
         <button type="button" class="btn-inquiry-header" id="openGlobalInquiryBtn">
@@ -212,18 +233,18 @@
               <div class="modal-actions">
                 <a href="tel:09121200508" class="btn btn-gold" aria-label="اکبری 09121200508">
                   <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-                  <span data-i18n="productDetail.btnCallAkbari">اکبری · 09121200508</span>
+                  <span data-i18n="productDetail.btnCallAkbari">اکبری (نمایندگی‌ها) · <bdi dir="ltr">09121200508</bdi></span>
                 </a>
                 <a href="tel:09121134673" class="btn btn-outline-gold" aria-label="اسماعیلی 09121134673">
                   <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-                  <span data-i18n="productDetail.btnCallEsmaeili">اسماعیلی · 09121134673</span>
+                  <span data-i18n="productDetail.btnCallEsmaeili">اسماعیلی (فروش) · <bdi dir="ltr">09121134673</bdi></span>
                 </a>
                 <a href="https://wa.me/989121200508?text=%D8%B3%D9%84%D8%A7%D9%85%20%D9%88%D9%82%D8%AA%20%D8%A8%D8%AE%DB%8C%D8%B1%D8%8C%20%D8%A7%D8%B2%20%D8%B3%D8%A7%DB%8C%D8%AA%20%DA%AF%D8%B1%D9%88%D9%87%20%D8%B5%D9%86%D8%B9%D8%AA%DB%8C%20%D8%B5%D8%A7%D8%B1%D9%85%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85%20%D9%82%DB%8C%D9%85%D8%AA%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="detailWhatsappBtn" aria-label="WhatsApp 09121200508">
-                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.07c-.24.68-1.41 1.31-1.95 1.39-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z" /></svg>
                   <span dir="ltr">09121200508</span>
                 </a>
                 <a href="https://t.me/dastgire_sarem" target="_blank" rel="noopener noreferrer" class="btn btn-telegram" aria-label="Telegram t.me/dastgire_sarem">
-                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.93 3.29a1.15 1.15 0 0 0-1.18-.17L2.68 10.6a1.1 1.1 0 0 0 .06 2.07l4.64 1.54 1.77 5.57a1.1 1.1 0 0 0 1.83.46l2.58-2.46 4.74 3.49a1.14 1.14 0 0 0 1.79-.68l2.24-16.1a1.14 1.14 0 0 0-.4-1.2zm-4.18 3.63-7.63 6.89-.3 3.22-1.19-3.73 9.12-6.38z" /></svg>
                   <span dir="ltr">t.me/dastgire_sarem</span>
                 </a>
               </div>
@@ -271,25 +292,25 @@
         <p data-i18n="inquiryDialog.subtitle"></p>
       </div>
       <div class="inquiry-channels">
-        <span class="inquiry-group-label" data-i18n="inquiryDialog.salesPerson">اکبری (09121200508) · اسماعیلی (09121134673)</span>
+        <span class="inquiry-group-label" data-i18n="inquiryDialog.salesPerson">فروش: اسماعیلی (09121134673) · نمایندگی‌ها: اکبری (09121200508)</span>
         <a href="tel:09121200508" class="channel-btn channel-btn--gold" aria-label="اکبری 09121200508">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-          <span data-i18n="inquiryDialog.callPrimary">اکبری · 09121200508</span>
+          <span data-i18n="inquiryDialog.callPrimary">اکبری (نمایندگی‌ها) · <bdi dir="ltr">09121200508</bdi></span>
         </a>
         <a href="tel:09121134673" class="channel-btn channel-btn--gold" aria-label="اسماعیلی 09121134673">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-          <span data-i18n="inquiryDialog.callSecondary">اسماعیلی · 09121134673</span>
+          <span data-i18n="inquiryDialog.callSecondary">اسماعیلی (فروش) · <bdi dir="ltr">09121134673</bdi></span>
         </a>
-        <a href="tel:02165555211" class="channel-btn" aria-label="دفتر مرکزی 021-65555211">
+        <a href="tel:02165555211" class="channel-btn" aria-label="دفتر مرکزی 02165555211">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-          <span dir="ltr" data-i18n="inquiryDialog.callOffice">021-65555211</span>
+          <span data-i18n="inquiryDialog.callOffice">دفتر مرکزی · <bdi dir="ltr">02165555211</bdi></span>
         </a>
         <a href="https://wa.me/989121200508" target="_blank" rel="noopener noreferrer" id="globalWhatsappLink" class="channel-btn channel-btn--wa" aria-label="WhatsApp 09121200508">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.07c-.24.68-1.41 1.31-1.95 1.39-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z" /></svg>
           <span dir="ltr">09121200508</span>
         </a>
         <a href="https://t.me/dastgire_sarem" target="_blank" rel="noopener noreferrer" class="channel-btn channel-btn--tg" aria-label="Telegram t.me/dastgire_sarem">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.93 3.29a1.15 1.15 0 0 0-1.18-.17L2.68 10.6a1.1 1.1 0 0 0 .06 2.07l4.64 1.54 1.77 5.57a1.1 1.1 0 0 0 1.83.46l2.58-2.46 4.74 3.49a1.14 1.14 0 0 0 1.79-.68l2.24-16.1a1.14 1.14 0 0 0-.4-1.2zm-4.18 3.63-7.63 6.89-.3 3.22-1.19-3.73 9.12-6.38z" /></svg>
           <span dir="ltr">t.me/dastgire_sarem</span>
         </a>
         <a href="https://instagram.com/dastgire_sarem" target="_blank" rel="noopener noreferrer" class="channel-btn" aria-label="Instagram @dastgire_sarem">
@@ -300,10 +321,10 @@
     </div>
   </div>
 
-  <script src="../../js/data.js"></script>
-  <script src="../../js/pdf-photos.js"></script>
-  <script src="../../js/i18n.js"></script>
-  <script src="../../js/app.js"></script>
+  <script src="../../js/data.js?v=20261208c"></script>
+  <script src="../../js/pdf-photos.js?v=20261208c"></script>
+  <script src="../../js/i18n.js?v=20261208c"></script>
+  <script src="../../js/app.js?v=20261208c"></script>
 </body>
 </html>
 

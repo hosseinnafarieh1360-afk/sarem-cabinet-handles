@@ -86,8 +86,8 @@ window.SAREM_I18N = {
       availableColors: "رنگ‌بندی رسمی تولیدشده:",
       inquiryHeading: "استعلام قیمت همکار و ارتباط مستقیم برای این مدل:",
       btnCall: "09121200508",
-      btnCallAkbari: "اکبری · 09121200508",
-      btnCallEsmaeili: "اسماعیلی · 09121134673",
+      btnCallAkbari: "اکبری (نمایندگی‌ها) · 09121200508",
+      btnCallEsmaeili: "اسماعیلی (فروش) · 09121134673",
       btnWhatsapp: "09121200508",
       btnTelegram: "t.me/dastgire_sarem",
       agentsNote: "خرید عمده در سراسر ایران از طریق نمایندگی‌های مجاز صارم انجام می‌شود.",
@@ -172,7 +172,7 @@ window.SAREM_I18N = {
     },
     contact: {
       pageTitle: "تماس با گروه صنعتی صارم | تلفن فروش، واتساپ، تلگرام و آدرس کارخانه",
-      metaDesc: "شماره‌های تماس دپارتمان فروش (اکبری 09121200508 و اسماعیلی 09121134673)، دفتر مرکزی 02165555211، واتساپ، تلگرام و اینستاگرام گروه صنعتی صارم.",
+      metaDesc: "تماس با دپارتمان فروش (آقای اسماعیلی 09121134673)، واحد فروش و شبکه نمایندگی‌ها (آقای اکبری 09121200508)، دفتر مرکزی 02165555211، واتساپ، تلگرام و اینستاگرام گروه صنعتی صارم.",
       eyebrow: "ارتباط مستقیم با واحد فروش",
       title: "تماس با ما؛ تلفن، واتساپ، تلگرام و اینستاگرام صارم",
       subtitle:
@@ -180,7 +180,7 @@ window.SAREM_I18N = {
       factoryTitle: "موقعیت کارخانه و واحدهای تولید",
       officeTitle: "دفتر مرکزی فروش و توزیع",
       phonesTitle: "تماس، واتساپ و شبکه‌های رسمی",
-      wholesaleNote: "پاسخگویی مستقیم دپارتمان فروش: آقای اکبری (09121200508) و آقای اسماعیلی (09121134673).",
+      wholesaleNote: "دپارتمان فروش: آقای اسماعیلی (09121134673) | واحد فروش و شبکه نمایندگی‌ها: آقای اکبری (09121200508)",
       openInstagram: "@dastgire_sarem",
       openTelegram: "t.me/dastgire_sarem",
       openWhatsapp: "09121200508"
@@ -191,7 +191,7 @@ window.SAREM_I18N = {
       items: [
         {
           q: "نحوه خرید محصولات و دستگیره‌های کابینت صارم در ایران چگونه است؟",
-          a: "وب‌سایت گروه صنعتی صارم جهت معرفی شرکت و کاتالوگ محصولات تولیدی است و فروش اینترنتی مستقیم ندارد. خریداران عمده، کابینت‌سازان و مشتریان در سراسر ایران می‌توانند از طریق نمایندگی‌های مجاز صارم یا استعلام از دپارتمان فروش مرکزی (آقای اکبری 09121200508 و آقای اسماعیلی 09121134673) اقدام به خرید کنند."
+          a: "وب‌سایت گروه صنعتی صارم جهت معرفی شرکت و کاتالوگ محصولات تولیدی است و فروش اینترنتی مستقیم ندارد. خریداران عمده، کابینت‌سازان و مشتریان در سراسر ایران می‌توانند از طریق نمایندگی‌های مجاز صارم یا استعلام از دپارتمان فروش (آقای اسماعیلی 09121134673) و واحد فروش و شبکه نمایندگی‌ها (آقای اکبری 09121200508) اقدام به خرید کنند."
         },
         {
           q: "جنس دستگیره‌های کابینت صارم چیست و چه نوع آبکاری دارند؟",
@@ -210,10 +210,10 @@ window.SAREM_I18N = {
     inquiryDialog: {
       title: "استعلام قیمت و ارتباط با واحد فروش صارم",
       subtitle: "این وب‌سایت فروشگاهی نیست. برای دریافت قیمت عمده، کاتالوگ کامل و معرفی نمایندگی مجاز استان خود، یکی از راه‌های زیر را انتخاب کنید:",
-      salesPerson: "اکبری (09121200508) · اسماعیلی (09121134673)",
-      callPrimary: "اکبری · 09121200508",
-      callSecondary: "اسماعیلی · 09121134673",
-      callOffice: "021-65555211",
+      salesPerson: "فروش: اسماعیلی (09121134673) · نمایندگی‌ها: اکبری (09121200508)",
+      callPrimary: "اکبری (نمایندگی‌ها) · 09121200508",
+      callSecondary: "اسماعیلی (فروش) · 09121134673",
+      callOffice: "دفتر مرکزی · 02165555211",
       whatsappBtn: "09121200508",
       telegramBtn: "t.me/dastgire_sarem",
       instagramBtn: "@dastgire_sarem"
@@ -309,8 +309,8 @@ window.SAREM_I18N = {
       availableColors: "Official Produced Finishes:",
       inquiryHeading: "Direct Wholesale Inquiry for This Model:",
       btnCall: "09121200508",
-      btnCallAkbari: "Akbari · 09121200508",
-      btnCallEsmaeili: "Esmaeili · 09121134673",
+      btnCallAkbari: "Akbari (Dealers) · 09121200508",
+      btnCallEsmaeili: "Esmaeili (Sales) · 09121134673",
       btnWhatsapp: "09121200508",
       btnTelegram: "t.me/dastgire_sarem",
       agentsNote: "Wholesale purchasing across Iran is handled through authorized SAREM dealers.",
@@ -395,7 +395,7 @@ window.SAREM_I18N = {
     },
     contact: {
       pageTitle: "Contact SAREM Industrial Group | Sales Phone, WhatsApp, Telegram & Factory",
-      metaDesc: "Direct contact with SAREM sales managers (Mr. Akbari 09121200508 & Mr. Esmaeili 09121134673), Central Office 021-65555211, WhatsApp, Telegram, and Instagram.",
+      metaDesc: "Contact SAREM Sales Dept (Mr. Esmaeili 09121134673), Sales & Dealers Network (Mr. Akbari 09121200508), Central Office 02165555211, WhatsApp, Telegram, and Instagram.",
       eyebrow: "DIRECT CORPORATE CONTACT",
       title: "Contact SAREM; Phone, WhatsApp, Telegram & Instagram",
       subtitle:
@@ -403,7 +403,7 @@ window.SAREM_I18N = {
       factoryTitle: "Factory & Plating Facilities",
       officeTitle: "Central Sales & Distribution Office",
       phonesTitle: "Direct Phone, WhatsApp & Official Channels",
-      wholesaleNote: "Direct sales management: Mr. Akbari (09121200508) & Mr. Esmaeili (09121134673).",
+      wholesaleNote: "Sales Dept: Mr. Esmaeili (09121134673) | Sales & Dealers Network: Mr. Akbari (09121200508)",
       openInstagram: "@dastgire_sarem",
       openTelegram: "t.me/dastgire_sarem",
       openWhatsapp: "09121200508"
@@ -414,7 +414,7 @@ window.SAREM_I18N = {
       items: [
         {
           q: "How can wholesale buyers purchase SAREM cabinet handles in Iran?",
-          a: "SAREM's website is a corporate and product showcase (non-retail). Wholesale buyers across Iran purchase through SAREM's authorized provincial dealers or by contacting our central sales office (Mr. Akbari 09121200508 / Mr. Esmaeili 09121134673)."
+          a: "SAREM's website is a corporate and product showcase (non-retail). Wholesale buyers across Iran purchase through SAREM's authorized provincial dealers or by contacting Sales Dept (Mr. Esmaeili 09121134673) and Sales & Dealers Network (Mr. Akbari 09121200508)."
         },
         {
           q: "What materials and coatings are used in SAREM products?",
@@ -433,10 +433,10 @@ window.SAREM_I18N = {
     inquiryDialog: {
       title: "Price Inquiry & Direct Sales Contact",
       subtitle: "SAREM is a manufacturer (non-retail). For wholesale pricing, stock availability, or your nearest authorized dealer, connect directly via:",
-      salesPerson: "Akbari (09121200508) · Esmaeili (09121134673)",
-      callPrimary: "Akbari · 09121200508",
-      callSecondary: "Esmaeili · 09121134673",
-      callOffice: "021-65555211",
+      salesPerson: "Sales: Esmaeili (09121134673) · Dealers: Akbari (09121200508)",
+      callPrimary: "Akbari (Dealers) · 09121200508",
+      callSecondary: "Esmaeili (Sales) · 09121134673",
+      callOffice: "Central Office · 02165555211",
       whatsappBtn: "09121200508",
       telegramBtn: "t.me/dastgire_sarem",
       instagramBtn: "@dastgire_sarem"
@@ -532,8 +532,8 @@ window.SAREM_I18N = {
       availableColors: "الألوان الرسمية المعتمدة:",
       inquiryHeading: "استعلام أسعار الجملة والتواصل المباشر لهذا الموديل:",
       btnCall: "09121200508",
-      btnCallAkbari: "أكبري · 09121200508",
-      btnCallEsmaeili: "إسماعيلي · 09121134673",
+      btnCallAkbari: "أكبري (الوكلاء) · 09121200508",
+      btnCallEsmaeili: "إسماعيلي (المبيعات) · 09121134673",
       btnWhatsapp: "09121200508",
       btnTelegram: "t.me/dastgire_sarem",
       agentsNote: "تتم طلبات الجملة عبر الوكلاء المعتمدين ومكتب المبيعات المركزي.",
@@ -618,7 +618,7 @@ window.SAREM_I18N = {
     },
     contact: {
       pageTitle: "اتصل بمجموعة صارم الصناعية | المبيعات، واتساب، تيليجرام والمصنع",
-      metaDesc: "أرقام مبيعات صارم (السيد أكبري 09121200508 والسيد إسماعيلي 09121134673)، المكتب الرئيسي 021-65555211، واتساب، تيليجرام وإنستغرام.",
+      metaDesc: "التواصل مع قسم المبيعات (السيد إسماعيلي 09121134673)، وحدة المبيعات وشبكة الوكلاء (السيد أكبري 09121200508)، المكتب الرئيسي 02165555211، واتساب، تيليجرام وإنستغرام.",
       eyebrow: "التواصل المباشر مع قسم المبيعات",
       title: "اتصل بنا؛ الهاتف، واتساب، تيليجرام وإنستغرام صارم",
       subtitle:
@@ -626,7 +626,7 @@ window.SAREM_I18N = {
       factoryTitle: "موقع المصنع ووحدات الإنتاج",
       officeTitle: "المكتب الرئيسي للمبيعات والتوزيع",
       phonesTitle: "الهاتف المباشر وواتساب والقنوات الرسمية",
-      wholesaleNote: "إدارة المبيعات المباشرة: السيد أكبري (09121200508) والسيد إسماعيلي (09121134673).",
+      wholesaleNote: "قسم المبيعات: السيد إسماعيلي (09121134673) | وحدة المبيعات وشبكة الوكلاء: السيد أكبري (09121200508)",
       openInstagram: "@dastgire_sarem",
       openTelegram: "t.me/dastgire_sarem",
       openWhatsapp: "09121200508"
@@ -637,7 +637,7 @@ window.SAREM_I18N = {
       items: [
         {
           q: "كيف يتم شراء منتجات ومقابض خزائن صارم بالجملة؟",
-          a: "موقع مجموعة صارم الصناعية موقع تعريفي بالشركة والكتالوج الرسمي وليس متجراً إلكترونياً للتجزئة. يتم الشراء بالجملة عبر الوكلاء المعتمدين أو بالتنسيق المباشر مع إدارة المبيعات (أكبري 09121200508 / إسماعيلي 09121134673)."
+          a: "موقع مجموعة صارم الصناعية موقع تعريفي بالشركة والكتالوج الرسمي وليس متجراً إلكترونياً للتجزئة. يتم الشراء بالجملة عبر الوكلاء المعتمدين أو بالتنسيق مع قسم المبيعات (إسماعيلي 09121134673) ووحدة شبكة الوكلاء (أكبري 09121200508)."
         },
         {
           q: "ما هي المواد والطلاء المستخدمة في مقابض صارم؟",
@@ -656,10 +656,10 @@ window.SAREM_I18N = {
     inquiryDialog: {
       title: "استعلام الأسعار والتواصل المباشر مع مبيعات صارم",
       subtitle: "الموقع تعريفي غير مخصص للتجزئة. لأسعار الجملة والوكلاء، اختر وسيلة التواصل المناسبة:",
-      salesPerson: "أكبري (09121200508) · إسماعيلي (09121134673)",
-      callPrimary: "أكبري · 09121200508",
-      callSecondary: "إسماعيلي · 09121134673",
-      callOffice: "021-65555211",
+      salesPerson: "المبيعات: إسماعيلي (09121134673) · الوكلاء: أكبري (09121200508)",
+      callPrimary: "أكبري (الوكلاء) · 09121200508",
+      callSecondary: "إسماعيلي (المبيعات) · 09121134673",
+      callOffice: "المكتب الرئيسي · 02165555211",
       whatsappBtn: "09121200508",
       telegramBtn: "t.me/dastgire_sarem",
       instagramBtn: "@dastgire_sarem"

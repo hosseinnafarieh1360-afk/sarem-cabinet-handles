@@ -704,9 +704,19 @@ window.SAREM_COMPANY = {
   },
   salesContacts: [
     {
-      labelFa: "آقای اکبری",
-      labelEn: "Mr. Akbari",
-      labelAr: "السيد أكبري",
+      labelFa: "دپارتمان فروش · آقای اسماعیلی",
+      labelEn: "Sales Dept · Mr. Esmaeili",
+      labelAr: "قسم المبيعات · السيد إسماعيلي",
+      number: "09121134673",
+      displayFa: "09121134673",
+      displayEn: "09121134673",
+      displayAr: "09121134673",
+      whatsapp: null
+    },
+    {
+      labelFa: "واحد فروش و شبکه نمایندگی‌ها · آقای اکبری",
+      labelEn: "Sales & Dealers Network · Mr. Akbari",
+      labelAr: "المبيعات وشبكة الوكلاء · السيد أكبري",
       number: "09121200508",
       displayFa: "09121200508",
       displayEn: "09121200508",
@@ -714,23 +724,13 @@ window.SAREM_COMPANY = {
       whatsapp: "989121200508"
     },
     {
-      labelFa: "آقای اسماعیلی",
-      labelEn: "Mr. Esmaeili",
-      labelAr: "السيد إسماعيلي",
-      number: "09121134673",
-      displayFa: "09121134673",
-      displayEn: "09121134673",
-      displayAr: "09121134673",
-      whatsapp: "989121134673"
-    },
-    {
       labelFa: "دفتر مرکزی و کارخانه",
       labelEn: "Central Office & Factory",
       labelAr: "المكتب الرئيسي والمصنع",
       number: "02165555211",
-      displayFa: "021-65555211",
-      displayEn: "+98 21 6555 5211",
-      displayAr: "021-65555211",
+      displayFa: "02165555211",
+      displayEn: "02165555211",
+      displayAr: "02165555211",
       whatsapp: null
     }
   ],

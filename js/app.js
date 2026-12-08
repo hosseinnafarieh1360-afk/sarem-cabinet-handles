@@ -80,6 +80,21 @@
     return list.find((item) => item.colorKey === colorKey) || list[0];
   }
 
+  function formatSizeLabel(sizeStr) {
+    if (!sizeStr) return "";
+    if (/تک.?پیچ/i.test(sizeStr)) {
+      if (state.lang === "ar") return "مسمار واحد (Single Screw)";
+      if (state.lang === "en") return /Knob/i.test(sizeStr) ? "Single Knob" : "Single Screw";
+      return sizeStr;
+    }
+    if (/دو.?پیچ/i.test(sizeStr)) {
+      if (state.lang === "ar") return "تثبيت بمسمارين (2-Screw)";
+      if (state.lang === "en") return "2-Screw Mount";
+      return sizeStr;
+    }
+    return sizeStr;
+  }
+
   function renderVisualForColor(code, colorKey, eager = false) {
     const p = window.SAREM_PRODUCTS.find((item) => item.code === code);
     const photo = findRealPhoto(code, colorKey);
@@ -90,11 +105,14 @@
         : 'loading="lazy" decoding="async"';
       return `<img src="${assetUrl(photo.src)}" alt="${alt}" class="real-pdf-photo" ${imgAttrs} />`;
     }
-    const pendingTitle = state.lang === "fa" ? `مدل ${code}` : `Model ${code}`;
+    const pendingTitle =
+      state.lang === "ar" ? `موديل ${code}` : state.lang === "fa" ? `مدل ${code}` : `Model ${code}`;
     const pendingDesc =
-      state.lang === "fa"
-        ? "تصویر استودیویی در انتظار بارگذاری"
-        : "Approved studio photo pending";
+      state.lang === "ar"
+        ? "صورة الاستوديو المعتمدة قيد الإضافة"
+        : state.lang === "fa"
+          ? "تصویر استودیویی در انتظار بارگذاری"
+          : "Approved studio photo pending";
     return `
       <div class="brand-pending-vitrine">
         <img src="${assetUrl("assets/brand/sarem-logo-tagline.webp")}" alt="لوگوی گروه صنعتی صارم SAREM - ${pendingTitle}" loading="lazy" decoding="async" />
@@ -178,11 +196,33 @@
     setMeta('meta[property="og:locale"]', localeMap[state.lang] || "fa_IR");
   }
 
+  function setLangMenuOpen(isOpen) {
+    const dropdown = document.getElementById("langToggle");
+    const trigger = document.getElementById("langTriggerBtn");
+    const menu = document.getElementById("langMenu");
+    if (!dropdown || !trigger || !menu) return;
+    menu.classList.toggle("hidden", !isOpen);
+    dropdown.classList.toggle("is-open", isOpen);
+    trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  }
+
   function applyLanguage() {
     document.documentElement.lang = state.lang;
     document.documentElement.dir = state.lang === "en" ? "ltr" : "rtl";
 
     syncSeoMetadata();
+
+    const triggerLabel = document.getElementById("langTriggerLabel");
+    if (triggerLabel) {
+      const shortMap = { fa: "FA", en: "EN", ar: "AR" };
+      triggerLabel.textContent = shortMap[state.lang] || "FA";
+    }
+
+    document.querySelectorAll(".lang-option").forEach((opt) => {
+      const active = opt.dataset.lang === state.lang;
+      opt.classList.toggle("active", active);
+      opt.setAttribute("aria-selected", active ? "true" : "false");
+    });
 
     document.querySelectorAll(".lang-pill").forEach((el) => {
       const active = el.dataset.lang === state.lang;
@@ -194,7 +234,11 @@
       const key = el.getAttribute("data-i18n");
       const val = t(key);
       if (typeof val === "string") {
-        el.textContent = val;
+        if (/0\d{9,10}/.test(val)) {
+          el.innerHTML = val.replace(/(0\d{9,10})/g, '<bdi dir="ltr">$1</bdi>');
+        } else {
+          el.textContent = val;
+        }
       }
     });
 
@@ -247,7 +291,7 @@
       })
       .join("");
 
-    const sizesHtml = p.sizes.map((s) => `<span class="size-pill">${s}</span>`).join("");
+    const sizesHtml = p.sizes.map((s) => `<span class="size-pill" dir="auto">${formatSizeLabel(s)}</span>`).join("");
 
     return `
       <article class="product-card" id="product-${p.code}" data-code="${p.code}">
@@ -492,9 +536,11 @@
           .join("");
       } else {
         const noPhotoMsg =
-          state.lang === "fa"
-            ? "تصاویر واقعی این مدل پس از تأیید نهایی شرکت در این بخش قرار می‌گیرند. برای دریافت تصویر کاتالوگ از واحد فروش استعلام بگیرید."
-            : "Approved studio photos for this model will be added here soon. Contact our sales team for the official catalog sheet.";
+          state.lang === "ar"
+            ? "ستُضاف صور الاستوديو المعتمدة لهذا الموديل قريباً. تواصل مع قسم المبيعات للحصول على ورقة الكتالوج الرسمية."
+            : state.lang === "fa"
+              ? "تصاویر واقعی این مدل پس از تأیید نهایی شرکت در این بخش قرار می‌گیرند. برای دریافت تصویر کاتالوگ از واحد فروش استعلام بگیرید."
+              : "Approved studio photos for this model will be added here soon. Contact our sales team for the official catalog sheet.";
         galleryGrid.innerHTML = `<p style="margin:0; font-size:0.86rem; color:var(--text-secondary); grid-column:1/-1;">${noPhotoMsg}</p>`;
       }
     }
@@ -514,7 +560,7 @@
     if (specSizesVal) {
       const sep = state.lang === "en" ? ", " : " ، ";
       specSizesVal.innerHTML = p.sizes
-        .map((s) => `<bdi dir="auto" class="spec-size-token">${s}</bdi>`)
+        .map((s) => `<bdi dir="auto" class="spec-size-token">${formatSizeLabel(s)}</bdi>`)
         .join(sep);
     }
     if (specMatVal) specMatVal.textContent = t(`catalog.materials.${p.material}`);
@@ -561,7 +607,7 @@
         badge: "دفتر مرکزی پخش و هماهنگی",
         title: "دفتر مرکزی فروش صارم — تهران",
         address: "تهران، بزرگراه جلال آل‌احمد، محدوده شهرک آزمایش",
-        managers: "مدیریت و هماهنگی فروش: آقای اکبری و آقای اسماعیلی",
+        managers: "دپارتمان فروش: اسماعیلی (09121134673) | شبکه نمایندگی‌ها: اکبری (09121200508)",
         note: "معرفی نزدیک‌ترین نمایندگی فعال در استان شما، ثبت سفارش عمده همکاران و هماهنگی ارسال بار به سراسر کشور."
       },
       {
@@ -584,7 +630,7 @@
         badge: "Central Distribution Hub",
         title: "SAREM Central Sales Office — Tehran",
         address: "Jalal Al-Ahmad Hwy, Shahrak-e Azmayesh, Tehran",
-        managers: "Sales Coordination: Mr. Akbari & Mr. Esmaeili",
+        managers: "Sales Dept: Esmaeili (09121134673) | Dealers Network: Akbari (09121200508)",
         note: "Locate your nearest provincial dealer, coordinate bulk orders, and arrange nationwide freight dispatch."
       },
       {
@@ -607,7 +653,7 @@
         badge: "المركز الرئيسي للمبيعات والتوزيع",
         title: "المكتب الرئيسي لمبيعات صارم — طهران",
         address: "طهران، طريق جلال آل أحمد السريع، منطقة شهرك آزمايش",
-        managers: "إدارة المبيعات: السيد أكبري (09121200508) والسيد إسماعيلي (09121134673)",
+        managers: "قسم المبيعات: إسماعيلي (09121134673) | شبكة الوكلاء: أكبري (09121200508)",
         note: "توجيهكم إلى أقرب وكيل معتمد، تنسيق طلبات الجملة، وترتيب الشحن لجميع المناطق."
       },
       {
@@ -801,11 +847,11 @@
       </button>
       <div class="mobile-nav-socials">
         <a href="${buildWhatsappUrl(detailCode || null, state.detailColor)}" target="_blank" rel="noopener noreferrer" class="mobile-social-chip mobile-social-chip--wa" aria-label="WhatsApp 09121200508">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.07c-.24.68-1.41 1.31-1.95 1.39-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z" /></svg>
           <span dir="ltr">09121200508</span>
         </a>
         <a href="https://t.me/dastgire_sarem" target="_blank" rel="noopener noreferrer" class="mobile-social-chip" aria-label="Telegram t.me/dastgire_sarem">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.93 3.29a1.15 1.15 0 0 0-1.18-.17L2.68 10.6a1.1 1.1 0 0 0 .06 2.07l4.64 1.54 1.77 5.57a1.1 1.1 0 0 0 1.83.46l2.58-2.46 4.74 3.49a1.14 1.14 0 0 0 1.79-.68l2.24-16.1a1.14 1.14 0 0 0-.4-1.2zm-4.18 3.63-7.63 6.89-.3 3.22-1.19-3.73 9.12-6.38z" /></svg>
           <span dir="ltr">t.me/dastgire_sarem</span>
         </a>
       </div>
@@ -833,22 +879,54 @@
 
   function bindEvents() {
     const langContainer = document.getElementById("langToggle");
+    const langTrigger = document.getElementById("langTriggerBtn");
+    const langMenu = document.getElementById("langMenu");
     if (langContainer) {
-      langContainer.addEventListener("click", (e) => {
-        const pill = e.target.closest(".lang-pill[data-lang]");
-        let nextLang;
-        if (pill && ["fa", "en", "ar"].includes(pill.dataset.lang)) {
-          nextLang = pill.dataset.lang;
-        } else {
-          const order = ["fa", "en", "ar"];
-          nextLang = order[(order.indexOf(state.lang) + 1) % order.length];
-        }
-        if (nextLang !== state.lang) {
-          state.lang = nextLang;
-          localStorage.setItem(STORAGE_LANG, state.lang);
-          applyLanguage();
-        }
-      });
+      if (langTrigger && langMenu) {
+        langTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = langMenu.classList.contains("hidden");
+          setMobileNavOpen(false);
+          setLangMenuOpen(willOpen);
+        });
+        langMenu.addEventListener("click", (e) => {
+          const opt = e.target.closest(".lang-option[data-lang]");
+          if (!opt) return;
+          const nextLang = opt.dataset.lang;
+          setLangMenuOpen(false);
+          if (["fa", "en", "ar"].includes(nextLang) && nextLang !== state.lang) {
+            state.lang = nextLang;
+            localStorage.setItem(STORAGE_LANG, state.lang);
+            applyLanguage();
+          }
+        });
+        document.addEventListener("click", (e) => {
+          if (!langMenu.classList.contains("hidden") && !e.target.closest("#langToggle")) {
+            setLangMenuOpen(false);
+          }
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !langMenu.classList.contains("hidden")) {
+            setLangMenuOpen(false);
+          }
+        });
+      } else {
+        langContainer.addEventListener("click", (e) => {
+          const pill = e.target.closest(".lang-pill[data-lang]");
+          let nextLang;
+          if (pill && ["fa", "en", "ar"].includes(pill.dataset.lang)) {
+            nextLang = pill.dataset.lang;
+          } else {
+            const order = ["fa", "en", "ar"];
+            nextLang = order[(order.indexOf(state.lang) + 1) % order.length];
+          }
+          if (nextLang !== state.lang) {
+            state.lang = nextLang;
+            localStorage.setItem(STORAGE_LANG, state.lang);
+            applyLanguage();
+          }
+        });
+      }
     }
 
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
