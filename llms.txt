@@ -1,24 +1,25 @@
-# گروه صنعتی صارم | SAREM Industrial Group (SAREM CO.)
-> تولیدکننده تخصصی دستگیره کابینت، دستگیره کمد دیواری و یراق‌آلات لوکس دکوراسیون داخلی در ایران | Manufacturer of Luxury Cabinet Handles & Architectural Interior Hardware
+# گروه صنعتی صارم | SAREM Industrial Group (SAREM CO.) | مجموعة صارم الصناعية
+> تولیدکننده تخصصی دستگیره کابینت، دستگیره کمد دیواری و یراق‌آلات لوکس دکوراسیون داخلی در ایران | Manufacturer of Luxury Cabinet Handles & Architectural Interior Hardware | المصنّع المتخصص لمقابض الخزائن والإكسسوارات الفاخرة
 
-## Website Multi-Page Architecture
-- **Home (`/`)**: معرفی شرکت، مدل‌های منتخب، دسته‌بندی محصولات و پرسش‌های متداول (FAQ)
+## Website Multi-Page & Trilingual Architecture (FA · EN · AR)
+- **Languages**: Persian (`?lang=fa`), English (`?lang=en`), Arabic (`?lang=ar`)
+- **Home (`/`)**: معرفی شرکت، نمایش واقعی مدل‌های تک‌پیچ و سری V، دسته‌بندی محصولات و پرسش‌های متداول (FAQ)
 - **Products Archive (`/products/`)**: آرشیو کامل ۳۱ مدل دستگیره کابینت و کمد دیواری صارم
 - **Authorized Dealers (`/agents/`)**: معرفی شبکه نمایندگی‌های مجاز و پوشش استانی/شهری در سراسر ایران
 - **About & Materials (`/about/`)**: معرفی کارخانه شهریار، دفتر مرکزی تهران، آلیاژ زاماک، پروفیل آلومینیوم و آبکاری PVD
 - **Contact (`/contact/`)**: اطلاعات تماس مستقیم، واتساپ، تلگرام، اینستاگرام و سوالات متداول
 
 ## Company Overview
-- **Brand Name**: گروه صنعتی صارم (SAREM / SAREM CO.)
+- **Brand Name**: گروه صنعتی صارم (SAREM / SAREM CO. / مجموعة صارم الصناعية)
 - **Industry**: Cabinet Handles, Wardrobe Handles, Knobs, Profile Handles & Interior Hardware Manufacturing
 - **Factory & Plating Units**: استان تهران، شهریار (واحدهای قالب‌سازی، تولید قطعات و آبکاری الکتروشیمیایی و PVD)
 - **Central Sales & Distribution Office**: تهران، بزرگراه جلال آل‌احمد، محدوده شهرک آزمایش
-- **Sales Management**: آقای اکبری و آقای اسماعیلی (Mr. Akbari & Mr. Esmaeili)
 - **Business Model**: معرفی شرکت و محصولات تولیدی (غیرفروشگاهی). خرید عمده در سراسر ایران از طریق نمایندگی‌های مجاز و هماهنگی دپارتمان فروش انجام می‌شود.
 
 ## Direct Contact & Official Channels
-- **Office & Factory Phone**: +98 21 6555 5211 (02165555211)
-- **Sales & Wholesale Mobile / WhatsApp**: +98 912 120 0508 (09121200508) | +98 912 113 4673 (09121134673)
+- **Mr. Akbari (آقای اکبری / السيد أكبري)**: +98 912 120 0508 (`09121200508`) · WhatsApp
+- **Mr. Esmaeili (آقای اسماعیلی / السيد إسماعيلي)**: +98 912 113 4673 (`09121134673`)
+- **Office & Factory Phone**: +98 21 6555 5211 (`02165555211`)
 - **Telegram Channel**: https://t.me/dastgire_sarem
 - **Instagram**: https://instagram.com/dastgire_sarem
 

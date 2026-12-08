@@ -8,10 +8,17 @@
 
   const urlParams = new URLSearchParams(window.location.search);
   const initialCat = urlParams.get("cat") || "all";
+  const paramLang = urlParams.get("lang");
+  const savedLang = localStorage.getItem(STORAGE_LANG);
+  const initialLang = ["fa", "en", "ar"].includes(paramLang)
+    ? paramLang
+    : ["fa", "en", "ar"].includes(savedLang)
+      ? savedLang
+      : "fa";
 
   const state = {
-    lang: localStorage.getItem(STORAGE_LANG) === "en" ? "en" : "fa",
-    heroModel: "S401",
+    lang: initialLang,
+    heroModel: "S10",
     heroColor: "Golden",
     activeCategory: initialCat,
     searchQuery: "",
@@ -55,9 +62,12 @@
   }
 
   function getColorLabel(colorKey) {
-    if (!colorKey) return state.lang === "fa" ? "نمای اصلی محصول" : "Main Product View";
+    if (!colorKey) {
+      if (state.lang === "ar") return "المظهر الرئيسي للمنتج";
+      return state.lang === "fa" ? "نمای اصلی محصول" : "Main Product View";
+    }
     const c = window.SAREM_COLORS[colorKey];
-    return c ? c[state.lang] : colorKey;
+    return c ? c[state.lang] || c.en : colorKey;
   }
 
   function getPhotosForProduct(code) {
@@ -99,41 +109,85 @@
     let msg;
     if (code) {
       const colorName = getColorLabel(colorKey);
-      msg =
-        state.lang === "fa"
-          ? `سلام وقت بخیر، از سایت گروه صنعتی صارم برای استعلام قیمت دستگیره مدل ${code} (${colorName}) پیام می‌دهم.`
-          : `Hello SAREM Sales Team, I would like to inquire about wholesale pricing for model ${code} (${colorName}).`;
+      if (state.lang === "ar") {
+        msg = `مرحباً، أود الاستعلام عن أسعار الجملة لمقبض صارم موديل ${code} (${colorName}).`;
+      } else if (state.lang === "fa") {
+        msg = `سلام وقت بخیر، از سایت گروه صنعتی صارم برای استعلام قیمت دستگیره مدل ${code} (${colorName}) پیام می‌دهم.`;
+      } else {
+        msg = `Hello SAREM Sales Team, I would like to inquire about wholesale pricing for model ${code} (${colorName}).`;
+      }
     } else {
-      msg =
-        state.lang === "fa"
-          ? "سلام وقت بخیر، از وب‌سایت گروه صنعتی صارم برای استعلام قیمت عمده و معرفی نمایندگی پیام می‌دهم."
-          : "Hello SAREM Sales Team, I would like to inquire about wholesale pricing and authorized dealers.";
+      if (state.lang === "ar") {
+        msg = "مرحباً، أود الاستعلام عن أسعار الجملة ومعرفة أقرب وكيل معتمد لمجموعة صارم.";
+      } else if (state.lang === "fa") {
+        msg = "سلام وقت بخیر، از وب‌سایت گروه صنعتی صارم برای استعلام قیمت عمده و معرفی نمایندگی پیام می‌دهم.";
+      } else {
+        msg = "Hello SAREM Sales Team, I would like to inquire about wholesale pricing and authorized dealers.";
+      }
     }
     return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
   }
 
-  function applyLanguage() {
-    const isFa = state.lang === "fa";
-    document.documentElement.lang = state.lang;
-    document.documentElement.dir = isFa ? "rtl" : "ltr";
-
-    if (pageType === "home") document.title = t("home.pageTitle");
-    else if (pageType === "products") document.title = t("catalog.pageTitle");
-    else if (pageType === "agents") document.title = t("agents.pageTitle");
-    else if (pageType === "about") document.title = t("about.pageTitle");
-    else if (pageType === "contact") document.title = t("contact.pageTitle");
-    else if (pageType === "product-detail" && detailCode) {
+  function syncSeoMetadata() {
+    let pageTitle = document.title;
+    let pageDesc = "";
+    if (pageType === "home") {
+      pageTitle = t("home.pageTitle");
+      pageDesc = t("home.metaDesc");
+    } else if (pageType === "products") {
+      pageTitle = t("catalog.pageTitle");
+      pageDesc = t("catalog.metaDesc");
+    } else if (pageType === "agents") {
+      pageTitle = t("agents.pageTitle");
+      pageDesc = t("agents.metaDesc");
+    } else if (pageType === "about") {
+      pageTitle = t("about.pageTitle");
+      pageDesc = t("about.metaDesc");
+    } else if (pageType === "contact") {
+      pageTitle = t("contact.pageTitle");
+      pageDesc = t("contact.metaDesc");
+    } else if (pageType === "product-detail" && detailCode) {
       const p = window.SAREM_PRODUCTS.find((item) => item.code === detailCode);
       if (p) {
-        document.title =
-          state.lang === "fa"
-            ? `${p.name.fa} | سایزها، رنگ‌بندی و مشخصات | گروه صنعتی صارم`
-            : `${p.name.en} | Specs, Sizes & Finish Gallery | SAREM CO.`;
+        const sizesStr = p.sizes.join(", ");
+        const colorsStr = p.colors.map((ck) => getColorLabel(ck)).join(", ");
+        if (state.lang === "ar") {
+          pageTitle = `${p.name.ar} | المقاسات والألوان والمواصفات | مجموعة صارم`;
+          pageDesc = `المواصفات الفنية، جدول المقاسات (${sizesStr}) والألوان (${colorsStr}) لمنتج ${p.name.ar} من مجموعة صارم الصناعية.`;
+        } else if (state.lang === "fa") {
+          pageTitle = `${p.name.fa} | سایزها، رنگ‌بندی و مشخصات | گروه صنعتی صارم`;
+          pageDesc = `مشخصات فنی، جدول سایزها (${sizesStr}) و رنگ‌بندی (${colorsStr}) ${p.name.fa} تولید گروه صنعتی صارم (SAREM CO.).`;
+        } else {
+          pageTitle = `${p.name.en} | Specs, Sizes & Finish Gallery | SAREM CO.`;
+          pageDesc = `Technical specs, center-to-center sizes (${sizesStr}), and finish options (${colorsStr}) for ${p.name.en} manufactured by SAREM CO.`;
+        }
       }
     }
 
+    document.title = pageTitle;
+    const setMeta = (sel, val) => {
+      const el = document.querySelector(sel);
+      if (el && typeof val === "string" && val.length > 0) el.setAttribute("content", val);
+    };
+    setMeta('meta[name="description"]', pageDesc);
+    setMeta('meta[property="og:title"]', pageTitle);
+    setMeta('meta[property="og:description"]', pageDesc);
+    setMeta('meta[name="twitter:title"]', pageTitle);
+    setMeta('meta[name="twitter:description"]', pageDesc);
+    const localeMap = { fa: "fa_IR", en: "en_US", ar: "ar_AE" };
+    setMeta('meta[property="og:locale"]', localeMap[state.lang] || "fa_IR");
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === "en" ? "ltr" : "rtl";
+
+    syncSeoMetadata();
+
     document.querySelectorAll(".lang-pill").forEach((el) => {
-      el.classList.toggle("active", el.dataset.lang === state.lang);
+      const active = el.dataset.lang === state.lang;
+      el.classList.toggle("active", active);
+      el.setAttribute("aria-pressed", active ? "true" : "false");
     });
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -163,12 +217,16 @@
     const photos = getPhotosForProduct(p.code);
     const badgeLabel =
       photos.length > 0
-        ? state.lang === "fa"
-          ? `${photos.length} عکس واقعی`
-          : `${photos.length} real photos`
-        : state.lang === "fa"
-          ? `${p.colors.length} رنگ`
-          : `${p.colors.length} finishes`;
+        ? state.lang === "ar"
+          ? `${photos.length} صور حقيقية`
+          : state.lang === "fa"
+            ? `${photos.length} عکس واقعی`
+            : `${photos.length} real photos`
+        : state.lang === "ar"
+          ? `${p.colors.length} ألوان`
+          : state.lang === "fa"
+            ? `${p.colors.length} رنگ`
+            : `${p.colors.length} finishes`;
     const href = productPageUrl(p.code);
 
     const swatchesHtml = p.colors
@@ -246,7 +304,12 @@
       catsGrid.innerHTML = Object.keys(cats)
         .map((key) => {
           const count = window.SAREM_PRODUCTS.filter((p) => p.category === key).length;
-          const countTxt = state.lang === "fa" ? `${count} مدل تولیدی` : `${count} models`;
+          const countTxt =
+            state.lang === "ar"
+              ? `${count} موديلاً`
+              : state.lang === "fa"
+                ? `${count} مدل تولیدی`
+                : `${count} models`;
           return `
             <a href="products/index.html?cat=${key}" class="home-cat-card">
               <strong>${cats[key]}</strong>
@@ -349,7 +412,20 @@
     const list = window.SAREM_PRODUCTS.filter((p) => {
       if (state.activeCategory !== "all" && p.category !== state.activeCategory) return false;
       if (q) {
-        const hay = [p.code, p.name.fa, p.name.en, p.shortTag.fa, p.shortTag.en, p.desc.fa, p.desc.en, ...p.sizes, ...p.colors]
+        const hay = [
+          p.code,
+          p.name.fa,
+          p.name.en,
+          p.name.ar,
+          p.shortTag.fa,
+          p.shortTag.en,
+          p.shortTag.ar,
+          p.desc.fa,
+          p.desc.en,
+          p.desc.ar,
+          ...p.sizes,
+          ...p.colors
+        ]
           .join(" ")
           .toLowerCase();
         if (!hay.includes(q)) return false;
@@ -397,7 +473,13 @@
         galleryGrid.innerHTML = photos
           .map((ph) => {
             const activeClass = ph.colorKey === state.detailColor ? "active" : "";
-            const cap = state.lang === "fa" ? ph.labelFa : ph.labelEn;
+            const cap = ph.colorKey
+              ? getColorLabel(ph.colorKey)
+              : state.lang === "ar"
+                ? "عرض المجموعة الكاملة"
+                : state.lang === "fa"
+                  ? ph.labelFa
+                  : ph.labelEn;
             return `
               <button type="button" class="gallery-thumb-card ${activeClass}" data-detail-color="${ph.colorKey}">
                 <div class="gallery-thumb-svg">
@@ -430,7 +512,7 @@
     const specColorsVal = document.getElementById("specColorsCountVal");
     if (specCatVal) specCatVal.textContent = t(`catalog.categories.${p.category}`);
     if (specSizesVal) {
-      const sep = state.lang === "fa" ? " ، " : ", ";
+      const sep = state.lang === "en" ? ", " : " ، ";
       specSizesVal.innerHTML = p.sizes
         .map((s) => `<bdi dir="auto" class="spec-size-token">${s}</bdi>`)
         .join(sep);
@@ -438,7 +520,11 @@
     if (specMatVal) specMatVal.textContent = t(`catalog.materials.${p.material}`);
     if (specColorsVal) {
       specColorsVal.textContent =
-        state.lang === "fa" ? `${p.colors.length} رنگ رسمی` : `${p.colors.length} official finishes`;
+        state.lang === "ar"
+          ? `${p.colors.length} لوناً رسمياً`
+          : state.lang === "fa"
+            ? `${p.colors.length} رنگ رسمی`
+            : `${p.colors.length} official finishes`;
     }
 
     const colorsWrap = document.getElementById("detailColorsGrid");
@@ -516,7 +602,30 @@
         note: "Established hardware distributors interested in representing SAREM in their province can reach out directly."
       }
     ];
-    const list = state.lang === "fa" ? faCards : enCards;
+    const arCards = [
+      {
+        badge: "المركز الرئيسي للمبيعات والتوزيع",
+        title: "المكتب الرئيسي لمبيعات صارم — طهران",
+        address: "طهران، طريق جلال آل أحمد السريع، منطقة شهرك آزمايش",
+        managers: "إدارة المبيعات: السيد أكبري (09121200508) والسيد إسماعيلي (09121134673)",
+        note: "توجيهكم إلى أقرب وكيل معتمد، تنسيق طلبات الجملة، وترتيب الشحن لجميع المناطق."
+      },
+      {
+        badge: "شبكة الوكلاء في المحافظات",
+        title: "الموزعون والوكلاء المعتمدون (بما في ذلك صارم يراق)",
+        address: "تغطية شاملة في طهران وعواصم المحافظات",
+        managers: "توريد متخصص لتجار الجملة وورش الخزائن والمطابخ",
+        note: "للحصول على عنوان ورقم أقرب وكيل رسمي في مدينتكم تواصلوا مباشرة عبر الهاتف أو واتساب أو تيليجرام."
+      },
+      {
+        badge: "شراكة الوكالة المعتمدة",
+        title: "طلب اعتماد وكالة مبيعات صارم",
+        address: "متاح للموزعين المعتمدين لإكسسوارات الخزائن",
+        managers: "دعم كامل لمجموعة الـ ٣١ موديلاً بشروط الجملة",
+        note: "يمكن لشركات التوزيع المتخصصة التواصل مع قسم المبيعات لمناقشة شروط الوكالة."
+      }
+    ];
+    const list = state.lang === "ar" ? arCards : state.lang === "fa" ? faCards : enCards;
     cardsGrid.innerHTML = list
       .map(
         (c) => `
@@ -530,6 +639,21 @@
       `
       )
       .join("");
+
+    const provincesGrid = document.querySelector("#provincesCoverage .provinces-grid");
+    const provinces = t("agents.provinces");
+    if (provincesGrid && Array.isArray(provinces)) {
+      provincesGrid.innerHTML = provinces
+        .map(
+          (pr) => `
+          <div class="province-card">
+            <strong>${pr.name}</strong>
+            <span>${pr.cities}</span>
+          </div>
+        `
+        )
+        .join("");
+    }
   }
 
   function renderAboutPage() {
@@ -589,14 +713,21 @@
     const phonesList = document.getElementById("phonesList");
     if (phonesList) {
       phonesList.innerHTML = info.salesContacts
-        .map(
-          (c) => `
-          <a href="tel:${c.number}" class="phone-box">
-            <span>${state.lang === "fa" ? c.labelFa : c.labelEn}</span>
-            <strong>${state.lang === "fa" ? c.displayFa : c.displayEn}</strong>
+        .map((c) => {
+          const lbl = state.lang === "ar" ? c.labelAr : state.lang === "fa" ? c.labelFa : c.labelEn;
+          const disp = state.lang === "ar" ? c.displayAr : state.lang === "fa" ? c.displayFa : c.displayEn;
+          return `
+          <a href="tel:${c.number}" class="phone-box" aria-label="${lbl} ${c.number}">
+            <span class="phone-box-head">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>${lbl}</span>
+            </span>
+            <strong>${disp}</strong>
           </a>
-        `
-        )
+        `;
+        })
         .join("");
     }
 
@@ -634,7 +765,13 @@
     if (!mobileNav) return;
 
     if (mobileMenuBtn) {
-      mobileMenuBtn.setAttribute("aria-label", state.lang === "fa" ? "باز و بسته کردن منو" : "Toggle navigation menu");
+      const menuAria =
+        state.lang === "ar"
+          ? "فتح وإغلاق القائمة"
+          : state.lang === "fa"
+            ? "باز و بسته کردن منو"
+            : "Toggle navigation menu";
+      mobileMenuBtn.setAttribute("aria-label", menuAria);
     }
 
     const activeKeyMap = {
@@ -658,15 +795,19 @@
     }
 
     const inquiryLabel = t("nav.inquiryBtn");
-    const waLabel = state.lang === "fa" ? "واتساپ فروش" : "WhatsApp Sales";
-    const tgLabel = state.lang === "fa" ? "تلگرام صارم" : "Telegram";
     footerBox.innerHTML = `
       <button type="button" class="btn btn-gold mobile-nav-inquiry" id="mobileNavInquiryBtn">
         ${inquiryLabel}
       </button>
       <div class="mobile-nav-socials">
-        <a href="${buildWhatsappUrl(detailCode || null, state.detailColor)}" target="_blank" rel="noopener noreferrer" class="mobile-social-chip mobile-social-chip--wa">${waLabel}</a>
-        <a href="https://t.me/dastgire_sarem" target="_blank" rel="noopener noreferrer" class="mobile-social-chip">${tgLabel}</a>
+        <a href="${buildWhatsappUrl(detailCode || null, state.detailColor)}" target="_blank" rel="noopener noreferrer" class="mobile-social-chip mobile-social-chip--wa" aria-label="WhatsApp 09121200508">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>
+          <span dir="ltr">09121200508</span>
+        </a>
+        <a href="https://t.me/dastgire_sarem" target="_blank" rel="noopener noreferrer" class="mobile-social-chip" aria-label="Telegram t.me/dastgire_sarem">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
+          <span dir="ltr">t.me/dastgire_sarem</span>
+        </a>
       </div>
     `;
   }
@@ -691,12 +832,22 @@
   }
 
   function bindEvents() {
-    const langBtn = document.getElementById("langToggle");
-    if (langBtn) {
-      langBtn.addEventListener("click", () => {
-        state.lang = state.lang === "fa" ? "en" : "fa";
-        localStorage.setItem(STORAGE_LANG, state.lang);
-        applyLanguage();
+    const langContainer = document.getElementById("langToggle");
+    if (langContainer) {
+      langContainer.addEventListener("click", (e) => {
+        const pill = e.target.closest(".lang-pill[data-lang]");
+        let nextLang;
+        if (pill && ["fa", "en", "ar"].includes(pill.dataset.lang)) {
+          nextLang = pill.dataset.lang;
+        } else {
+          const order = ["fa", "en", "ar"];
+          nextLang = order[(order.indexOf(state.lang) + 1) % order.length];
+        }
+        if (nextLang !== state.lang) {
+          state.lang = nextLang;
+          localStorage.setItem(STORAGE_LANG, state.lang);
+          applyLanguage();
+        }
       });
     }
 

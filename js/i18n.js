@@ -14,6 +14,7 @@ window.SAREM_I18N = {
     },
     home: {
       pageTitle: "گروه صنعتی صارم | تولیدکننده تخصصی دستگیره کابینت و یراق‌آلات لوکس",
+      metaDesc: "وب‌سایت رسمی گروه صنعتی صارم (SAREM CO.)؛ تولیدکننده تخصصی ۳۱ مدل دستگیره کابینت، دستگیره کمد دیواری سری V، دستگیره دکمه‌ای، توکار و سنگی با آلیاژ زاماک، آلومینیوم و آبکاری PVD در ایران.",
       eyebrow: "وب‌سایت رسمی گروه صنعتی صارم · کاتالوگ ۱۴۰۴ / ۲۰۲۵",
       titleLine1: "تولیدکننده تخصصی دستگیره کابینت",
       titleLine2: "و یراق‌آلات لوکس دکوراسیون",
@@ -42,6 +43,7 @@ window.SAREM_I18N = {
     },
     catalog: {
       pageTitle: "آرشیو محصولات تولیدی صارم | کاتالوگ ۳۱ مدل دستگیره کابینت و کمد",
+      metaDesc: "آرشیو کامل ۳۱ مدل دستگیره کابینت، دستگیره کمد دیواری سری V، دستگیره دکمه‌ای، توکار و کلاسیک سنگی گروه صنعتی صارم با صفحه اختصاصی مشخصات و رنگ‌بندی برای هر محصول.",
       eyebrow: "آرشیو رسمی محصولات تولیدی",
       title: "کاتالوگ کامل دستگیره کابینت و کمد صارم",
       subtitle:
@@ -83,15 +85,18 @@ window.SAREM_I18N = {
       specCatalogPage: "شماره صفحه کاتالوگ رسمی",
       availableColors: "رنگ‌بندی رسمی تولیدشده:",
       inquiryHeading: "استعلام قیمت همکار و ارتباط مستقیم برای این مدل:",
-      btnCall: "تماس: ۰۹۱۲۱۲۰۰۵۰۸",
-      btnWhatsapp: "استعلام در واتساپ",
-      btnTelegram: "کانال تلگرام صارم",
+      btnCall: "09121200508",
+      btnCallAkbari: "اکبری · 09121200508",
+      btnCallEsmaeili: "اسماعیلی · 09121134673",
+      btnWhatsapp: "09121200508",
+      btnTelegram: "t.me/dastgire_sarem",
       agentsNote: "خرید عمده در سراسر ایران از طریق نمایندگی‌های مجاز صارم انجام می‌شود.",
       agentsLink: "مشاهده صفحه نمایندگی‌ها",
       relatedTitle: "مدل‌های مشابه در این دسته‌بندی"
     },
     agents: {
       pageTitle: "نمایندگی‌ها و مراکز پخش مجاز گروه صنعتی صارم در سراسر ایران",
+      metaDesc: "معرفی شبکه نمایندگی‌های مجاز و مراکز پخش عمده گروه صنعتی صارم در تهران و استان‌های ایران. راهنمای خرید عمده دستگیره کابینت صارم.",
       eyebrow: "شبکه فروش عمده و نمایندگی‌ها",
       title: "نمایندگی‌ها و مراکز پخش مجاز صارم در سراسر ایران",
       lead:
@@ -99,14 +104,27 @@ window.SAREM_I18N = {
       provincesTitle: "پوشش استانی و شهرهای بزرگ تحت سرویس نمایندگی‌های صارم",
       provincesIntro:
         "محصولات گروه صنعتی صارم از طریق دفتر مرکزی تهران و شبکه عاملان پخش و نمایندگی‌ها (از جمله صارم یراق) در استان‌ها و کلان‌شهرهای زیر عرضه می‌شود. برای دریافت آدرس و شماره تماس دقیق نماینده شهر خود، با دپارتمان فروش تماس بگیرید.",
+      provinces: [
+        { name: "استان تهران و حومه", cities: "تهران، شهریار، اسلامشهر، رباط‌کریم، ورامین، پردیس و دماوند (دفتر مرکزی جلال آل‌احمد / شهرک آزمایش)" },
+        { name: "استان البرز", cities: "کرج، فردیس، مهرشهر، محمدشهر و هشتگرد" },
+        { name: "استان اصفهان", cities: "اصفهان، کاشان، خمینی‌شهر، نجف‌آباد و شاهین‌شهر" },
+        { name: "استان خراسان رضوی", cities: "مشهد، نیشابور، سبزوار و تربت‌حیدریه" },
+        { name: "استان فارس", cities: "شیراز، مرودشت، جهرم و کازرون" },
+        { name: "استان آذربایجان شرقی", cities: "تبریز، مراغه، مرند و اهر" },
+        { name: "استان خوزستان", cities: "اهواز، دزفول، آبادان، ماهشهر و بهبهان" },
+        { name: "استان مازندران و گیلان", cities: "ساری، بابل، آمل، قائم‌شهر، نوشهر، رشت، لاهیجان و انزلی" },
+        { name: "استان‌های مرکزی و غربی کشور", cities: "قم، اراک، قزوین، همدان، زنجان، کرمانشاه، سنندج و ارومیه" },
+        { name: "استان‌های مرکزی، شرقی و جنوبی", cities: "یزد، کرمان، بندرعباس، بوشهر، زاهدان و گرگان" }
+      ],
       bannerTitle: "استعلام نمایندگی استان یا درخواست اخذ نمایندگی",
       bannerDesc: "برای معرفی نزدیک‌ترین نماینده رسمی در استان شما یا بررسی شرایط اخذ نمایندگی فروش عمده:",
-      btnCall: "تماس: ۰۹۱۲۱۲۰۰۵۰۸",
-      btnWhatsapp: "پیام در واتساپ",
-      btnTelegram: "کانال تلگرام صارم"
+      btnCall: "09121200508",
+      btnWhatsapp: "09121200508",
+      btnTelegram: "t.me/dastgire_sarem"
     },
     about: {
       pageTitle: "درباره گروه صنعتی صارم | کارخانه، متریال زاماک و آلومینیوم و آبکاری PVD",
+      metaDesc: "معرفی کارخانه‌های گروه صنعتی صارم در شهریار، دفتر مرکزی تهران، آلیاژ زاماک، پروفیل آلومینیوم سری V و پوشش‌های مقاوم PVD.",
       eyebrow: "معرفی شرکت و فناوری تولید",
       title: "درباره گروه صنعتی صارم؛ از قالب‌سازی دقیق تا آبکاری PVD",
       lead:
@@ -154,6 +172,7 @@ window.SAREM_I18N = {
     },
     contact: {
       pageTitle: "تماس با گروه صنعتی صارم | تلفن فروش، واتساپ، تلگرام و آدرس کارخانه",
+      metaDesc: "شماره‌های تماس دپارتمان فروش (اکبری 09121200508 و اسماعیلی 09121134673)، دفتر مرکزی 02165555211، واتساپ، تلگرام و اینستاگرام گروه صنعتی صارم.",
       eyebrow: "ارتباط مستقیم با واحد فروش",
       title: "تماس با ما؛ تلفن، واتساپ، تلگرام و اینستاگرام صارم",
       subtitle:
@@ -161,10 +180,10 @@ window.SAREM_I18N = {
       factoryTitle: "موقعیت کارخانه و واحدهای تولید",
       officeTitle: "دفتر مرکزی فروش و توزیع",
       phonesTitle: "تماس، واتساپ و شبکه‌های رسمی",
-      wholesaleNote: "پاسخگویی دپارتمان فروش (آقای اکبری و آقای اسماعیلی) از طریق تماس تلفنی، واتساپ و تلگرام.",
-      openInstagram: "صفحه اینستاگرام صارم",
-      openTelegram: "کانال تلگرام صارم",
-      openWhatsapp: "چت واتساپ فروش"
+      wholesaleNote: "پاسخگویی مستقیم دپارتمان فروش: آقای اکبری (09121200508) و آقای اسماعیلی (09121134673).",
+      openInstagram: "@dastgire_sarem",
+      openTelegram: "t.me/dastgire_sarem",
+      openWhatsapp: "09121200508"
     },
     faq: {
       eyebrow: "پاسخ به پرسش‌های متداول",
@@ -172,7 +191,7 @@ window.SAREM_I18N = {
       items: [
         {
           q: "نحوه خرید محصولات و دستگیره‌های کابینت صارم در ایران چگونه است؟",
-          a: "وب‌سایت گروه صنعتی صارم جهت معرفی شرکت و کاتالوگ محصولات تولیدی است و فروش اینترنتی مستقیم ندارد. خریداران عمده، کابینت‌سازان و مشتریان در سراسر ایران می‌توانند از طریق نمایندگی‌های مجاز صارم یا استعلام از دپارتمان فروش مرکزی (۰۹۱۲۱۲۰۰۵۰۸ و ۰۹۱۲۱۱۳۴۶۷۳) اقدام به خرید کنند."
+          a: "وب‌سایت گروه صنعتی صارم جهت معرفی شرکت و کاتالوگ محصولات تولیدی است و فروش اینترنتی مستقیم ندارد. خریداران عمده، کابینت‌سازان و مشتریان در سراسر ایران می‌توانند از طریق نمایندگی‌های مجاز صارم یا استعلام از دپارتمان فروش مرکزی (آقای اکبری 09121200508 و آقای اسماعیلی 09121134673) اقدام به خرید کنند."
         },
         {
           q: "جنس دستگیره‌های کابینت صارم چیست و چه نوع آبکاری دارند؟",
@@ -191,13 +210,13 @@ window.SAREM_I18N = {
     inquiryDialog: {
       title: "استعلام قیمت و ارتباط با واحد فروش صارم",
       subtitle: "این وب‌سایت فروشگاهی نیست. برای دریافت قیمت عمده، کاتالوگ کامل و معرفی نمایندگی مجاز استان خود، یکی از راه‌های زیر را انتخاب کنید:",
-      salesPerson: "دپارتمان فروش (آقای اکبری / آقای اسماعیلی)",
-      callPrimary: "تماس با ۰۹۱۲-۱۲۰۰۵۰۸",
-      callSecondary: "تماس با ۰۹۱۲-۱۱۳۴۶۷۳",
-      callOffice: "دفتر مرکزی: ۰۲۱-۶۵۵۵۵۲۱۱",
-      whatsappBtn: "استعلام قیمت در واتساپ",
-      telegramBtn: "کانال تلگرام (t.me/dastgire_sarem)",
-      instagramBtn: "اینستاگرام (dastgire_sarem)"
+      salesPerson: "اکبری (09121200508) · اسماعیلی (09121134673)",
+      callPrimary: "اکبری · 09121200508",
+      callSecondary: "اسماعیلی · 09121134673",
+      callOffice: "021-65555211",
+      whatsappBtn: "09121200508",
+      telegramBtn: "t.me/dastgire_sarem",
+      instagramBtn: "@dastgire_sarem"
     },
     footer: {
       rights: "© ۲۰۲۵–۲۰۲۶ گروه صنعتی صارم (SAREM CO.) — تمامی حقوق محفوظ است.",
@@ -218,6 +237,7 @@ window.SAREM_I18N = {
     },
     home: {
       pageTitle: "SAREM Industrial Group | Luxury Cabinet Handles & Architectural Hardware",
+      metaDesc: "Official website of SAREM Industrial Group (SAREM CO.), manufacturer of 31 models of luxury cabinet handles, single-screw knobs, V-series aluminum profiles, recessed and stone-inlaid hardware with PVD finishes in Iran.",
       eyebrow: "OFFICIAL CORPORATE & PRODUCT SHOWCASE · 2025 / 1404",
       titleLine1: "Specialized Manufacturer of",
       titleLine2: "Luxury Cabinet Handles & Hardware",
@@ -246,6 +266,7 @@ window.SAREM_I18N = {
     },
     catalog: {
       pageTitle: "SAREM Product Archive | 31 Cabinet Handles, Knobs & V-Series Profiles",
+      metaDesc: "Browse all 31 official SAREM cabinet handles, V-series wardrobe profiles, knobs, recessed pulls, and stone-inlaid models with specs and WebP finish galleries.",
       eyebrow: "OFFICIAL MANUFACTURED ARCHIVE",
       title: "Complete SAREM Cabinet Hardware Catalog",
       subtitle:
@@ -287,15 +308,18 @@ window.SAREM_I18N = {
       specCatalogPage: "Official Catalog Page",
       availableColors: "Official Produced Finishes:",
       inquiryHeading: "Direct Wholesale Inquiry for This Model:",
-      btnCall: "Call: +98 912 120 0508",
-      btnWhatsapp: "WhatsApp Inquiry",
-      btnTelegram: "Telegram Channel",
+      btnCall: "09121200508",
+      btnCallAkbari: "Akbari · 09121200508",
+      btnCallEsmaeili: "Esmaeili · 09121134673",
+      btnWhatsapp: "09121200508",
+      btnTelegram: "t.me/dastgire_sarem",
       agentsNote: "Wholesale purchasing across Iran is handled through authorized SAREM dealers.",
       agentsLink: "View Dealers Page",
       relatedTitle: "Related Models in This Category"
     },
     agents: {
       pageTitle: "Authorized Dealers & Nationwide Distribution | SAREM Industrial Group",
+      metaDesc: "SAREM Industrial Group authorized wholesale dealers and distribution network across Tehran and Iranian provinces.",
       eyebrow: "WHOLESALE & AUTHORIZED DEALERS",
       title: "Authorized SAREM Dealers & Distributors Across Iran",
       lead:
@@ -303,14 +327,27 @@ window.SAREM_I18N = {
       provincesTitle: "Provinces & Major Cities Served by Authorized SAREM Dealers",
       provincesIntro:
         "SAREM hardware is supplied via our central Tehran hub and authorized distributors (including Sarem Yaragh) across the following provinces and major cities of Iran. Contact our sales team for exact local dealer details.",
+      provinces: [
+        { name: "Tehran Province", cities: "Tehran, Shahriar, Eslamshahr, Robat Karim, Varamin, Pardis & Damavand (Central Office: Jalal Al-Ahmad Hwy)" },
+        { name: "Alborz Province", cities: "Karaj, Fardis, Mehrshahr, Mohammadshahr & Hashtgerd" },
+        { name: "Isfahan Province", cities: "Isfahan, Kashan, Khomeini Shahr, Najafabad & Shahin Shahr" },
+        { name: "Razavi Khorasan", cities: "Mashhad, Neyshabur, Sabzevar & Torbat-e Heydarieh" },
+        { name: "Fars Province", cities: "Shiraz, Marvdasht, Jahrom & Kazerun" },
+        { name: "East Azerbaijan", cities: "Tabriz, Maragheh, Marand & Ahar" },
+        { name: "Khuzestan Province", cities: "Ahvaz, Dezful, Abadan, Mahshahr & Behbahan" },
+        { name: "Mazandaran & Gilan", cities: "Sari, Babol, Amol, Qaem Shahr, Nowshahr, Rasht, Lahijan & Anzali" },
+        { name: "Central & Western Iran", cities: "Qom, Arak, Qazvin, Hamedan, Zanjan, Kermanshah, Sanandaj & Urmia" },
+        { name: "Central, Eastern & Southern Iran", cities: "Yazd, Kerman, Bandar Abbas, Bushehr, Zahedan & Gorgan" }
+      ],
       bannerTitle: "Find Your Regional Dealer or Request Dealership",
       bannerDesc: "Contact SAREM's central sales department directly via Phone, WhatsApp, or Telegram:",
-      btnCall: "Call: +98 912 120 0508",
-      btnWhatsapp: "WhatsApp Sales",
-      btnTelegram: "Telegram Channel"
+      btnCall: "09121200508",
+      btnWhatsapp: "09121200508",
+      btnTelegram: "t.me/dastgire_sarem"
     },
     about: {
       pageTitle: "About SAREM Industrial Group | Factory, Zamak, Aluminum & PVD Plating",
+      metaDesc: "Learn about SAREM Industrial Group's Shahriar factory, Tehran sales office, high-density Zamak casting, V-series aluminum profiles, and PVD plating.",
       eyebrow: "COMPANY PROFILE & ENGINEERING",
       title: "About SAREM; Precision Tooling to Lasting PVD Finishes",
       lead:
@@ -358,6 +395,7 @@ window.SAREM_I18N = {
     },
     contact: {
       pageTitle: "Contact SAREM Industrial Group | Sales Phone, WhatsApp, Telegram & Factory",
+      metaDesc: "Direct contact with SAREM sales managers (Mr. Akbari 09121200508 & Mr. Esmaeili 09121134673), Central Office 021-65555211, WhatsApp, Telegram, and Instagram.",
       eyebrow: "DIRECT CORPORATE CONTACT",
       title: "Contact SAREM; Phone, WhatsApp, Telegram & Instagram",
       subtitle:
@@ -365,10 +403,10 @@ window.SAREM_I18N = {
       factoryTitle: "Factory & Plating Facilities",
       officeTitle: "Central Sales & Distribution Office",
       phonesTitle: "Direct Phone, WhatsApp & Official Channels",
-      wholesaleNote: "Direct response from SAREM Sales Management (Mr. Akbari & Mr. Esmaeili) via Phone, WhatsApp, and Telegram.",
-      openInstagram: "SAREM Instagram",
-      openTelegram: "SAREM Telegram Channel",
-      openWhatsapp: "WhatsApp Sales"
+      wholesaleNote: "Direct sales management: Mr. Akbari (09121200508) & Mr. Esmaeili (09121134673).",
+      openInstagram: "@dastgire_sarem",
+      openTelegram: "t.me/dastgire_sarem",
+      openWhatsapp: "09121200508"
     },
     faq: {
       eyebrow: "FREQUENTLY ASKED QUESTIONS",
@@ -376,7 +414,7 @@ window.SAREM_I18N = {
       items: [
         {
           q: "How can wholesale buyers purchase SAREM cabinet handles in Iran?",
-          a: "SAREM's website is a corporate and product showcase (non-retail). Wholesale buyers across Iran purchase through SAREM's authorized provincial dealers or by contacting our central sales office (+98 912 120 0508 / +98 912 113 4673)."
+          a: "SAREM's website is a corporate and product showcase (non-retail). Wholesale buyers across Iran purchase through SAREM's authorized provincial dealers or by contacting our central sales office (Mr. Akbari 09121200508 / Mr. Esmaeili 09121134673)."
         },
         {
           q: "What materials and coatings are used in SAREM products?",
@@ -395,17 +433,240 @@ window.SAREM_I18N = {
     inquiryDialog: {
       title: "Price Inquiry & Direct Sales Contact",
       subtitle: "SAREM is a manufacturer (non-retail). For wholesale pricing, stock availability, or your nearest authorized dealer, connect directly via:",
-      salesPerson: "Sales Department (Mr. Akbari / Mr. Esmaeili)",
-      callPrimary: "Call +98 912 120 0508",
-      callSecondary: "Call +98 912 113 4673",
-      callOffice: "Central Office: +98 21 6555 5211",
-      whatsappBtn: "Inquire on WhatsApp",
-      telegramBtn: "Telegram (t.me/dastgire_sarem)",
-      instagramBtn: "Instagram (@dastgire_sarem)"
+      salesPerson: "Akbari (09121200508) · Esmaeili (09121134673)",
+      callPrimary: "Akbari · 09121200508",
+      callSecondary: "Esmaeili · 09121134673",
+      callOffice: "021-65555211",
+      whatsappBtn: "09121200508",
+      telegramBtn: "t.me/dastgire_sarem",
+      instagramBtn: "@dastgire_sarem"
     },
     footer: {
       rights: "© 2025–2026 SAREM Industrial Group (SAREM CO.) — All Rights Reserved.",
       sub: "Specialized Manufacturer of Luxury Cabinet Handles & Architectural Hardware in Iran"
+    }
+  },
+
+  ar: {
+    brandName: "مجموعة صارم الصناعية",
+    brandSub: "LUXURY CABINET ACCESSORIES",
+    nav: {
+      home: "الرئيسية",
+      products: "المنتجات",
+      agents: "الوكلاء",
+      about: "عن الشركة والمواد",
+      contact: "اتصل بنا",
+      inquiryBtn: "استعلام الأسعار"
+    },
+    home: {
+      pageTitle: "مجموعة صارم الصناعية | تصنيع مقابض الخزائن والإكسسوارات الفاخرة",
+      metaDesc: "الموقع الرسمي لمجموعة صارم الصناعية (SAREM CO.)؛ المصنّع المتخصص لـ ٣١ موديلاً من مقابض المطابخ والخزائن والأزرار وبروفيلات الألمنيوم سلسلة V ومقابض الحجر بطلاء PVD في إيران.",
+      eyebrow: "الموقع الرسمي لمجموعة صارم الصناعية · كتالوج ٢٠٢٥ / ١٤٠٤",
+      titleLine1: "المصنّع المتخصص لمقابض الخزائن",
+      titleLine2: "وإكسسوارات الديكور الفاخرة",
+      subtitle:
+        "تُصمّم مجموعة صارم الصناعية (SAREM) وتُنتج ٣١ موديلاً رسمياً من المقابض الخطية، مقابض المسمار الواحد والخطافات، مقابض الألمنيوم سلسلة V، المقابض المخفية والموديلات الحجرية بطلاء PVD المقاوم.",
+      ctaCatalog: "تصفح جميع الـ ٣١ موديلاً",
+      ctaAgents: "شبكة الوكلاء المعتمدين",
+      statModels: "٣١",
+      statModelsLabel: "صفحة منتج مخصصة",
+      statColors: "١٥+",
+      statColorsLabel: "لوناً وتشطيباً سطحياً",
+      statLocation: "تغطية شاملة",
+      statLocationLabel: "التوريد عبر الوكلاء المعتمدين",
+      showcaseBadge: "SAREM OFFICIAL SHOWCASE",
+      showcaseTitle: "نماذج حقيقية من خطوط الإنتاج",
+      showcaseHint: "هذا الموقع تعريفي للشركة والكتالوج الرسمي؛ تتم طلبات الجملة عبر الوكلاء المعتمدين.",
+      catsEyebrow: "فئات منتجات صارم",
+      catsTitle: "الأقسام الرئيسية للإنتاج",
+      featuredEyebrow: "موديلات مختارة",
+      featuredTitle: "أبرز مقابض الخزائن والأزرار من صارم",
+      featuredLead: "افتح صفحة أي منتج لاستعراض جدول المقاسات، معرض الصور لجميع الألوان، وقنوات التواصل المباشرة.",
+      viewAllProducts: "عرض جميع الـ ٣١ موديلاً",
+      agentsBannerTitle: "توريد الجملة عبر شبكة الوكلاء المعتمدين",
+      agentsBannerDesc: "صارم مصنع غير مخصص للبيع بالتجزئة. تواصل مع قسم المبيعات أو زر صفحة الوكلاء لتحديد الموزع المعتمد.",
+      agentsBannerBtn: "الدخول إلى صفحة الوكلاء"
+    },
+    catalog: {
+      pageTitle: "أرشيف منتجات صارم | كتالوج ٣١ موديلاً من مقابض الخزائن والدواليب",
+      metaDesc: "كتالوج صارم الكامل لـ ٣١ موديلاً من مقابض المطابخ والأزرار وبروفيلات سلسلة V مع جدول المقاسات والألوان والصور الواقعية.",
+      eyebrow: "الأرشيف الرسمي للمنتجات المصنّعة",
+      title: "الكتالوج الكامل لمقابض وإكسسوارات خزائن صارم",
+      subtitle:
+        "استعرض جميع الـ ٣١ موديلاً رسمياً من مجموعة صارم مع الألوان والمقاسات. اضغط على أي موديل لفتح صفحته المخصصة وجدول المواصفات الفنية.",
+      searchPlaceholder: "ابحث برمز الموديل (مثل S201، S401، V3) أو الاسم...",
+      allCategories: "جميع المنتجات",
+      categories: {
+        linear: "مقابض خطية بمسمارين",
+        knobs: "مسمار واحد، أزرار وخطافات",
+        profile: "مقابض بروفيل طويلة (سلسلة V)",
+        recessed: "مقابض مخفية وللأبواب المنزلقة",
+        classic: "كلاسيكية ومرصعة بالحجر"
+      },
+      colorsLabel: "الألوان والتشطيبات المتوفرة:",
+      materialLabel: "الخامة:",
+      materials: {
+        zamak: "سبيكة الزاماك + طلاء مقاوم",
+        aluminum: "بروفيل ألمنيوم مبثوق",
+        zamak_stone: "سبيكة الزاماك + حجر ديكوري"
+      },
+      viewDetails: "صفحة المنتج وجميع الألوان",
+      inquiryAction: "استعلام السعر",
+      resultsCount: "موديلاً",
+      emptyTitle: "لم يتم العثور على موديل مطابق",
+      emptyDesc: "جرّب رمز موديل آخر أو اختر «جميع المنتجات».",
+      resetFilters: "عرض جميع الموديلات"
+    },
+    productDetail: {
+      breadcrumbHome: "الرئيسية",
+      breadcrumbProducts: "المنتجات",
+      allPhotosTitle: "معرض جميع الصور والألوان الحقيقية لهذا الموديل",
+      allPhotosHint: "اضغط على أي صورة لعرضها بالحجم الكبير",
+      specsHeading: "جدول المواصفات الفنية والمقاسات (المسافة بين المسمارين)",
+      specCode: "رمز المنتج (SKU)",
+      specCategory: "فئة المنتج",
+      specSizes: "المقاسات / المسافة بين المسمارين",
+      specMaterial: "الخامة والطلاء السطحي",
+      specColorsCount: "عدد الألوان المنتجة",
+      specCatalogPage: "رقم الصفحة في الكتالوج الرسمي",
+      availableColors: "الألوان الرسمية المعتمدة:",
+      inquiryHeading: "استعلام أسعار الجملة والتواصل المباشر لهذا الموديل:",
+      btnCall: "09121200508",
+      btnCallAkbari: "أكبري · 09121200508",
+      btnCallEsmaeili: "إسماعيلي · 09121134673",
+      btnWhatsapp: "09121200508",
+      btnTelegram: "t.me/dastgire_sarem",
+      agentsNote: "تتم طلبات الجملة عبر الوكلاء المعتمدين ومكتب المبيعات المركزي.",
+      agentsLink: "زيارة صفحة الوكلاء",
+      relatedTitle: "موديلات مشابهة في نفس الفئة"
+    },
+    agents: {
+      pageTitle: "الوكلاء ومراكز التوزيع المعتمدة | مجموعة صارم الصناعية",
+      metaDesc: "شبكة الوكلاء ومراكز التوزيع المعتمدة لمجموعة صارم الصناعية في طهران وجميع المحافظات.",
+      eyebrow: "شبكة مبيعات الجملة والوكلاء",
+      title: "الوكلاء المعتمدون ومراكز توزيع صارم",
+      lead:
+        "لا يبيع موقع مجموعة صارم الصناعية بالتجزئة أو عبر المتاجر الإلكترونية. يتم تزويد تجار الجملة وورش النجارة والمشاريع المعمارية عبر الوكلاء المعتمدين وقنوات التنسيق المركزية.",
+      provincesTitle: "المحافظات والمدن الكبرى المشمولة بخدمة وكلاء صارم",
+      provincesIntro:
+        "تُورَّد منتجات صارم عبر المكتب الرئيسي في طهران وشبكة الموزعين المعتمدين (ومنها صارم يراق) في المحافظات والمدن التالية. تواصل مع قسم المبيعات للحصول على بيانات أقرب وكيل:",
+      provinces: [
+        { name: "محافظة طهران وضواحيها", cities: "طهران، شهريار، إسلام شهر، رباط كريم، ورامين، برديس ودماوند (المكتب الرئيسي: جلال آل أحمد)" },
+        { name: "محافظة ألبرز", cities: "كرج، فرديس، مهرشهر، محمدشهر وهشتغرد" },
+        { name: "محافظة أصفهان", cities: "أصفهان، كاشان، خميني شهر، نجف آباد وشاهين شهر" },
+        { name: "محافظة خراسان الرضوية", cities: "مشهد، نيسابور، سبزوار وتربت حيدرية" },
+        { name: "محافظة فارس", cities: "شيراز، مرودشت، جهرم وكازرون" },
+        { name: "محافظة أذربيجان الشرقية", cities: "تبريز، مراغة، مرند وأهر" },
+        { name: "محافظة خوزستان", cities: "الأهواز، دزفول، عبادان، ماهشهر وبهبهان" },
+        { name: "مازندران وجيلان", cities: "ساري، بابل، آمل، قائم شهر، نوشهر، رشت، لاهيجان وأنزلي" },
+        { name: "المناطق الوسطى والغربية", cities: "قم، أراك، قزوين، همدان، زنجان، كرمانشاه، سنندج وأورمية" },
+        { name: "المناطق الوسطى والشرقية والجنوبية", cities: "يزد، كرمان، بندر عباس، بوشهر، زاهدان وغرغان" }
+      ],
+      bannerTitle: "الاستعلام عن الوكلاء أو طلب الوكالة المعتمدة",
+      bannerDesc: "تواصل مباشرة مع إدارة مبيعات صارم عبر الهاتف أو واتساب أو تيليجرام:",
+      btnCall: "09121200508",
+      btnWhatsapp: "09121200508",
+      btnTelegram: "t.me/dastgire_sarem"
+    },
+    about: {
+      pageTitle: "عن مجموعة صارم الصناعية | المصنع، سبيكة الزاماك والألمنيوم وطلاء PVD",
+      metaDesc: "تعرّف على مصانع مجموعة صارم الصناعية في شهريار، المكتب الرئيسي في طهران، سبيكة الزاماك وبروفيلات الألمنيوم سلسلة V وتقنية الطلاء PVD.",
+      eyebrow: "الملف التعريفي للشركة وتقنية التصنيع",
+      title: "عن مجموعة صارم؛ من دقة القوالب إلى متانة طلاء PVD",
+      lead:
+        "تُعد مجموعة صارم الصناعية (SAREM) من المصانع المتخصصة في تصميم وتصنيع القوالب وإنتاج إكسسوارات الديكور الداخلي ومقابض الخزائن الفاخرة.",
+      pillars: [
+        {
+          num: "٠١",
+          title: "مصانع الإنتاج والطلاء في شهريار",
+          text: "تُنفَّذ جميع مراحل تصنيع القوالب وسباكة سبيكة الزاماك وتشكيل بروفيلات الألمنيوم والطلاء الكهروكيميائي وPVD في مصانع صارم بمدينة شهريار."
+        },
+        {
+          num: "٠٢",
+          title: "المكتب الرئيسي للمبيعات والتوزيع في طهران",
+          text: "يتم تنسيق مبيعات الجملة وتوجيه الوكلاء وشحن الطلبات من المكتب الرئيسي في طهران (طريق جلال آل أحمد – منطقة شهرك آزمايش)."
+        },
+        {
+          num: "٠٣",
+          title: "٣١ موديلاً رسمياً من الحديث إلى الكلاسيكي",
+          text: "تشكيلة متكاملة تشمل المقابض الخطية بمسمارين، مقابض المسمار الواحد والخطافات، سلسلة V للدواليب الطويلة، المخفية والحجرية."
+        }
+      ],
+      craftEyebrow: "المواد والطلاء السطحي",
+      craftTitle: "معايير التصنيع وتشكيلة الألوان التخصصية",
+      craftSubtitle:
+        "ثبات اللون ومقاومة الرطوبة والخدوش هما ثمرة الدمج بين سبائك الزاماك والألمنيوم القياسية والطلاء متعدد المراحل PVD.",
+      craftCards: [
+        {
+          badge: "ZAMAK ALLOY",
+          title: "سبيكة الزاماك عالية الكثافة",
+          text: "إنتاج المقابض الخطية والكلاسيكية والمخفية والأزرار من سبيكة الزاماك الدقيقة بمتانة عالية وتفاصيل حادة."
+        },
+        {
+          badge: "ALUMINUM PROFILE",
+          title: "بروفيلات الألمنيوم سلسلة V",
+          text: "مقابض شاخية طويلة (من ١٥٠ إلى ٩٠٠ ملم) من الألمنيوم المقوى لأبواب خزائن الملابس المرتفعة."
+        },
+        {
+          badge: "PVD & PLATING",
+          title: "الطلاء الكهروكيميائي وPVD",
+          text: "طلاء مقاوم بـ ١٥ تدرجاً لونياً تشمل الأسود، الذهبي، الأسود الذهبي، الأبيض الذهبي، الزيتوني، الساتان، الكروم والدخاني."
+        }
+      ],
+      paletteTitle: "طيف الألوان الرسمية في منتجات صارم",
+      paletteHint: "ألوان متناغمة مع الخزائن البيضاء والرمادية والسوداء والخشب والحجر"
+    },
+    contact: {
+      pageTitle: "اتصل بمجموعة صارم الصناعية | المبيعات، واتساب، تيليجرام والمصنع",
+      metaDesc: "أرقام مبيعات صارم (السيد أكبري 09121200508 والسيد إسماعيلي 09121134673)، المكتب الرئيسي 021-65555211، واتساب، تيليجرام وإنستغرام.",
+      eyebrow: "التواصل المباشر مع قسم المبيعات",
+      title: "اتصل بنا؛ الهاتف، واتساب، تيليجرام وإنستغرام صارم",
+      subtitle:
+        "لاستعلامات أسعار الجملة والوكلاء والمواصفات الفنية وتحديثات الكتالوج، تواصل مباشرة عبر القنوات التالية:",
+      factoryTitle: "موقع المصنع ووحدات الإنتاج",
+      officeTitle: "المكتب الرئيسي للمبيعات والتوزيع",
+      phonesTitle: "الهاتف المباشر وواتساب والقنوات الرسمية",
+      wholesaleNote: "إدارة المبيعات المباشرة: السيد أكبري (09121200508) والسيد إسماعيلي (09121134673).",
+      openInstagram: "@dastgire_sarem",
+      openTelegram: "t.me/dastgire_sarem",
+      openWhatsapp: "09121200508"
+    },
+    faq: {
+      eyebrow: "الأسئلة الشائعة",
+      title: "الأسئلة المتداولة حول الشراء بالجملة والوكلاء والمواصفات الفنية",
+      items: [
+        {
+          q: "كيف يتم شراء منتجات ومقابض خزائن صارم بالجملة؟",
+          a: "موقع مجموعة صارم الصناعية موقع تعريفي بالشركة والكتالوج الرسمي وليس متجراً إلكترونياً للتجزئة. يتم الشراء بالجملة عبر الوكلاء المعتمدين أو بالتنسيق المباشر مع إدارة المبيعات (أكبري 09121200508 / إسماعيلي 09121134673)."
+        },
+        {
+          q: "ما هي المواد والطلاء المستخدمة في مقابض صارم؟",
+          a: "تُصنع المقابض الخطية والأزرار والمخفية والكلاسيكية من سبيكة الزاماك عالية الجودة، ومقابض سلسلة V من بروفيل الألمنيوم المقوى، مع طلاء كهروكيميائي وPVD مقاوم للرطوبة والتآكل."
+        },
+        {
+          q: "كيف يمكن طلب قائمة الأسعار وتوفر الألوان لكل موديل؟",
+          a: "اضغط على زر استعلام الأسعار في أي صفحة أو داخل صفحة المنتج للتواصل المباشر عبر الهاتف أو واتساب أو قناة تيليجرام (t.me/dastgire_sarem)."
+        },
+        {
+          q: "أين يقع مصنع ومكتب المبيعات الرئيسي لمجموعة صارم؟",
+          a: "تقع مصانع القوالب والطلاء في شهريار بمحافظة طهران، بينما يقع المكتب الرئيسي للمبيعات والتوزيع في طهران بمنطقة طريق جلال آل أحمد / شهرك آزمايش."
+        }
+      ]
+    },
+    inquiryDialog: {
+      title: "استعلام الأسعار والتواصل المباشر مع مبيعات صارم",
+      subtitle: "الموقع تعريفي غير مخصص للتجزئة. لأسعار الجملة والوكلاء، اختر وسيلة التواصل المناسبة:",
+      salesPerson: "أكبري (09121200508) · إسماعيلي (09121134673)",
+      callPrimary: "أكبري · 09121200508",
+      callSecondary: "إسماعيلي · 09121134673",
+      callOffice: "021-65555211",
+      whatsappBtn: "09121200508",
+      telegramBtn: "t.me/dastgire_sarem",
+      instagramBtn: "@dastgire_sarem"
+    },
+    footer: {
+      rights: "© ٢٠٢٥–٢٠٢٦ مجموعة صارم الصناعية (SAREM CO.) — جميع الحقوق محفوظة.",
+      sub: "الشركة المصنعة المتخصصة لمقابض الخزائن وإكسسوارات الديكور الفاخرة"
     }
   }
 };
