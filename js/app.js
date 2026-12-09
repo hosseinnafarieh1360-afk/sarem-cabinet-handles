@@ -43,10 +43,14 @@
     }
   }
 
+  const ASSET_VER = "20261209f";
+
   function assetUrl(relPath) {
     if (!relPath) return "";
-    if (root === ".") return relPath;
-    return `${root}/${relPath}`;
+    const sep = relPath.includes("?") ? "&" : "?";
+    const bust = `${relPath}${sep}v=${ASSET_VER}`;
+    if (root === ".") return bust;
+    return `${root}/${bust}`;
   }
 
   function productPageUrl(code) {
