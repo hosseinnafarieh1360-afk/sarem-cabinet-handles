@@ -13,8 +13,8 @@ window.SAREM_I18N = {
       inquiryBtn: "استعلام قیمت"
     },
     home: {
-      pageTitle: "گروه صنعتی صارم | تولیدکننده تخصصی دستگیره کابینت و یراق‌آلات لوکس",
-      metaDesc: "وب‌سایت رسمی گروه صنعتی صارم (SAREM CO.)؛ تولیدکننده تخصصی ۳۱ مدل دستگیره کابینت، دستگیره کمد دیواری سری V، دستگیره دکمه‌ای، توکار و سنگی با آلیاژ زاماک، آلومینیوم و آبکاری PVD در ایران.",
+      pageTitle: "دستگیره صارم | تولیدکننده عمده دستگیره کابینت و کمددیواری و یراق‌آلات صادراتی",
+      metaDesc: "گروه صنعتی صارم (دستگیره صارم)؛ تولیدکننده عمده یراق‌آلات و ۳۱ مدل دستگیره کابینت و کمددیواری با آلیاژ زاماک سنگین، پروفیل آلومینیوم و آبکاری PVD صادرکننده. خرید عمده دستگیره کابینت و صادرات دستگیره ساخت ایران.",
       eyebrow: "وب‌سایت رسمی گروه صنعتی صارم · کاتالوگ ۱۴۰۴ / ۲۰۲۵",
       titleLine1: "تولیدکننده تخصصی دستگیره کابینت",
       titleLine2: "و یراق‌آلات لوکس دکوراسیون",
@@ -42,8 +42,8 @@ window.SAREM_I18N = {
       agentsBannerBtn: "ورود به صفحه نمایندگی‌ها"
     },
     catalog: {
-      pageTitle: "آرشیو محصولات تولیدی صارم | کاتالوگ ۳۱ مدل دستگیره کابینت و کمد",
-      metaDesc: "آرشیو کامل ۳۱ مدل دستگیره کابینت، دستگیره کمد دیواری سری V، دستگیره دکمه‌ای، توکار و کلاسیک سنگی گروه صنعتی صارم با صفحه اختصاصی مشخصات و رنگ‌بندی برای هر محصول.",
+      pageTitle: "کاتالوگ دستگیره صارم | ۳۱ مدل دستگیره کابینت و کمددیواری عمده و صادراتی",
+      metaDesc: "آرشیو ۳۱ مدل دستگیره کابینت و کمددیواری گروه صنعتی صارم همراه با مشخصات فنی سایز پیچ تا پیچ (آکس)، آلیاژ زاماک سنگین و آبکاری PVD برای خرید عمده، طراحان دکوراسیون و صادرات.",
       eyebrow: "آرشیو رسمی محصولات تولیدی",
       title: "کاتالوگ کامل دستگیره کابینت و کمد صارم",
       subtitle:
@@ -76,7 +76,17 @@ window.SAREM_I18N = {
       breadcrumbProducts: "محصولات",
       allPhotosTitle: "گالری تمام تصاویر و رنگ‌بندی‌های واقعی این مدل",
       allPhotosHint: "روی هر تصویر کلیک کنید تا در نمای بزرگ‌تر مشاهده شود",
-      specsHeading: "جدول مشخصات فنی و سایزها (آکس)",
+      specsHeading: "مشخصات فنی و سایز پیچ تا پیچ دستگیره",
+      techSeo: {
+        h3AlloyZamak: "نوع آلیاژ زاماک سنگین",
+        alloyZamakDesc: "بدنه این مدل با تزریق تحت فشار آلیاژ زاماک سنگین (Zamak) با چگالی بالا تولید شده است تا بیشترین استحکام مکانیکی و دوام رزوه‌پیچ را برای کابینت و کمددیواری فراهم کند.",
+        h3AlloyAlum: "آلیاژ پروفیل آلومینیوم سنگین و مکمل آلیاژ زاماک سنگین",
+        alloyAlumDesc: "تولیدشده از پروفیل آلومینیوم اکسترودشده مهندسی با ضخامت استاندارد کارخانه‌ای سری V، کاملاً هماهنگ با دستگیره‌های آلیاژ زاماک سنگین صارم برای درب‌های بلند کمددیواری.",
+        h3AlloyStone: "نوع آلیاژ زاماک سنگین و سنگ دکوراتیو",
+        alloyStoneDesc: "شاسی مستحکم از آلیاژ زاماک سنگین ریخته‌گری‌شده همراه با سنگ طبیعی و دکوراتیو فرآوری‌شده، ویژه پروژه‌های لوکس کابینت و صادرات.",
+        h3Plating: "کیفیت آبکاری PVD صادرکننده",
+        platingDesc: "پرداخت سطح چندمرحله‌ای با کیفیت آبکاری PVD صادرکننده و پوشش لاک محافظ مقاوم در برابر رطوبت آشپزخانه، تعریق دست، خط‌وخش و تغییر رنگ؛ آماده تحویل عمده و صادراتی."
+      },
       specCode: "کد اختصاصی محصول",
       specCategory: "گروه محصول",
       specSizes: "سایزها / فاصله پیچ (آکس)",
@@ -236,8 +246,8 @@ window.SAREM_I18N = {
       inquiryBtn: "Price Inquiry"
     },
     home: {
-      pageTitle: "SAREM Industrial Group | Luxury Cabinet Handles & Architectural Hardware",
-      metaDesc: "Official website of SAREM Industrial Group (SAREM CO.), manufacturer of 31 models of luxury cabinet handles, single-screw knobs, V-series aluminum profiles, recessed and stone-inlaid hardware with PVD finishes in Iran.",
+      pageTitle: "SAREM Cabinet Handles | Premium Cabinet Handles & Wardrobe Hardware Manufacturer & Exporter",
+      metaDesc: "SAREM Industrial Group (Sarem Handles) — Premium cabinet handles manufacturer and exporter in Iran. 31 wholesale models crafted from heavy-duty Zamak alloy and aluminum with export-grade PVD plating for kitchens and wardrobes.",
       eyebrow: "OFFICIAL CORPORATE & PRODUCT SHOWCASE · 2025 / 1404",
       titleLine1: "Specialized Manufacturer of",
       titleLine2: "Luxury Cabinet Handles & Hardware",
@@ -265,8 +275,8 @@ window.SAREM_I18N = {
       agentsBannerBtn: "Go to Dealers Page"
     },
     catalog: {
-      pageTitle: "SAREM Product Archive | 31 Cabinet Handles, Knobs & V-Series Profiles",
-      metaDesc: "Browse all 31 official SAREM cabinet handles, V-series wardrobe profiles, knobs, recessed pulls, and stone-inlaid models with specs and WebP finish galleries.",
+      pageTitle: "SAREM Cabinet Handles Catalog | 31 Export-Grade Wholesale Kitchen & Wardrobe Pulls",
+      metaDesc: "Complete 31-model wholesale catalog by SAREM Industrial Group (Premium Cabinet Handles Manufacturer): center-to-center sizes, heavy Zamak alloy, aluminum V-profiles, and export PVD finishes.",
       eyebrow: "OFFICIAL MANUFACTURED ARCHIVE",
       title: "Complete SAREM Cabinet Hardware Catalog",
       subtitle:
@@ -299,7 +309,17 @@ window.SAREM_I18N = {
       breadcrumbProducts: "Products",
       allPhotosTitle: "All Real Photos & Color Variants for This Model",
       allPhotosHint: "Click any photo below to inspect it in the main viewer",
-      specsHeading: "Technical Specifications & Center-to-Center Sizes",
+      specsHeading: "Technical Specifications & Center-to-Center Screw Spacing",
+      techSeo: {
+        h3AlloyZamak: "Heavy-Duty Zamak Alloy Engineering",
+        alloyZamakDesc: "Precision pressure die-cast from heavy-density virgin Zamak alloy, delivering high structural rigidity, clean screw-thread retention, and long service life for kitchen cabinets and wardrobes.",
+        h3AlloyAlum: "Extruded Aluminum Architecture & Heavy Zamak Compatibility",
+        alloyAlumDesc: "Machined from rigid architectural V-series extruded aluminum profiles to match SAREM heavy-duty Zamak alloy hardware across full-height closet doors.",
+        h3AlloyStone: "Heavy-Duty Zamak Alloy & Natural Stone Inlay",
+        alloyStoneDesc: "Reinforced heavy-duty Zamak alloy chassis paired with precision-fitted decorative stone for luxury residential projects and international export.",
+        h3Plating: "Export-Grade PVD Plating Durability",
+        platingDesc: "Multi-stage electrochemical plating and export-grade PVD finish engineered to resist kitchen humidity, abrasion, and oxidation for domestic wholesale and Middle East / Western export markets."
+      },
       specCode: "Model Code (SKU)",
       specCategory: "Product Category",
       specSizes: "Sizes / Center-to-Center (CC)",
@@ -459,8 +479,8 @@ window.SAREM_I18N = {
       inquiryBtn: "استعلام الأسعار"
     },
     home: {
-      pageTitle: "مجموعة صارم الصناعية | تصنيع مقابض الخزائن والإكسسوارات الفاخرة",
-      metaDesc: "الموقع الرسمي لمجموعة صارم الصناعية (SAREM CO.)؛ المصنّع المتخصص لـ ٣١ موديلاً من مقابض المطابخ والخزائن والأزرار وبروفيلات الألمنيوم سلسلة V ومقابض الحجر بطلاء PVD في إيران.",
+      pageTitle: "مقابض صارم | مصنع مقابض خزانة المطبخ والدواليب بالجملة والتصدير — مجموعة صارم الصناعية",
+      metaDesc: "مجموعة صارم الصناعية (مقابض صارم)؛ مصنع ومصدّر متخصص لـ ٣١ موديلاً من مقابض خزانة المطبخ والدواليب من سبيكة الزاماك الثقيلة والألمنيوم بطلاء PVD للتصدير وتجار الجملة.",
       eyebrow: "الموقع الرسمي لمجموعة صارم الصناعية · كتالوج ٢٠٢٥ / ١٤٠٤",
       titleLine1: "المصنّع المتخصص لمقابض الخزائن",
       titleLine2: "وإكسسوارات الديكور الفاخرة",
@@ -488,8 +508,8 @@ window.SAREM_I18N = {
       agentsBannerBtn: "الدخول إلى صفحة الوكلاء"
     },
     catalog: {
-      pageTitle: "أرشيف منتجات صارم | كتالوج ٣١ موديلاً من مقابض الخزائن والدواليب",
-      metaDesc: "كتالوج صارم الكامل لـ ٣١ موديلاً من مقابض المطابخ والأزرار وبروفيلات سلسلة V مع جدول المقاسات والألوان والصور الواقعية.",
+      pageTitle: "كتالوج مقابض صارم | ٣١ موديلاً من مقابض خزانة المطبخ والدواليب بالجملة والتصدير",
+      metaDesc: "كتالوج مجموعة صارم الصناعية الكامل لـ ٣١ موديلاً من مقابض خزانة المطبخ والدواليب مع المقاسات من مسمار إلى مسمار، سبيكة الزاماك الثقيلة وطلاء PVD التصديري.",
       eyebrow: "الأرشيف الرسمي للمنتجات المصنّعة",
       title: "الكتالوج الكامل لمقابض وإكسسوارات خزائن صارم",
       subtitle:
@@ -522,7 +542,17 @@ window.SAREM_I18N = {
       breadcrumbProducts: "المنتجات",
       allPhotosTitle: "معرض جميع الصور والألوان الحقيقية لهذا الموديل",
       allPhotosHint: "اضغط على أي صورة لعرضها بالحجم الكبير",
-      specsHeading: "جدول المواصفات الفنية والمقاسات (المسافة بين المسمارين)",
+      specsHeading: "المواصفات الفنية والمقاسات من مسمار إلى مسمار للمقبض",
+      techSeo: {
+        h3AlloyZamak: "نوع سبيكة الزاماك الثقيلة المعتمدة",
+        alloyZamakDesc: "يُصب جسم هذا الموديل تحت الضغط العالي من سبيكة الزاماك الثقيلة (Zamak) عالية الكثافة لتوفير أعلى صلابة ميكانيكية وثبات للبَراغي في خزائن المطبخ والدواليب.",
+        h3AlloyAlum: "بروفيل ألمنيوم مقوى متوافق مع سبيكة الزاماك الثقيلة",
+        alloyAlumDesc: "مصنوع من بروفيل الألمنيوم المقوى بسماكة صناعية قياسية في سلسلة V، متناسق بالكامل مع مقابض سبيكة الزاماك الثقيلة لأبواب الدواليب المرتفعة.",
+        h3AlloyStone: "سبيكة الزاماك الثقيلة مع تطعيم الحجر الطبيعي",
+        alloyStoneDesc: "هيكل متين من سبيكة الزاماك الثقيلة المصبوبة مع حجر ديكوري فاخر لمشاريع المطابخ الفخمة وأسواق التصدير العربية والغربية.",
+        h3Plating: "جودة طلاء PVD التصديري المقاوم",
+        platingDesc: "طلاء كهروكيميائي متعدد الطبقات وجودة طلاء PVD التصديري المقاوم لرطوبة المطابخ والخدوش والأكسدة، جاهز لتوريد الجملة والتصدير الدولي."
+      },
       specCode: "رمز المنتج (SKU)",
       specCategory: "فئة المنتج",
       specSizes: "المقاسات / المسافة بين المسمارين",

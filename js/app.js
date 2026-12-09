@@ -43,7 +43,7 @@
     }
   }
 
-  const ASSET_VER = "20261209f";
+  const ASSET_VER = "20261209g";
 
   function assetUrl(relPath) {
     if (!relPath) return "";
@@ -99,11 +99,33 @@
     return sizeStr;
   }
 
+  function buildSeoAltText(p, colorKey, fallbackFa, fallbackEn) {
+    if (!p) return "گروه صنعتی صارم | دستگیره صارم";
+    const finishLabel = colorKey
+      ? getColorLabel(colorKey)
+      : state.lang === "ar"
+        ? "تشكيلة الألوان الكاملة"
+        : state.lang === "fa"
+          ? (fallbackFa || "رنگ‌بندی کامل")
+          : (fallbackEn || "all finishes");
+    const appFa = p.category === "profile" ? "کمددیواری و کلوزت مدرن" : p.category === "classic" ? "کابینت لوکس و نئوکلاسیک" : "کابینت آشپزخانه و کمددیواری";
+    const appEn = p.category === "profile" ? "tall wardrobes and modern cabinetry" : p.category === "classic" ? "luxury neoclassical kitchens" : "modern kitchen cabinets and wardrobes";
+    const appAr = p.category === "profile" ? "للدواليب الطويلة وغرف الملابس" : p.category === "classic" ? "للمطابخ الكلاسيكية والفاخرة" : "لخزائن المطبخ والدواليب العصرية";
+
+    if (state.lang === "ar") {
+      return `مقابض خزانة المطبخ والدواليب ${p.name.ar} موديل ${p.code} باللون ${finishLabel} من مجموعة صارم الصناعية ${appAr}`;
+    }
+    if (state.lang === "en") {
+      return `Sarem Industrial Group ${p.name.en} (${p.code}) in ${finishLabel} PVD plating for ${appEn}`;
+    }
+    return `دستگیره صارم مدل ${p.code} (${p.shortTag.fa}) با آبکاری ${finishLabel} گروه صنعتی صارم مناسب ${appFa}`;
+  }
+
   function renderVisualForColor(code, colorKey, eager = false) {
     const p = window.SAREM_PRODUCTS.find((item) => item.code === code);
     const photo = findRealPhoto(code, colorKey);
     if (photo) {
-      const alt = p ? `${p.name[state.lang]} - ${getColorLabel(photo.colorKey)}` : `${code} ${photo.colorKey}`;
+      const alt = buildSeoAltText(p, photo.colorKey, photo.labelFa, photo.labelEn);
       const imgAttrs = eager
         ? 'loading="eager" fetchpriority="high" decoding="sync"'
         : 'loading="lazy" decoding="async"';
@@ -171,17 +193,17 @@
     } else if (pageType === "product-detail" && detailCode) {
       const p = window.SAREM_PRODUCTS.find((item) => item.code === detailCode);
       if (p) {
-        const sizesStr = p.sizes.join(", ");
+        const sizesStr = p.sizes.map((s) => formatSizeLabel(s)).join(", ");
         const colorsStr = p.colors.map((ck) => getColorLabel(ck)).join(", ");
         if (state.lang === "ar") {
-          pageTitle = `${p.name.ar} | المقاسات والألوان والمواصفات | مجموعة صارم`;
-          pageDesc = `المواصفات الفنية، جدول المقاسات (${sizesStr}) والألوان (${colorsStr}) لمنتج ${p.name.ar} من مجموعة صارم الصناعية.`;
+          pageTitle = `مقبض صارم موديل ${p.code} | ${p.name.ar} — مصنع بالجملة والتصدير`;
+          pageDesc = `المواصفات الفنية والمقاسات (${sizesStr}) بسبيكة الزاماك الثقيلة وطلاء PVD التصديري وألوان (${colorsStr}) لموديل ${p.code} من مصنع مقابض صارم (dastgire-sarem.ir).`;
         } else if (state.lang === "fa") {
-          pageTitle = `${p.name.fa} | سایزها، رنگ‌بندی و مشخصات | گروه صنعتی صارم`;
-          pageDesc = `مشخصات فنی، جدول سایزها (${sizesStr}) و رنگ‌بندی (${colorsStr}) ${p.name.fa} تولید گروه صنعتی صارم (SAREM CO.).`;
+          pageTitle = `دستگیره صارم مدل ${p.code} | ${p.name.fa} — خرید عمده و صادراتی`;
+          pageDesc = `مشخصات فنی و سایز پیچ تا پیچ دستگیره صارم مدل ${p.code} (${sizesStr}) با آلیاژ زاماک سنگین و کیفیت آبکاری PVD صادرکننده در ${p.colors.length} رنگ (${colorsStr}) — dastgire-sarem.ir.`;
         } else {
-          pageTitle = `${p.name.en} | Specs, Sizes & Finish Gallery | SAREM CO.`;
-          pageDesc = `Technical specs, center-to-center sizes (${sizesStr}), and finish options (${colorsStr}) for ${p.name.en} manufactured by SAREM CO.`;
+          pageTitle = `SAREM Cabinet Handle ${p.code} | ${p.name.en} — Wholesale & Export Manufacturer`;
+          pageDesc = `Premium cabinet handles manufacturer specs for SAREM ${p.code} (${sizesStr}), heavy-duty Zamak/aluminum alloy and export PVD plating (${colorsStr}) — dastgire-sarem.ir.`;
         }
       }
     }
@@ -191,7 +213,24 @@
       const el = document.querySelector(sel);
       if (el && typeof val === "string" && val.length > 0) el.setAttribute("content", val);
     };
+    const pathRel = pageType === "home"
+      ? "/"
+      : pageType === "products"
+        ? "/products/"
+        : pageType === "agents"
+          ? "/agents/"
+          : pageType === "about"
+            ? "/about/"
+            : pageType === "contact"
+              ? "/contact/"
+              : `/products/${detailCode.toLowerCase()}/`;
+    const canonicalBase = `https://dastgire-sarem.ir${pathRel}`;
+    const canonicalUrl = state.lang === "fa" ? canonicalBase : `${canonicalBase}?lang=${state.lang}`;
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute("href", canonicalUrl);
+
     setMeta('meta[name="description"]', pageDesc);
+    setMeta('meta[property="og:url"]', canonicalUrl);
     setMeta('meta[property="og:title"]', pageTitle);
     setMeta('meta[property="og:description"]', pageDesc);
     setMeta('meta[name="twitter:title"]', pageTitle);
@@ -528,10 +567,11 @@
                 : state.lang === "fa"
                   ? ph.labelFa
                   : ph.labelEn;
+            const altTxt = buildSeoAltText(p, ph.colorKey, ph.labelFa, ph.labelEn);
             return `
               <button type="button" class="gallery-thumb-card ${activeClass}" data-detail-color="${ph.colorKey}">
                 <div class="gallery-thumb-svg">
-                  <img src="${assetUrl(ph.src)}" alt="${p.name[state.lang]} - ${cap}" class="real-pdf-photo" loading="lazy" decoding="async" />
+                  <img src="${assetUrl(ph.src)}" alt="${altTxt}" class="real-pdf-photo" loading="lazy" decoding="async" />
                 </div>
                 <span class="gallery-thumb-caption">${cap}</span>
               </button>
@@ -595,6 +635,32 @@
 
     const waBtn = document.getElementById("detailWhatsappBtn");
     if (waBtn) waBtn.href = buildWhatsappUrl(p.code, state.detailColor);
+
+    const techBlock = document.getElementById("productTechSeoBlock");
+    if (techBlock) {
+      const alloyTitle =
+        p.material === "aluminum"
+          ? t("productDetail.techSeo.h3AlloyAlum")
+          : p.material === "zamak_stone"
+            ? t("productDetail.techSeo.h3AlloyStone")
+            : t("productDetail.techSeo.h3AlloyZamak");
+      const alloyDesc =
+        p.material === "aluminum"
+          ? t("productDetail.techSeo.alloyAlumDesc")
+          : p.material === "zamak_stone"
+            ? t("productDetail.techSeo.alloyStoneDesc")
+            : t("productDetail.techSeo.alloyZamakDesc");
+      techBlock.innerHTML = `
+        <div class="tech-seo-item">
+          <h3>${alloyTitle}</h3>
+          <p>${alloyDesc}</p>
+        </div>
+        <div class="tech-seo-item">
+          <h3>${t("productDetail.techSeo.h3Plating")}</h3>
+          <p>${t("productDetail.techSeo.platingDesc")}</p>
+        </div>
+      `;
+    }
 
     const relatedGrid = document.getElementById("relatedProductsGrid");
     if (relatedGrid) {

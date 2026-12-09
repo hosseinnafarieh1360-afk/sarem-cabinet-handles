@@ -2364,6 +2364,40 @@ a.card-stage {
   font-weight: 500;
 }
 
+.product-tech-seo-block {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+
+.tech-seo-item {
+  padding: 0.9rem 1rem;
+  border-radius: 2px;
+  background: #1A1C1E;
+  border: 1px solid rgba(228, 231, 236, 0.12);
+}
+
+.tech-seo-item h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+}
+
+.tech-seo-item p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .product-tech-seo-block {
+    grid-template-columns: 1fr;
+  }
+}
+
 .detail-colors-grid {
   display: flex;
   flex-wrap: wrap;

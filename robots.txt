@@ -19,4 +19,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: sitemap.xml
+Sitemap: https://dastgire-sarem.ir/sitemap.xml
