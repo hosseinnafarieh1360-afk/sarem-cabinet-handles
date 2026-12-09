@@ -224,7 +224,7 @@
       opt.setAttribute("aria-selected", active ? "true" : "false");
     });
 
-    document.querySelectorAll(".lang-pill").forEach((el) => {
+    document.querySelectorAll(".topbar-lang-btn, .lang-pill").forEach((el) => {
       const active = el.dataset.lang === state.lang;
       el.classList.toggle("active", active);
       el.setAttribute("aria-pressed", active ? "true" : "false");
@@ -912,10 +912,10 @@
         });
       } else {
         langContainer.addEventListener("click", (e) => {
-          const pill = e.target.closest(".lang-pill[data-lang]");
+          const btn = e.target.closest(".topbar-lang-btn[data-lang], .lang-pill[data-lang]");
           let nextLang;
-          if (pill && ["fa", "en", "ar"].includes(pill.dataset.lang)) {
-            nextLang = pill.dataset.lang;
+          if (btn && ["fa", "en", "ar"].includes(btn.dataset.lang)) {
+            nextLang = btn.dataset.lang;
           } else {
             const order = ["fa", "en", "ar"];
             nextLang = order[(order.indexOf(state.lang) + 1) % order.length];

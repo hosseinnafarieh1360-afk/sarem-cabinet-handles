@@ -3,7 +3,7 @@
 window.SAREM_I18N = {
   fa: {
     brandName: "گروه صنعتی صارم",
-    brandSub: "LUXURY CABINET ACCESSORIES",
+    brandSub: "SAREM INDUSTRIAL GROUP",
     nav: {
       home: "صفحه اصلی",
       products: "محصولات",
@@ -226,7 +226,7 @@ window.SAREM_I18N = {
 
   en: {
     brandName: "SAREM CO.",
-    brandSub: "LUXURY CABINET ACCESSORIES",
+    brandSub: "SAREM INDUSTRIAL GROUP",
     nav: {
       home: "Home",
       products: "Products",
@@ -449,7 +449,7 @@ window.SAREM_I18N = {
 
   ar: {
     brandName: "مجموعة صارم الصناعية",
-    brandSub: "LUXURY CABINET ACCESSORIES",
+    brandSub: "SAREM INDUSTRIAL GROUP",
     nav: {
       home: "الرئيسية",
       products: "المنتجات",
