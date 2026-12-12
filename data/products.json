@@ -1,12 +1,11 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T17:44:45.443Z",
+  "updatedAt": "2026-12-12T17:45:51.147Z",
   "featuredCodes": [
     "S401",
     "S501",
     "S901",
-    "S704",
-    "S1001"
+    "S704"
   ],
   "colors": {
     "Black": {
@@ -938,72 +937,6 @@
           "colorKey": "Olive",
           "labelFa": "زیتونی (نمای تکی)",
           "labelEn": "Olive (Single View)"
-        }
-      ]
-    },
-    {
-      "code": "S1001",
-      "category": "classic",
-      "material": "zamak_stone",
-      "page": 14,
-      "featured": true,
-      "price": "",
-      "name": {
-        "fa": "دستگیره کابینت ترکیبی سنگی صارم مدل S1001",
-        "en": "SAREM Stone-Inlaid Luxury S1001",
-        "ar": "مقبض خزانة فاخر مرصع بالحجر صارم موديل S1001"
-      },
-      "shortTag": {
-        "fa": "سنگی کلاسیک + تک‌پیچ",
-        "en": "Stone Inlay · Set",
-        "ar": "طقم كلاسيكي بالحجر"
-      },
-      "desc": {
-        "fa": "دستگیره ترکیبی لوکس با پایه‌های فلزی تراش‌خورده و مدالیون سنگی تزئینی؛ قابل سفارش در مدل تک‌پیچ، آکس ۹۶ و آکس ۱۲۸ میلی‌متر.",
-        "en": "Opulent heritage pull combining sculpted metal scrollwork with decorative stone inlays; available as knob, 96 mm, and 128 mm.",
-        "ar": "مقبض تراثي فاخر يجمع بين الزخارف المعدنية وحجر الزينة، متوفر بمسمار واحد و٩٦ ملم و١٢٨ ملم."
-      },
-      "sizes": [
-        "تک‌پیچ (Knob)",
-        "96 mm",
-        "128 mm"
-      ],
-      "colors": [
-        "Olive Stone White",
-        "Golden Stone White",
-        "Olive Pattern Stone",
-        "Golden Pattern Stone"
-      ],
-      "photos": [
-        {
-          "src": "assets/products/S1001/s1001-golden-stone-white.webp",
-          "colorKey": "Golden Stone White",
-          "labelFa": "طلایی با سنگ سفید",
-          "labelEn": "Golden · Stone White"
-        },
-        {
-          "src": "assets/products/S1001/s1001-golden-pattern-stone.webp",
-          "colorKey": "Golden Pattern Stone",
-          "labelFa": "طلایی با سنگ طرح‌دار",
-          "labelEn": "Golden · Pattern Stone"
-        },
-        {
-          "src": "assets/products/S1001/s1001-studio-white.webp",
-          "colorKey": "Golden Stone White",
-          "labelFa": "طلایی با سنگ سفید (استودیویی)",
-          "labelEn": "Golden · Stone White (Dark)"
-        },
-        {
-          "src": "assets/products/S1001/s1001-studio-pattern.webp",
-          "colorKey": "Golden Pattern Stone",
-          "labelFa": "طلایی با سنگ طرح‌دار (استودیویی)",
-          "labelEn": "Golden · Pattern Stone (Dark)"
-        },
-        {
-          "src": "assets/products/S1001/s1001-group.webp",
-          "colorKey": null,
-          "labelFa": "نمای گروهی دستگیره و تک‌پیچ",
-          "labelEn": "Complete Set Overview"
         }
       ]
     },
