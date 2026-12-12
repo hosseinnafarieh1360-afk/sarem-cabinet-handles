@@ -133,8 +133,8 @@
     if (photo) {
       const alt = buildSeoAltText(p, photo.colorKey, photo.labelFa, photo.labelEn);
       const imgAttrs = eager
-        ? 'loading="eager" fetchpriority="high" decoding="sync"'
-        : 'loading="lazy" decoding="async"';
+        ? 'width="800" height="600" loading="eager" fetchpriority="high" decoding="sync"'
+        : 'width="800" height="600" loading="lazy" decoding="async"';
       return `<img src="${assetUrl(photo.src)}" alt="${alt}" class="real-pdf-photo" ${imgAttrs} />`;
     }
     const pendingTitle =
@@ -297,6 +297,11 @@
     const searchInput = document.getElementById("catalogSearch");
     if (searchInput) {
       searchInput.placeholder = t("catalog.searchPlaceholder");
+    }
+
+    const inquiryHeaderBtn = document.getElementById("openGlobalInquiryBtn");
+    if (inquiryHeaderBtn) {
+      inquiryHeaderBtn.setAttribute("aria-label", t("nav.inquiryBtn"));
     }
 
     if (pageType === "home") renderHomePage();
@@ -613,7 +618,7 @@
             return `
               <button type="button" class="gallery-thumb-card ${activeClass}" data-detail-color="${ph.colorKey}">
                 <div class="gallery-thumb-svg">
-                  <img src="${assetUrl(ph.src)}" alt="${altTxt}" class="real-pdf-photo" loading="lazy" decoding="async" />
+                  <img src="${assetUrl(ph.src)}" alt="${altTxt}" class="real-pdf-photo" width="800" height="600" loading="lazy" decoding="async" />
                 </div>
                 <span class="gallery-thumb-caption">${cap}</span>
               </button>
@@ -1221,7 +1226,7 @@
 
   async function loadCatalogJson() {
     const prefix = root === "." ? "" : `${root}/`;
-    const prodPromise = fetch(`${prefix}data/products.json?t=${Date.now()}`, { cache: "no-store" })
+    const prodPromise = fetch(`${prefix}data/products.json`, { cache: "no-cache" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && typeof data === "object") {
@@ -1246,7 +1251,7 @@
 
     const agentsPromise =
       pageType === "agents"
-        ? fetch(`${prefix}data/agents.json?t=${Date.now()}`, { cache: "no-store" })
+        ? fetch(`${prefix}data/agents.json`, { cache: "no-cache" })
             .then((res) => (res.ok ? res.json() : null))
             .then((data) => {
               if (data && typeof data === "object") {
