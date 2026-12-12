@@ -314,22 +314,6 @@
     return obj[state.lang] || obj.fa || obj.en || obj.ar || fallback;
   }
 
-  function formatPriceDisplay(priceVal) {
-    if (priceVal === null || priceVal === undefined) return null;
-    const raw = String(priceVal).trim();
-    if (!raw) return null;
-    const normalizedDigits = raw.replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
-    if (/^\d[\d,.\s]*$/.test(normalizedDigits)) {
-      const num = Number(normalizedDigits.replace(/[,\s]/g, ""));
-      if (Number.isFinite(num) && num > 0) {
-        if (state.lang === "en") return `${num.toLocaleString("en-US")} Toman`;
-        const faNum = num.toLocaleString("fa-IR");
-        return state.lang === "ar" ? `${faNum} تومان` : `${faNum} تومان`;
-      }
-    }
-    return raw;
-  }
-
   function renderProductCardHtml(p) {
     const pColors = Array.isArray(p.colors) && p.colors.length > 0 ? p.colors : ["Golden"];
     const pSizes = Array.isArray(p.sizes) ? p.sizes : [];
@@ -369,11 +353,6 @@
       .join("");
 
     const sizesHtml = pSizes.map((s) => `<span class="size-pill" dir="auto">${formatSizeLabel(s)}</span>`).join("");
-    const priceText = formatPriceDisplay(p.price);
-    const priceLabel = state.lang === "en" ? "Price:" : state.lang === "ar" ? "السعر:" : "قیمت:";
-    const priceHtml = priceText
-      ? `<div class="card-price-row"><span class="card-price-label">${priceLabel}</span><strong class="card-price-val">${priceText}</strong></div>`
-      : "";
 
     return `
       <article class="product-card" id="product-${p.code}" data-code="${p.code}">
@@ -393,8 +372,6 @@
             <h3 class="card-title"><a href="${href}">${localizedText(p.name, p.code)}</a></h3>
             <p class="card-desc">${localizedText(p.desc, "")}</p>
           </div>
-
-          ${priceHtml}
 
           <div class="card-swatches-row">
             <div class="card-swatch-header">
@@ -660,27 +637,6 @@
     if (catPill) catPill.textContent = t(`catalog.categories.${p.category}`);
     if (titleEl) titleEl.textContent = localizedText(p.name, p.code);
     if (descEl) descEl.textContent = localizedText(p.desc, "");
-
-    const specsBody = document.querySelector(".specs-table tbody");
-    if (specsBody) {
-      let priceRow = document.getElementById("specPriceRow");
-      const priceText = formatPriceDisplay(p.price);
-      if (priceText) {
-        const priceHeading = state.lang === "en" ? "Price" : state.lang === "ar" ? "السعر" : "قیمت";
-        if (!priceRow) {
-          priceRow = document.createElement("tr");
-          priceRow.id = "specPriceRow";
-          priceRow.innerHTML = `<th id="specPriceHead"></th><td id="specPriceVal" class="detail-price-val"></td>`;
-          specsBody.appendChild(priceRow);
-        }
-        const headEl = document.getElementById("specPriceHead");
-        const valEl = document.getElementById("specPriceVal");
-        if (headEl) headEl.textContent = priceHeading;
-        if (valEl) valEl.textContent = priceText;
-      } else if (priceRow) {
-        priceRow.remove();
-      }
-    }
 
     const specCatVal = document.getElementById("specCategoryVal");
     const specSizesVal = document.getElementById("specSizesVal");

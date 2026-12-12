@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="admin.css?v=1" />
+  <link rel="stylesheet" href="admin.css?v=2" />
 </head>
 <body>
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
@@ -27,7 +27,7 @@
       </div>
 
       <p class="login-subtitle">
-        مدیریت کامل محصولات (افزودن، ویرایش، حذف، قیمت و تصویر) با انتشار مستقیم روی گیت‌هاب و سایت.
+        مدیریت کامل محصولات (افزودن، ویرایش، حذف و مدیریت تصاویر) با انتشار مستقیم روی گیت‌هاب و سایت.
       </p>
 
       <form id="loginForm" class="admin-form" autocomplete="on">
@@ -124,10 +124,6 @@
             <strong class="stat-val" id="statFeaturedProducts">0</strong>
           </div>
           <div class="stat-card">
-            <span class="stat-label">دارای قیمت ثبت‌شده</span>
-            <strong class="stat-val" id="statPricedProducts">0</strong>
-          </div>
-          <div class="stat-card">
             <span class="stat-label">کل تصاویر</span>
             <strong class="stat-val" id="statTotalPhotos">0</strong>
           </div>
@@ -208,17 +204,10 @@
       </div>
 
       <form id="productForm" class="modal-body">
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label for="prodCode">کد محصول * <small>(انگلیسی، مثل S1101)</small></label>
-            <input type="text" id="prodCode" required pattern="[A-Za-z0-9_-]+" placeholder="مثلاً S1101" dir="ltr" />
-            <small class="help-text" id="prodSlugPreview" dir="ltr">URL: /products/...</small>
-          </div>
-
-          <div class="form-group">
-            <label for="prodPrice">قیمت <small>(تومان یا متن دلخواه — خالی = استعلام قیمت)</small></label>
-            <input type="text" id="prodPrice" placeholder="مثلاً 285000 یا 285,000 تومان" />
-          </div>
+        <div class="form-group">
+          <label for="prodCode">کد محصول * <small>(انگلیسی، مثل S1101)</small></label>
+          <input type="text" id="prodCode" required pattern="[A-Za-z0-9_-]+" placeholder="مثلاً S1101" dir="ltr" />
+          <small class="help-text" id="prodSlugPreview" dir="ltr">URL: /products/...</small>
         </div>
 
         <div class="form-grid-2">
@@ -345,6 +334,6 @@
     </div>
   </div>
 
-  <script src="admin.js?v=1"></script>
+  <script src="admin.js?v=2"></script>
 </body>
 </html>

@@ -260,18 +260,6 @@
     setTimeout(() => banner.classList.add("hidden"), 6000);
   }
 
-  function formatPrice(val) {
-    if (val === null || val === undefined) return "";
-    const raw = String(val).trim();
-    if (!raw) return "";
-    const norm = raw.replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
-    if (/^\d[\d,.\s]*$/.test(norm)) {
-      const n = Number(norm.replace(/[,\s]/g, ""));
-      if (Number.isFinite(n) && n > 0) return `${n.toLocaleString("fa-IR")} تومان`;
-    }
-    return raw;
-  }
-
   function buildProductDetailHtml(p) {
     const slug = p.code.toLowerCase();
     const url = `https://dastgire-sarem.ir/products/${slug}/`;
@@ -340,7 +328,7 @@
   <link rel="alternate" hreflang="en" href="${escapeHtml(url)}?lang=en" />
   <link rel="alternate" hreflang="ar" href="${escapeHtml(url)}?lang=ar" />
   <link rel="alternate" hreflang="x-default" href="${escapeHtml(url)}" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20261212a" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261212b" />
 
   <script type="application/ld+json">
 ${JSON.stringify(ldJson, null, 2)}
@@ -542,10 +530,10 @@ ${JSON.stringify(ldJson, null, 2)}
     </div>
   </div>
 
-  <script src="../../js/data.js?v=20261212a"></script>
-  <script src="../../js/pdf-photos.js?v=20261212a"></script>
-  <script src="../../js/i18n.js?v=20261212a"></script>
-  <script src="../../js/app.js?v=20261212a"></script>
+  <script src="../../js/data.js?v=20261212b"></script>
+  <script src="../../js/pdf-photos.js?v=20261212b"></script>
+  <script src="../../js/i18n.js?v=20261212b"></script>
+  <script src="../../js/app.js?v=20261212b"></script>
 </body>
 </html>
 `;
@@ -661,7 +649,6 @@ ${urlBlocks.join("\n")}
     const products = state.catalog.products || [];
     $("statTotalProducts").textContent = products.length;
     $("statFeaturedProducts").textContent = products.filter((p) => p.featured).length;
-    $("statPricedProducts").textContent = products.filter((p) => String(p.price || "").trim() !== "").length;
     $("statTotalPhotos").textContent = products.reduce((sum, p) => sum + ((p.photos && p.photos.length) || 0), 0);
 
     const q = $("adminSearchInput").value.trim().toLowerCase();
@@ -669,7 +656,7 @@ ${urlBlocks.join("\n")}
     const filtered = products.filter((p) => {
       if (cat !== "all" && p.category !== cat) return false;
       if (q) {
-        const hay = `${p.code} ${p.name?.fa || ""} ${p.name?.en || ""} ${p.desc?.fa || ""} ${p.price || ""}`.toLowerCase();
+        const hay = `${p.code} ${p.name?.fa || ""} ${p.name?.en || ""} ${p.desc?.fa || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -687,7 +674,6 @@ ${urlBlocks.join("\n")}
         const thumbHtml = thumbSrc
           ? `<img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(p.code)}" class="admin-prod-thumb" loading="lazy" />`
           : `<div class="admin-prod-thumb admin-prod-thumb--empty">بدون عکس</div>`;
-        const priceTxt = formatPrice(p.price) || "استعلام قیمت";
         const featBadge = p.featured ? `<span class="feat-badge">صفحه اصلی</span>` : "";
         return `
           <article class="admin-prod-card">
@@ -700,7 +686,6 @@ ${urlBlocks.join("\n")}
                 </div>
                 <h3 class="admin-prod-title">${escapeHtml(p.name?.fa || p.code)}</h3>
                 <div class="admin-prod-meta">${escapeHtml(CATEGORIES[p.category] || p.category)} · ${(p.photos || []).length} تصویر</div>
-                <div class="admin-prod-price">${escapeHtml(priceTxt)}</div>
               </div>
             </div>
             <p class="admin-prod-desc">${escapeHtml(p.desc?.fa || "")}</p>
@@ -774,7 +759,6 @@ ${urlBlocks.join("\n")}
       $("prodCode").value = p.code;
       $("prodCode").readOnly = true;
       $("prodSlugPreview").textContent = `URL: /products/${p.code.toLowerCase()}/`;
-      $("prodPrice").value = p.price || "";
       $("prodNameFa").value = p.name?.fa || "";
       $("prodNameEn").value = p.name?.en || "";
       $("prodNameAr").value = p.name?.ar || "";
@@ -793,7 +777,6 @@ ${urlBlocks.join("\n")}
       $("prodCode").value = "";
       $("prodCode").readOnly = false;
       $("prodSlugPreview").textContent = "URL: /products/...";
-      $("prodPrice").value = "";
       $("prodNameFa").value = "";
       $("prodNameEn").value = "";
       $("prodNameAr").value = "";
@@ -880,7 +863,6 @@ ${urlBlocks.join("\n")}
     const descAr = $("prodDescAr").value.trim() || descFa;
     const shortTagFa = $("prodShortTagFa").value.trim() || CATEGORIES[$("prodCategory").value];
     const featured = $("prodFeatured").checked;
-    const price = $("prodPrice").value.trim();
 
     const saveBtn = $("saveProductBtn");
     state.busy = true;
@@ -918,7 +900,6 @@ ${urlBlocks.join("\n")}
         material: $("prodMaterial").value,
         page: existing && existing.page ? existing.page : null,
         featured,
-        price,
         name: { fa: nameFa, en: nameEn, ar: nameAr },
         shortTag: {
           fa: shortTagFa,
