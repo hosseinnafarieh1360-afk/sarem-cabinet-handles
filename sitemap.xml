@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://dastgire-sarem.ir/</loc>
@@ -6,8 +6,8 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S10/s10-golden.webp</image:loc><image:title>دستگیره صارم | تولیدکننده عمده و صادراتی دستگیره کابینت و کمددیواری</image:title></image:image>
   </url>
@@ -17,8 +17,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S401/s401-golden.webp</image:loc><image:title>کاتالوگ ۳۱ مدل دستگیره کابینت و کمددیواری صارم</image:title></image:image>
   </url>
@@ -28,8 +28,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/agents/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/agents/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/agents/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/agents/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/brand/sarem-logo-tagline.webp</image:loc><image:title>نمایندگی‌های فروش عمده دستگیره صارم در سراسر ایران</image:title></image:image>
   </url>
@@ -39,8 +39,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/about/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/about/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/about/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/about/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/brand/sarem-logo-clean.webp</image:loc><image:title>کارخانه تولید یراق‌آلات زاماک، آلومینیوم و آبکاری PVD صارم</image:title></image:image>
   </url>
@@ -50,8 +50,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/contact/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/contact/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/contact/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/contact/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/brand/sarem-logo-tagline.webp</image:loc><image:title>تماس مستقیم با دپارتمان فروش و صادرات دستگیره صارم</image:title></image:image>
   </url>
@@ -61,8 +61,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s10/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s10/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s10/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s10/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S10/s10-golden.webp</image:loc><image:title>دستگیره صارم مدل S10 — قلاب دیواری لباس لوکس صارم مدل S10</image:title></image:image>
   </url>
@@ -72,8 +72,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s20/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s20/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s20/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s20/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S20/s20-golden.webp</image:loc><image:title>دستگیره صارم مدل S20 — دستگیره تک‌پیچ شاخه‌ای صارم مدل S20</image:title></image:image>
   </url>
@@ -83,8 +83,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s101/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s101/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s101/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s101/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S101/s101-hero.webp</image:loc><image:title>دستگیره صارم مدل S101 — دستگیره دکمه‌ای استوانه‌ای صارم مدل S101</image:title></image:image>
   </url>
@@ -94,8 +94,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s102/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s102/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s102/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s102/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S102/s102-hero.webp</image:loc><image:title>دستگیره صارم مدل S102 — دستگیره تک‌پیچ مکعبی صارم مدل S102</image:title></image:image>
   </url>
@@ -105,8 +105,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s103/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s103/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s103/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s103/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S103/s103-golden.webp</image:loc><image:title>دستگیره صارم مدل S103 — دستگیره تک‌پیچ هرمی صارم مدل S103</image:title></image:image>
   </url>
@@ -116,8 +116,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s104/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s104/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s104/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s104/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S104/s104-hero.webp</image:loc><image:title>دستگیره صارم مدل S104 — دستگیره تک‌پیچ مربعی صارم مدل S104</image:title></image:image>
   </url>
@@ -127,8 +127,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s105/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s105/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s105/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s105/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S105/s105-hero.webp</image:loc><image:title>دستگیره صارم مدل S105 — دستگیره تک‌پیچ مستطیلی صارم مدل S105</image:title></image:image>
   </url>
@@ -138,8 +138,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s106/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s106/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s106/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s106/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S106/s106-hero.webp</image:loc><image:title>دستگیره صارم مدل S106 — دستگیره تک‌پیچ بیضی صارم مدل S106</image:title></image:image>
   </url>
@@ -149,8 +149,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s107/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s107/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s107/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s107/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S107/s107-golden.webp</image:loc><image:title>دستگیره صارم مدل S107 — دستگیره تک‌پیچ مخروطی صارم مدل S107</image:title></image:image>
   </url>
@@ -160,8 +160,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s201/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s201/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s201/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s201/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S201/s201-hero.webp</image:loc><image:title>دستگیره صارم مدل S201 — دستگیره کابینت خطی مدرن صارم مدل S201</image:title></image:image>
   </url>
@@ -171,8 +171,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s204/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s204/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s204/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s204/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S204/s204-golden.webp</image:loc><image:title>دستگیره صارم مدل S204 — دستگیره کابینت فلت فشرده صارم مدل S204</image:title></image:image>
   </url>
@@ -182,8 +182,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s301/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s301/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s301/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s301/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S301/s301-hero.webp</image:loc><image:title>دستگیره صارم مدل S301 — دستگیره کابینت پایه‌دار ظریف صارم مدل S301</image:title></image:image>
   </url>
@@ -193,8 +193,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s401/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s401/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s401/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s401/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S401/s401-golden.webp</image:loc><image:title>دستگیره صارم مدل S401 — دستگیره کابینت منحنی لوکس صارم مدل S401</image:title></image:image>
   </url>
@@ -204,8 +204,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s402/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s402/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s402/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s402/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S402/s402-black.webp</image:loc><image:title>دستگیره صارم مدل S402 — دستگیره کابینت مکعبی Uشکل صارم مدل S402</image:title></image:image>
   </url>
@@ -215,8 +215,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s404/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s404/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s404/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s404/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S404/s404-hero.webp</image:loc><image:title>دستگیره صارم مدل S404 — دستگیره توکار چهارگوش صارم مدل S404</image:title></image:image>
   </url>
@@ -226,8 +226,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s406/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s406/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s406/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s406/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S406/s406-black.webp</image:loc><image:title>دستگیره صارم مدل S406 — دستگیره توکار مثلثی صارم مدل S406</image:title></image:image>
   </url>
@@ -237,8 +237,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s407/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s407/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s407/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s407/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S407/s407-black.webp</image:loc><image:title>دستگیره صارم مدل S407 — دستگیره توکار مثلثی کشیده صارم مدل S407</image:title></image:image>
   </url>
@@ -248,8 +248,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s501/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s501/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s501/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s501/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S501/s501-golden.webp</image:loc><image:title>دستگیره صارم مدل S501 — دستگیره کابینت قوسی ارگونومیک صارم مدل S501</image:title></image:image>
   </url>
@@ -259,8 +259,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s601/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s601/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s601/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s601/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S601/s601-hero.webp</image:loc><image:title>دستگیره صارم مدل S601 — دستگیره کابینت فلت شیاردار صارم مدل S601</image:title></image:image>
   </url>
@@ -270,8 +270,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s701/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s701/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s701/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s701/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S701/s701-golden-black.webp</image:loc><image:title>دستگیره صارم مدل S701 — دستگیره کابینت موجی متقارن صارم مدل S701</image:title></image:image>
   </url>
@@ -281,8 +281,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s704/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s704/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s704/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s704/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S704/s704-black.webp</image:loc><image:title>دستگیره صارم مدل S704 — دستگیره کابینت لبه‌دار مایل صارم مدل S704</image:title></image:image>
   </url>
@@ -292,8 +292,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s801/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s801/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s801/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s801/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S801/s801-golden.webp</image:loc><image:title>دستگیره صارم مدل S801 — دستگیره کابینت کلاسیک قلم‌کاری صارم مدل S801</image:title></image:image>
   </url>
@@ -303,8 +303,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s901/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s901/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s901/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s901/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S901/s901-golden-black.webp</image:loc><image:title>دستگیره صارم مدل S901 — دستگیره کابینت تخت مینیمال صارم مدل S901</image:title></image:image>
   </url>
@@ -314,8 +314,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s1001/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s1001/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s1001/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s1001/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S1001/s1001-golden-stone-white.webp</image:loc><image:title>دستگیره صارم مدل S1001 — دستگیره کابینت ترکیبی سنگی صارم مدل S1001</image:title></image:image>
   </url>
@@ -325,8 +325,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/s1002/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/s1002/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/s1002/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/s1002/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/S1002/s1002-golden-stone-white.webp</image:loc><image:title>دستگیره صارم مدل S1002 — دستگیره کابینت ترکیبی سنگی صارم مدل S1002</image:title></image:image>
   </url>
@@ -336,8 +336,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/v1/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/v1/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/v1/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/v1/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/V1/v1-hero.webp</image:loc><image:title>دستگیره صارم مدل V1 — دستگیره شاخه‌ای موجی صارم مدل V1</image:title></image:image>
   </url>
@@ -347,8 +347,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/v2/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/v2/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/v2/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/v2/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/V2/v2-hero.webp</image:loc><image:title>دستگیره صارم مدل V2 — دستگیره پروفیلی دوتایی صارم مدل V2</image:title></image:image>
   </url>
@@ -358,8 +358,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/v3/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/v3/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/v3/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/v3/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/V3/v3-golden-sizes.webp</image:loc><image:title>دستگیره صارم مدل V3 — دستگیره شاخه‌ای مدالیون‌دار صارم مدل V3</image:title></image:image>
   </url>
@@ -369,8 +369,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/v4/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/v4/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/v4/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/v4/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/V4/v4-hero.webp</image:loc><image:title>دستگیره صارم مدل V4 — دستگیره شاخه‌ای Lشکل صارم مدل V4</image:title></image:image>
   </url>
@@ -380,8 +380,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/v5/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/v5/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/v5/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/v5/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/V5/v5-hero.webp</image:loc><image:title>دستگیره صارم مدل V5 — دستگیره پروفیلی قاب‌دار صارم مدل V5</image:title></image:image>
   </url>
@@ -391,8 +391,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://dastgire-sarem.ir/products/v6/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dastgire-sarem.ir/products/v6/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dastgire-sarem.ir/products/v6/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dastgire-sarem.ir/products/v6/"/>
     <image:image><image:loc>https://dastgire-sarem.ir/assets/products/V6/v6-black-all.webp</image:loc><image:title>دستگیره صارم مدل V6 — دستگیره شاخه‌ای یکپارچه صارم مدل V6</image:title></image:image>
   </url>
