@@ -1,0 +1,16 @@
+{
+    "siteName":  "دستگیره صارم | پنل مدیریت محصولات",
+    "github":  {
+                   "owner":  "hosseinnafarieh1360-afk",
+                   "repo":  "sarem-cabinet-handles",
+                   "branch":  "main",
+                   "dataPath":  "data/products.json",
+                   "sitemapPath":  "sitemap.xml",
+                   "configPath":  "admin/config.json"
+               },
+    "auth":  {
+                 "username":  "sarem",
+                 "salt":  "56f7df3e6277a4164dec20ae27b200ac",
+                 "passwordHash":  "85b3fed8cae005bcd18af673b3a1751681867456c6fb7120367da3465e7f3e38"
+             }
+}

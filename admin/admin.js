@@ -1,0 +1,1261 @@
+// SAREM Admin Dashboard — GitHub-Backed Static CMS (Zero Backend Required)
+(function () {
+  "use strict";
+
+  const TOKEN_KEY = "sarem_admin_gh_token";
+  const SESSION_KEY = "sarem_admin_authed";
+
+  const CATEGORIES = {
+    linear: "دستگیره خطی و دوپیچ",
+    knobs: "تک‌پیچ، دکمه‌ای و قلاب",
+    profile: "پروفیلی و شاخه‌ای (سری V)",
+    recessed: "توکار و درب ریلی",
+    classic: "کلاسیک و ترکیبی سنگی"
+  };
+
+  const MATERIALS = {
+    zamak: "آلیاژ زاماک + آبکاری مقاوم",
+    aluminum: "پروفیل آلومینیوم اکسترودشده",
+    zamak_stone: "آلیاژ زاماک + سنگ تزئینی"
+  };
+
+  const state = {
+    config: null,
+    token: "",
+    catalog: null,
+    editingCode: null, // null = creating new, string = editing existing
+    modalPhotos: [], // { src, colorKey, labelFa, labelEn, previewUrl?, bytes?, isNew? }
+    deleteTargetCode: null,
+    busy: false
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function showToast(msg, type = "info") {
+    const container = $("toastContainer");
+    const el = document.createElement("div");
+    el.className = `toast ${type === "ok" ? "toast--ok" : type === "error" ? "toast--error" : ""}`;
+    el.textContent = msg;
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 4800);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function escapeXml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function uint8ToBase64(bytes) {
+    let binary = "";
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(binary);
+  }
+
+  function utf8ToBase64(str) {
+    return uint8ToBase64(new TextEncoder().encode(str));
+  }
+
+  async function sha256Hex(text) {
+    const data = new TextEncoder().encode(text);
+    const hashBuf = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(hashBuf))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  function randomHex(byteLen = 16) {
+    const arr = new Uint8Array(byteLen);
+    crypto.getRandomValues(arr);
+    return Array.from(arr)
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  function getSavedToken() {
+    return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || "";
+  }
+
+  function saveToken(token, remember) {
+    if (remember) {
+      localStorage.setItem(TOKEN_KEY, token);
+      sessionStorage.removeItem(TOKEN_KEY);
+    } else {
+      sessionStorage.setItem(TOKEN_KEY, token);
+      localStorage.removeItem(TOKEN_KEY);
+    }
+  }
+
+  function clearSavedToken() {
+    localStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(TOKEN_KEY);
+  }
+
+  function ghHeaders(extra = {}) {
+    return {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${state.token}`,
+      ...extra
+    };
+  }
+
+  function ghRepoUrl(path = "") {
+    const { owner, repo } = state.config.github;
+    return `https://api.github.com/repos/${owner}/${repo}${path}`;
+  }
+
+  async function ghJson(path, options = {}) {
+    const res = await fetch(ghRepoUrl(path), {
+      ...options,
+      headers: ghHeaders(options.headers || {})
+    });
+    if (!res.ok) {
+      let detail = "";
+      try {
+        const errObj = await res.json();
+        detail = errObj.message || "";
+      } catch (_) {}
+      throw new Error(`خطای گیت‌هاب (${res.status})${detail ? `: ${detail}` : ""}`);
+    }
+    return res.json();
+  }
+
+  async function loadConfig() {
+    const res = await fetch(`config.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("فایل تنظیمات admin/config.json یافت نشد.");
+    state.config = await res.json();
+  }
+
+  async function loadCatalogFromGitHub() {
+    const { dataPath, branch } = state.config.github;
+    const url = `${ghRepoUrl(`/contents/${dataPath}`)}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+    const res = await fetch(url, {
+      headers: ghHeaders({ Accept: "application/vnd.github.raw+json" }),
+      cache: "no-store"
+    });
+    if (!res.ok) throw new Error(`خواندن ${dataPath} از گیت‌هاب ناموفق بود (${res.status}).`);
+    state.catalog = await res.json();
+  }
+
+  async function commitChanges(message, updates = [], deletions = []) {
+    const { branch } = state.config.github;
+    const refData = await ghJson(`/git/ref/heads/${encodeURIComponent(branch)}`);
+    const parentSha = refData.object.sha;
+    const parentCommit = await ghJson(`/git/commits/${parentSha}`);
+    const baseTreeSha = parentCommit.tree.sha;
+
+    let existingPaths = null;
+    if (deletions.length > 0) {
+      const fullTree = await ghJson(`/git/trees/${baseTreeSha}?recursive=1`);
+      existingPaths = new Set((fullTree.tree || []).map((item) => item.path));
+    }
+
+    const treeEntries = [];
+
+    for (const item of updates) {
+      const b64 = item.bytes ? uint8ToBase64(item.bytes) : utf8ToBase64(item.text);
+      const blob = await ghJson("/git/blobs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: b64, encoding: "base64" })
+      });
+      treeEntries.push({
+        path: item.path,
+        mode: "100644",
+        type: "blob",
+        sha: blob.sha
+      });
+    }
+
+    for (const delPath of deletions) {
+      if (existingPaths && existingPaths.has(delPath)) {
+        treeEntries.push({
+          path: delPath,
+          mode: "100644",
+          type: "blob",
+          sha: null
+        });
+      }
+    }
+
+    if (treeEntries.length === 0) return null;
+
+    const newTree = await ghJson("/git/trees", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ base_tree: baseTreeSha, tree: treeEntries })
+    });
+
+    const newCommit = await ghJson("/git/commits", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message,
+        tree: newTree.sha,
+        parents: [parentSha]
+      })
+    });
+
+    await ghJson(`/git/refs/heads/${encodeURIComponent(branch)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sha: newCommit.sha, force: false })
+    });
+
+    return newCommit.sha;
+  }
+
+  async function watchPagesDeployment(commitSha) {
+    if (!commitSha) return;
+    const banner = $("deployBanner");
+    const bannerText = $("deployBannerText");
+    const spinner = $("deploySpinner");
+    const badge = $("repoStatusBadge");
+    banner.classList.remove("hidden");
+    spinner.classList.remove("hidden");
+    bannerText.textContent = "تغییرات روی گیت‌هاب ثبت شد؛ در حال انتشار روی سایت (GitHub Pages)...";
+    badge.textContent = "در حال بیلد سایت...";
+    badge.className = "status-pill status-pill--warn";
+
+    for (let i = 0; i < 18; i++) {
+      await new Promise((r) => setTimeout(r, 4000));
+      try {
+        const build = await ghJson(`/pages/builds/latest?t=${Date.now()}`);
+        if (build && build.commit === commitSha && build.status === "built") {
+          spinner.classList.add("hidden");
+          bannerText.textContent = "✓ تغییرات با موفقیت روی سایت اصلی منتشر شد!";
+          badge.textContent = "متصل به گیت‌هاب";
+          badge.className = "status-pill status-pill--ok";
+          setTimeout(() => banner.classList.add("hidden"), 6000);
+          return;
+        }
+        if (build && build.commit === commitSha && build.status === "errored") {
+          spinner.classList.add("hidden");
+          bannerText.textContent = "خطا در بیلد GitHub Pages رخ داد.";
+          badge.textContent = "خطای بیلد";
+          return;
+        }
+      } catch (_) {}
+    }
+
+    spinner.classList.add("hidden");
+    bannerText.textContent = "تغییرات در گیت‌هاب ثبت شد (انتشار سایت تا ۱ دقیقه دیگر کامل می‌شود).";
+    badge.textContent = "متصل به گیت‌هاب";
+    badge.className = "status-pill status-pill--ok";
+    setTimeout(() => banner.classList.add("hidden"), 6000);
+  }
+
+  function formatPrice(val) {
+    if (val === null || val === undefined) return "";
+    const raw = String(val).trim();
+    if (!raw) return "";
+    const norm = raw.replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+    if (/^\d[\d,.\s]*$/.test(norm)) {
+      const n = Number(norm.replace(/[,\s]/g, ""));
+      if (Number.isFinite(n) && n > 0) return `${n.toLocaleString("fa-IR")} تومان`;
+    }
+    return raw;
+  }
+
+  function buildProductDetailHtml(p) {
+    const slug = p.code.toLowerCase();
+    const url = `https://dastgire-sarem.ir/products/${slug}/`;
+    const nameFa = p.name?.fa || p.code;
+    const nameEn = p.name?.en || nameFa;
+    const descFa = p.desc?.fa || nameFa;
+    const shortTagFa = p.shortTag?.fa || CATEGORIES[p.category] || p.code;
+    const colorsObj = state.catalog.colors || {};
+    const colorNamesFa = (p.colors || []).map((k) => (colorsObj[k] ? colorsObj[k].fa : k));
+    const sizesStr = (p.sizes || []).join("، ") || "استاندارد";
+    const firstPhoto = (p.photos && p.photos[0] && p.photos[0].src) || "assets/brand/sarem-logo-tagline.webp";
+    const ogImg = `https://dastgire-sarem.ir/${firstPhoto}`;
+
+    const ldJson = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Product",
+          name: nameFa,
+          alternateName: nameEn,
+          url,
+          sku: p.code,
+          mpn: p.code,
+          brand: { "@type": "Brand", name: "دستگیره صارم | SAREM" },
+          manufacturer: { "@type": "Organization", name: "گروه صنعتی صارم (SAREM CO.)" },
+          category: CATEGORIES[p.category] || "یراق‌آلات کابینت",
+          description: descFa,
+          material: MATERIALS[p.material] || MATERIALS.zamak,
+          size: sizesStr,
+          color: colorNamesFa,
+          image: ogImg
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "صفحه اصلی", item: "https://dastgire-sarem.ir/" },
+            { "@type": "ListItem", position: 2, name: "محصولات", item: "https://dastgire-sarem.ir/products/" },
+            { "@type": "ListItem", position: 3, name: p.code, item: url }
+          ]
+        }
+      ]
+    };
+
+    return `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دستگیره صارم مدل ${escapeHtml(p.code)} | ${escapeHtml(nameFa)} — خرید عمده و صادراتی</title>
+  <meta name="description" content="${escapeHtml(descFa)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1A1C1E" />
+
+  <meta property="og:type" content="product" />
+  <meta property="og:title" content="دستگیره صارم مدل ${escapeHtml(p.code)} | ${escapeHtml(nameFa)}" />
+  <meta property="og:description" content="${escapeHtml(descFa)}" />
+  <meta property="og:image" content="${escapeHtml(ogImg)}" />
+
+  <link rel="icon" type="image/webp" href="../../assets/brand/sarem-logo-clean.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="${escapeHtml(url)}" />
+  <meta property="og:url" content="${escapeHtml(url)}" />
+  <link rel="alternate" hreflang="fa" href="${escapeHtml(url)}" />
+  <link rel="alternate" hreflang="en" href="${escapeHtml(url)}?lang=en" />
+  <link rel="alternate" hreflang="ar" href="${escapeHtml(url)}?lang=ar" />
+  <link rel="alternate" hreflang="x-default" href="${escapeHtml(url)}" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261212a" />
+
+  <script type="application/ld+json">
+${JSON.stringify(ldJson, null, 2)}
+  </script>
+</head>
+<body data-page="product-detail" data-root="../.." data-product="${escapeHtml(p.code)}">
+  <div class="ambient-waves" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-topbar">
+      <div class="container topbar-inner">
+        <span class="topbar-brand-note">SAREM INDUSTRIAL GROUP · ARCHITECTURAL HARDWARE</span>
+        <div class="topbar-langs" id="langToggle" role="group" aria-label="انتخاب زبان / Language / اللغة">
+          <button type="button" class="topbar-lang-btn active" data-lang="fa" aria-pressed="true">FA</button>
+          <span class="topbar-sep">|</span>
+          <button type="button" class="topbar-lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <span class="topbar-sep">|</span>
+          <button type="button" class="topbar-lang-btn" data-lang="ar" aria-pressed="false">AR</button>
+        </div>
+      </div>
+    </div>
+    <div class="container header-inner">
+      <a href="../../" class="brand-lockup" aria-label="صفحه اصلی گروه صنعتی صارم">
+        <span class="brand-logo-glass">
+          <img src="../../assets/brand/sarem-logo-clean.webp" alt="لوگوی اصلی گروه صنعتی صارم - SAREM" class="brand-emblem" />
+        </span>
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="brandName">گروه صنعتی صارم</span>
+          <span class="brand-subtitle" data-i18n="brandSub">SAREM INDUSTRIAL GROUP</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="منوی اصلی سایت صارم">
+        <a href="../../" class="nav-link" data-i18n="nav.home">صفحه اصلی</a>
+        <a href="../../products/" class="nav-link active" data-i18n="nav.products">محصولات</a>
+        <a href="../../agents/" class="nav-link" data-i18n="nav.agents">نمایندگی‌ها</a>
+        <a href="../../about/" class="nav-link" data-i18n="nav.about">درباره ما و متریال</a>
+        <a href="../../contact/" class="nav-link" data-i18n="nav.contact">تماس با ما</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-inquiry-header" id="openGlobalInquiryBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span data-i18n="nav.inquiryBtn">استعلام قیمت</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="منو" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="../../" class="mobile-nav-link" data-i18n="nav.home">صفحه اصلی</a>
+      <a href="../../products/" class="mobile-nav-link" data-i18n="nav.products">محصولات</a>
+      <a href="../../agents/" class="mobile-nav-link" data-i18n="nav.agents">نمایندگی‌ها</a>
+      <a href="../../about/" class="mobile-nav-link" data-i18n="nav.about">درباره ما و متریال</a>
+      <a href="../../contact/" class="mobile-nav-link" data-i18n="nav.contact">تماس با ما</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="مسیر صفحه">
+          <a href="../../" id="bcHome" data-i18n="productDetail.breadcrumbHome">صفحه اصلی</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../products/" id="bcProducts" data-i18n="productDetail.breadcrumbProducts">محصولات</a>
+          <span class="breadcrumb-sep">/</span>
+          <span id="bcCurrent">${escapeHtml(p.code)} — ${escapeHtml(shortTagFa)}</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="product-detail-section">
+      <div class="container">
+        <div class="product-detail-grid">
+          <div>
+            <div class="modal-visual">
+              <div class="modal-visual-header">
+                <span class="modal-code">CODE ${escapeHtml(p.code)}</span>
+                <span class="modal-page">${p.page ? `Catalog P.${escapeHtml(p.page)}` : "SAREM Catalog"}</span>
+              </div>
+              <figure class="modal-main-figure">
+                <div id="detailMainSvg" class="detail-main-svg"></div>
+                <figcaption class="modal-active-finish" id="detailActiveCaption"></figcaption>
+              </figure>
+            </div>
+
+            <div class="modal-gallery-block">
+              <div class="modal-gallery-head">
+                <h2 style="margin:0; font-size:0.96rem; color:var(--gold-bright);" data-i18n="productDetail.allPhotosTitle">پیش‌نمایش تمام رنگ‌بندی‌های رسمی این مدل</h2>
+                <span data-i18n="productDetail.allPhotosHint">روی هر رنگ کلیک کنید تا در نمای بزرگ‌تر مشاهده شود</span>
+              </div>
+              <div class="modal-gallery-grid" id="detailGalleryGrid"></div>
+            </div>
+          </div>
+
+          <div class="product-detail-panel">
+            <span class="modal-category-pill" id="detailCategoryPill">${escapeHtml(CATEGORIES[p.category] || "")}</span>
+            <h1 class="product-detail-title" id="detailTitle">${escapeHtml(nameFa)}</h1>
+            <p class="product-detail-desc" id="detailDesc">${escapeHtml(descFa)}</p>
+
+            <h2 style="margin:0 0 0.6rem; font-size:0.95rem; color:var(--gold-bright);" data-i18n="productDetail.specsHeading">مشخصات فنی و سایز پیچ تا پیچ دستگیره</h2>
+            <div class="specs-table-wrap">
+              <table class="specs-table">
+                <tbody>
+                  <tr>
+                    <th data-i18n="productDetail.specCode">کد اختصاصی محصول</th>
+                    <td><strong>${escapeHtml(p.code)}</strong></td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="productDetail.specCategory">گروه محصول</th>
+                    <td id="specCategoryVal">${escapeHtml(CATEGORIES[p.category] || "")}</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="productDetail.specSizes">سایزها / فاصله پیچ (آکس)</th>
+                    <td id="specSizesVal">${escapeHtml(sizesStr)}</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="productDetail.specMaterial">متریال و پوشش سطح</th>
+                    <td id="specMaterialVal">${escapeHtml(MATERIALS[p.material] || MATERIALS.zamak)}</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="productDetail.specColorsCount">تنوع رنگ تولیدی</th>
+                    <td id="specColorsCountVal">${colorNamesFa.length} رنگ</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="product-tech-seo-block" id="productTechSeoBlock"></div>
+
+            <div class="modal-section">
+              <span class="modal-label" data-i18n="productDetail.availableColors">رنگ‌بندی رسمی تولیدشده:</span>
+              <div class="detail-colors-grid" id="detailColorsGrid"></div>
+            </div>
+
+            <div class="modal-inquiry-box">
+              <span class="modal-label" data-i18n="productDetail.inquiryHeading">استعلام قیمت همکار و ارتباط مستقیم برای این مدل:</span>
+              <div class="modal-actions">
+                <a href="tel:09121200508" class="btn btn-gold"><span data-i18n="productDetail.btnCallAkbari">اکبری (نمایندگی‌ها) · <bdi dir="ltr">09121200508</bdi></span></a>
+                <a href="tel:09121134673" class="btn btn-outline-gold"><span data-i18n="productDetail.btnCallEsmaeili">اسماعیلی (فروش) · <bdi dir="ltr">09121134673</bdi></span></a>
+                <a href="https://wa.me/989121200508" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="detailWhatsappBtn"><span dir="ltr">09121200508</span></a>
+                <a href="https://t.me/dastgire_sarem" target="_blank" rel="noopener noreferrer" class="btn btn-telegram"><span dir="ltr">t.me/dastgire_sarem</span></a>
+              </div>
+              <p class="modal-policy">
+                <span data-i18n="productDetail.agentsNote">خرید عمده در سراسر ایران از طریق نمایندگی‌های مجاز صارم انجام می‌شود.</span>
+                <a href="../../agents/" style="color:var(--gold-bright); text-decoration:underline; margin-inline-start:6px;" data-i18n="productDetail.agentsLink">مشاهده صفحه نمایندگی‌ها</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 3.5rem;">
+          <div class="section-header" style="margin-bottom: 1.5rem;">
+            <h2 class="section-title" style="font-size: 1.55rem;" data-i18n="productDetail.relatedTitle">مدل‌های مشابه در این دسته‌بندی</h2>
+          </div>
+          <div class="products-grid" id="relatedProductsGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-logo-glass">
+          <img src="../../assets/brand/sarem-logo-tagline.webp" alt="لوگوی اصلی گروه صنعتی صارم SAREM" class="footer-logo" />
+        </span>
+        <div>
+          <strong data-i18n="brandName">گروه صنعتی صارم</strong>
+          <p data-i18n="footer.sub">تولیدکننده تخصصی دستگیره کابینت و یراق‌آلات لوکس دکوراسیون داخلی در ایران</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p data-i18n="footer.rights">© ۲۰۲۵–۲۰۲۶ گروه صنعتی صارم (SAREM CO.) — تمامی حقوق محفوظ است.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryModalTitle">
+    <div class="modal-dialog modal-dialog--compact">
+      <button type="button" class="modal-close" id="inquiryCloseBtn" aria-label="بستن پنجره استعلام">✕</button>
+      <div class="inquiry-modal-head">
+        <img src="../../assets/brand/sarem-logo-tagline.webp" alt="لوگوی گروه صنعتی صارم SAREM" class="inquiry-logo" />
+        <h2 id="inquiryModalTitle" data-i18n="inquiryDialog.title">استعلام قیمت و ارتباط با واحد فروش صارم</h2>
+        <p data-i18n="inquiryDialog.subtitle"></p>
+      </div>
+      <div class="inquiry-channels">
+        <a href="tel:09121200508" class="channel-btn channel-btn--gold"><span data-i18n="inquiryDialog.callPrimary">اکبری (نمایندگی‌ها) · <bdi dir="ltr">09121200508</bdi></span></a>
+        <a href="tel:09121134673" class="channel-btn channel-btn--gold"><span data-i18n="inquiryDialog.callSecondary">اسماعیلی (فروش) · <bdi dir="ltr">09121134673</bdi></span></a>
+        <a href="tel:02165555211" class="channel-btn"><span data-i18n="inquiryDialog.callOffice">دفتر مرکزی · <bdi dir="ltr">02165555211</bdi></span></a>
+        <a href="https://wa.me/989121200508" target="_blank" rel="noopener noreferrer" id="globalWhatsappLink" class="channel-btn channel-btn--wa"><span dir="ltr">09121200508</span></a>
+        <a href="https://t.me/dastgire_sarem" target="_blank" rel="noopener noreferrer" class="channel-btn channel-btn--tg"><span dir="ltr">t.me/dastgire_sarem</span></a>
+        <a href="https://instagram.com/dastgire_sarem" target="_blank" rel="noopener noreferrer" class="channel-btn"><span dir="ltr">@dastgire_sarem</span></a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/data.js?v=20261212a"></script>
+  <script src="../../js/pdf-photos.js?v=20261212a"></script>
+  <script src="../../js/i18n.js?v=20261212a"></script>
+  <script src="../../js/app.js?v=20261212a"></script>
+</body>
+</html>
+`;
+  }
+
+  function buildSitemapXml(products) {
+    const today = new Date().toISOString().slice(0, 10);
+    const corePages = [
+      {
+        loc: "https://dastgire-sarem.ir/",
+        freq: "weekly",
+        prio: "1.0",
+        img: "https://dastgire-sarem.ir/assets/products/S10/s10-golden.webp",
+        title: "دستگیره صارم | تولیدکننده عمده و صادراتی دستگیره کابینت و کمددیواری"
+      },
+      {
+        loc: "https://dastgire-sarem.ir/products/",
+        freq: "weekly",
+        prio: "0.95",
+        img: "https://dastgire-sarem.ir/assets/products/S401/s401-golden.webp",
+        title: `کاتالوگ ${products.length} مدل دستگیره کابینت و کمددیواری صارم`
+      },
+      {
+        loc: "https://dastgire-sarem.ir/agents/",
+        freq: "monthly",
+        prio: "0.9",
+        img: "https://dastgire-sarem.ir/assets/brand/sarem-logo-tagline.webp",
+        title: "نمایندگی‌های فروش عمده دستگیره صارم در سراسر ایران"
+      },
+      {
+        loc: "https://dastgire-sarem.ir/about/",
+        freq: "monthly",
+        prio: "0.85",
+        img: "https://dastgire-sarem.ir/assets/brand/sarem-logo-clean.webp",
+        title: "کارخانه تولید یراق‌آلات زاماک، آلومینیوم و آبکاری PVD صارم"
+      },
+      {
+        loc: "https://dastgire-sarem.ir/contact/",
+        freq: "monthly",
+        prio: "0.85",
+        img: "https://dastgire-sarem.ir/assets/brand/sarem-logo-tagline.webp",
+        title: "تماس مستقیم با دپارتمان فروش و صادرات دستگیره صارم"
+      }
+    ];
+
+    const urlBlocks = [];
+    const pushBlock = (loc, freq, prio, imgLoc, imgTitle) => {
+      const imgXml = imgLoc
+        ? `\n    <image:image><image:loc>${escapeXml(imgLoc)}</image:loc><image:title>${escapeXml(imgTitle)}</image:title></image:image>`
+        : "";
+      urlBlocks.push(`  <url>
+    <loc>${escapeXml(loc)}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${freq}</changefreq>
+    <priority>${prio}</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="${escapeXml(loc)}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(loc)}?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="${escapeXml(loc)}?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(loc)}"/>${imgXml}
+  </url>`);
+    };
+
+    corePages.forEach((c) => pushBlock(c.loc, c.freq, c.prio, c.img, c.title));
+    products.forEach((p) => {
+      const slug = p.code.toLowerCase();
+      const loc = `https://dastgire-sarem.ir/products/${slug}/`;
+      const imgSrc = p.photos && p.photos[0] && p.photos[0].src ? `https://dastgire-sarem.ir/${p.photos[0].src}` : "";
+      const title = `دستگیره صارم مدل ${p.code} — ${(p.name && p.name.fa) || p.code}`;
+      pushBlock(loc, "monthly", "0.9", imgSrc, title);
+    });
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urlBlocks.join("\n")}
+</urlset>
+`;
+  }
+
+  async function convertImageFileToWebp(file) {
+    const imgUrl = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error("تصویر قابل خواندن نیست."));
+        el.src = imgUrl;
+      });
+      const maxW = 1200;
+      const maxH = 900;
+      let w = img.naturalWidth || 800;
+      let h = img.naturalHeight || 600;
+      const ratio = Math.min(1, maxW / w, maxH / h);
+      w = Math.max(1, Math.round(w * ratio));
+      h = Math.max(1, Math.round(h * ratio));
+
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", 0.88));
+      if (blob) {
+        return { bytes: new Uint8Array(await blob.arrayBuffer()), ext: "webp" };
+      }
+      return { bytes: new Uint8Array(await file.arrayBuffer()), ext: "png" };
+    } finally {
+      URL.revokeObjectURL(imgUrl);
+    }
+  }
+
+  function renderDashboard() {
+    const products = state.catalog.products || [];
+    $("statTotalProducts").textContent = products.length;
+    $("statFeaturedProducts").textContent = products.filter((p) => p.featured).length;
+    $("statPricedProducts").textContent = products.filter((p) => String(p.price || "").trim() !== "").length;
+    $("statTotalPhotos").textContent = products.reduce((sum, p) => sum + ((p.photos && p.photos.length) || 0), 0);
+
+    const q = $("adminSearchInput").value.trim().toLowerCase();
+    const cat = $("adminCategoryFilter").value;
+    const filtered = products.filter((p) => {
+      if (cat !== "all" && p.category !== cat) return false;
+      if (q) {
+        const hay = `${p.code} ${p.name?.fa || ""} ${p.name?.en || ""} ${p.desc?.fa || ""} ${p.price || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const listEl = $("adminProductsList");
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="panel-card" style="grid-column:1/-1; text-align:center;">محصولی مطابق فیلتر پیدا نشد.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map((p) => {
+        const thumbSrc = p.photos && p.photos[0] && p.photos[0].src ? `../${p.photos[0].src}` : "";
+        const thumbHtml = thumbSrc
+          ? `<img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(p.code)}" class="admin-prod-thumb" loading="lazy" />`
+          : `<div class="admin-prod-thumb admin-prod-thumb--empty">بدون عکس</div>`;
+        const priceTxt = formatPrice(p.price) || "استعلام قیمت";
+        const featBadge = p.featured ? `<span class="feat-badge">صفحه اصلی</span>` : "";
+        return `
+          <article class="admin-prod-card">
+            <div class="admin-prod-top">
+              ${thumbHtml}
+              <div class="admin-prod-info">
+                <div class="admin-prod-badges">
+                  <span class="code-badge">${escapeHtml(p.code)}</span>
+                  ${featBadge}
+                </div>
+                <h3 class="admin-prod-title">${escapeHtml(p.name?.fa || p.code)}</h3>
+                <div class="admin-prod-meta">${escapeHtml(CATEGORIES[p.category] || p.category)} · ${(p.photos || []).length} تصویر</div>
+                <div class="admin-prod-price">${escapeHtml(priceTxt)}</div>
+              </div>
+            </div>
+            <p class="admin-prod-desc">${escapeHtml(p.desc?.fa || "")}</p>
+            <div class="admin-prod-actions">
+              <a href="../products/${encodeURIComponent(p.code.toLowerCase())}/" target="_blank" rel="noopener" class="link-btn">مشاهده صفحه ↗</a>
+              <div class="action-group">
+                <button type="button" class="btn btn-outline btn-sm" data-edit-code="${escapeHtml(p.code)}">ویرایش</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" data-delete-code="${escapeHtml(p.code)}">حذف</button>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderModalColorsPicker(selectedColors = []) {
+    const colorsObj = state.catalog.colors || {};
+    const selectedSet = new Set(selectedColors);
+    $("prodColorsPicker").innerHTML = Object.keys(colorsObj)
+      .map((key) => {
+        const c = colorsObj[key];
+        const checked = selectedSet.has(key) ? "checked" : "";
+        return `
+          <label class="color-pick-item">
+            <input type="checkbox" value="${escapeHtml(key)}" ${checked} />
+            <span class="color-pick-swatch" style="background: ${escapeHtml(c.swatch)};"></span>
+            <span>${escapeHtml(c.fa || key)}</span>
+          </label>
+        `;
+      })
+      .join("");
+  }
+
+  function renderModalPhotosPreview() {
+    const colorsObj = state.catalog.colors || {};
+    const container = $("prodPhotosPreview");
+    if (state.modalPhotos.length === 0) {
+      container.innerHTML = "";
+      return;
+    }
+
+    container.innerHTML = state.modalPhotos
+      .map((ph, idx) => {
+        const imgSrc = ph.previewUrl || `../${ph.src}`;
+        const options = [
+          `<option value="">نمای عمومی / بدون رنگ خاص</option>`,
+          ...Object.keys(colorsObj).map(
+            (k) => `<option value="${escapeHtml(k)}" ${ph.colorKey === k ? "selected" : ""}>${escapeHtml(colorsObj[k].fa || k)}</option>`
+          )
+        ].join("");
+        return `
+          <div class="photo-preview-item" data-photo-idx="${idx}">
+            <img src="${escapeHtml(imgSrc)}" alt="preview" />
+            <select data-photo-color="${idx}">${options}</select>
+            <button type="button" class="btn btn-danger-outline btn-sm" data-remove-photo="${idx}">حذف تصویر</button>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function openProductModal(code = null) {
+    state.editingCode = code;
+    $("productFormError").classList.add("hidden");
+
+    if (code) {
+      const p = state.catalog.products.find((item) => item.code === code);
+      if (!p) return;
+      $("productModalTitle").textContent = `ویرایش محصول ${p.code}`;
+      $("prodCode").value = p.code;
+      $("prodCode").readOnly = true;
+      $("prodSlugPreview").textContent = `URL: /products/${p.code.toLowerCase()}/`;
+      $("prodPrice").value = p.price || "";
+      $("prodNameFa").value = p.name?.fa || "";
+      $("prodNameEn").value = p.name?.en || "";
+      $("prodNameAr").value = p.name?.ar || "";
+      $("prodShortTagFa").value = p.shortTag?.fa || "";
+      $("prodCategory").value = p.category || "linear";
+      $("prodMaterial").value = p.material || "zamak";
+      $("prodSizes").value = (p.sizes || []).join(", ");
+      $("prodDescFa").value = p.desc?.fa || "";
+      $("prodDescEn").value = p.desc?.en || "";
+      $("prodDescAr").value = p.desc?.ar || "";
+      $("prodFeatured").checked = Boolean(p.featured);
+      renderModalColorsPicker(p.colors || []);
+      state.modalPhotos = (p.photos || []).map((ph) => ({ ...ph, isNew: false }));
+    } else {
+      $("productModalTitle").textContent = "افزودن محصول جدید";
+      $("prodCode").value = "";
+      $("prodCode").readOnly = false;
+      $("prodSlugPreview").textContent = "URL: /products/...";
+      $("prodPrice").value = "";
+      $("prodNameFa").value = "";
+      $("prodNameEn").value = "";
+      $("prodNameAr").value = "";
+      $("prodShortTagFa").value = "";
+      $("prodCategory").value = "linear";
+      $("prodMaterial").value = "zamak";
+      $("prodSizes").value = "160 mm, 192 mm";
+      $("prodDescFa").value = "";
+      $("prodDescEn").value = "";
+      $("prodDescAr").value = "";
+      $("prodFeatured").checked = true;
+      renderModalColorsPicker(["Golden", "Black"]);
+      state.modalPhotos = [];
+    }
+
+    renderModalPhotosPreview();
+    $("productModal").classList.remove("hidden");
+  }
+
+  function closeProductModal() {
+    state.modalPhotos.forEach((ph) => {
+      if (ph.previewUrl) URL.revokeObjectURL(ph.previewUrl);
+    });
+    state.modalPhotos = [];
+    $("productModal").classList.add("hidden");
+  }
+
+  async function handleImageFiles(files) {
+    const list = Array.from(files || []).filter((f) => f.type.startsWith("image/"));
+    if (list.length === 0) return;
+
+    showToast("در حال بهینه‌سازی تصویر...");
+    for (const file of list) {
+      try {
+        const { bytes, ext } = await convertImageFileToWebp(file);
+        const previewUrl = URL.createObjectURL(new Blob([bytes], { type: ext === "webp" ? "image/webp" : "image/png" }));
+        state.modalPhotos.push({
+          src: "",
+          colorKey: "Golden",
+          labelFa: "طلایی",
+          labelEn: "Golden",
+          bytes,
+          ext,
+          previewUrl,
+          isNew: true
+        });
+      } catch (err) {
+        showToast(err.message || "خطا در پردازش تصویر", "error");
+      }
+    }
+    renderModalPhotosPreview();
+  }
+
+  async function saveProductSubmit(e) {
+    e.preventDefault();
+    if (state.busy) return;
+    const errEl = $("productFormError");
+    errEl.classList.add("hidden");
+
+    const rawCode = $("prodCode").value.trim().toUpperCase();
+    if (!/^[A-Z0-9_-]+$/.test(rawCode)) {
+      errEl.textContent = "کد محصول فقط می‌تواند شامل حروف انگلیسی، اعداد، خط تیره یا زیرخط باشد.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    if (!state.editingCode && state.catalog.products.some((p) => p.code.toUpperCase() === rawCode)) {
+      errEl.textContent = `محصولی با کد ${rawCode} از قبل وجود دارد.`;
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    const selectedColors = Array.from($("prodColorsPicker").querySelectorAll("input:checked")).map((i) => i.value);
+    const sizes = $("prodSizes")
+      .value.split(/[,،]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const nameFa = $("prodNameFa").value.trim();
+    const nameEn = $("prodNameEn").value.trim() || `SAREM Cabinet Handle ${rawCode} — ${nameFa}`;
+    const nameAr = $("prodNameAr").value.trim() || nameFa;
+    const descFa = $("prodDescFa").value.trim();
+    const descEn = $("prodDescEn").value.trim() || descFa;
+    const descAr = $("prodDescAr").value.trim() || descFa;
+    const shortTagFa = $("prodShortTagFa").value.trim() || CATEGORIES[$("prodCategory").value];
+    const featured = $("prodFeatured").checked;
+    const price = $("prodPrice").value.trim();
+
+    const saveBtn = $("saveProductBtn");
+    state.busy = true;
+    saveBtn.disabled = true;
+    saveBtn.textContent = "در حال ذخیره و ارسال به گیت‌هاب...";
+
+    try {
+      const updates = [];
+      const colorsObj = state.catalog.colors || {};
+      const finalPhotos = [];
+      const slug = rawCode.toLowerCase();
+      const stamp = Date.now();
+
+      state.modalPhotos.forEach((ph, idx) => {
+        const cKey = ph.colorKey || null;
+        const cMeta = cKey && colorsObj[cKey] ? colorsObj[cKey] : null;
+        const labelFa = cMeta ? cMeta.fa : "نمای اصلی";
+        const labelEn = cMeta ? cMeta.en : "Main View";
+
+        if (ph.isNew && ph.bytes) {
+          const filePath = `assets/products/${rawCode}/${slug}-${stamp}-${idx + 1}.${ph.ext || "webp"}`;
+          updates.push({ path: filePath, bytes: ph.bytes });
+          finalPhotos.push({ src: filePath, colorKey: cKey, labelFa, labelEn });
+        } else if (ph.src) {
+          finalPhotos.push({ src: ph.src, colorKey: cKey, labelFa, labelEn });
+        }
+      });
+
+      const existingIdx = state.catalog.products.findIndex((p) => p.code === rawCode);
+      const existing = existingIdx >= 0 ? state.catalog.products[existingIdx] : null;
+
+      const productObj = {
+        code: rawCode,
+        category: $("prodCategory").value,
+        material: $("prodMaterial").value,
+        page: existing && existing.page ? existing.page : null,
+        featured,
+        price,
+        name: { fa: nameFa, en: nameEn, ar: nameAr },
+        shortTag: {
+          fa: shortTagFa,
+          en: (existing && existing.shortTag && existing.shortTag.en) || shortTagFa,
+          ar: (existing && existing.shortTag && existing.shortTag.ar) || shortTagFa
+        },
+        desc: { fa: descFa, en: descEn, ar: descAr },
+        sizes: sizes.length > 0 ? sizes : ["استاندارد"],
+        colors: selectedColors.length > 0 ? selectedColors : ["Golden"],
+        photos: finalPhotos
+      };
+
+      if (existingIdx >= 0) {
+        state.catalog.products[existingIdx] = productObj;
+      } else {
+        state.catalog.products.unshift(productObj);
+      }
+
+      if (featured) {
+        if (!Array.isArray(state.catalog.featuredCodes)) state.catalog.featuredCodes = [];
+        if (!state.catalog.featuredCodes.includes(rawCode)) {
+          state.catalog.featuredCodes.unshift(rawCode);
+        }
+      } else if (Array.isArray(state.catalog.featuredCodes)) {
+        state.catalog.featuredCodes = state.catalog.featuredCodes.filter((c) => c !== rawCode);
+      }
+
+      state.catalog.updatedAt = new Date().toISOString();
+
+      updates.push({
+        path: state.config.github.dataPath,
+        text: JSON.stringify(state.catalog, null, 2) + "\n"
+      });
+      updates.push({
+        path: `products/${slug}/index.html`,
+        text: buildProductDetailHtml(productObj)
+      });
+      updates.push({
+        path: state.config.github.sitemapPath,
+        text: buildSitemapXml(state.catalog.products)
+      });
+
+      const actionWord = existingIdx >= 0 ? "update" : "add";
+      const commitSha = await commitChanges(`cms(${actionWord}): ${rawCode} via /admin`, updates, []);
+      closeProductModal();
+      renderDashboard();
+      showToast(`محصول ${rawCode} با موفقیت در گیت‌هاب ثبت شد!`, "ok");
+      watchPagesDeployment(commitSha);
+    } catch (err) {
+      errEl.textContent = err.message || "خطا در ذخیره محصول.";
+      errEl.classList.remove("hidden");
+    } finally {
+      state.busy = false;
+      saveBtn.disabled = false;
+      saveBtn.textContent = "ذخیره و انتشار مستقیم روی گیت‌هاب";
+    }
+  }
+
+  function openDeleteModal(code) {
+    state.deleteTargetCode = code;
+    const p = state.catalog.products.find((item) => item.code === code);
+    $("deleteConfirmText").textContent = `آیا از حذف کامل مدل ${code} (${p?.name?.fa || ""}) مطمئن هستید؟`;
+    $("deleteModal").classList.remove("hidden");
+  }
+
+  async function confirmDeleteProduct() {
+    if (state.busy || !state.deleteTargetCode) return;
+    const code = state.deleteTargetCode;
+    const slug = code.toLowerCase();
+    const btn = $("confirmDeleteBtn");
+    state.busy = true;
+    btn.disabled = true;
+    btn.textContent = "در حال حذف...";
+
+    try {
+      state.catalog.products = state.catalog.products.filter((p) => p.code !== code);
+      if (Array.isArray(state.catalog.featuredCodes)) {
+        state.catalog.featuredCodes = state.catalog.featuredCodes.filter((c) => c !== code);
+      }
+      state.catalog.updatedAt = new Date().toISOString();
+
+      const updates = [
+        {
+          path: state.config.github.dataPath,
+          text: JSON.stringify(state.catalog, null, 2) + "\n"
+        },
+        {
+          path: state.config.github.sitemapPath,
+          text: buildSitemapXml(state.catalog.products)
+        }
+      ];
+      const deletions = [`products/${slug}/index.html`];
+
+      const commitSha = await commitChanges(`cms(delete): remove ${code} via /admin`, updates, deletions);
+      $("deleteModal").classList.add("hidden");
+      state.deleteTargetCode = null;
+      renderDashboard();
+      showToast(`محصول ${code} به‌طور کامل حذف شد.`, "ok");
+      watchPagesDeployment(commitSha);
+    } catch (err) {
+      showToast(err.message || "خطا در حذف محصول", "error");
+    } finally {
+      state.busy = false;
+      btn.disabled = false;
+      btn.textContent = "حذف کامل از گیت‌هاب";
+    }
+  }
+
+  async function verifyAndEnterDashboard(token) {
+    state.token = token;
+    const repoInfo = await ghJson("");
+    if (!repoInfo.permissions || !repoInfo.permissions.push) {
+      throw new Error("توکن واردشده دسترسی نوشتن (Push) روی مخزن گیت‌هاب را ندارد.");
+    }
+    await loadCatalogFromGitHub();
+    sessionStorage.setItem(SESSION_KEY, "1");
+    $("loginView").classList.add("hidden");
+    $("dashboardView").classList.remove("hidden");
+    $("newAuthUsername").value = state.config.auth.username;
+    $("settingsRepoInfo").textContent = `${state.config.github.owner}/${state.config.github.repo}`;
+    renderDashboard();
+  }
+
+  async function init() {
+    try {
+      await loadConfig();
+    } catch (err) {
+      $("loginError").textContent = err.message;
+      $("loginError").classList.remove("hidden");
+      return;
+    }
+
+    const savedTok = getSavedToken();
+    if (savedTok) {
+      $("savedTokenBadge").classList.remove("hidden");
+      $("changeSavedTokenBtn").classList.remove("hidden");
+      $("tokenInputWrap").classList.add("hidden");
+
+      if (sessionStorage.getItem(SESSION_KEY) === "1") {
+        try {
+          await verifyAndEnterDashboard(savedTok);
+        } catch (_) {
+          sessionStorage.removeItem(SESSION_KEY);
+        }
+      }
+    }
+
+    $("toggleLoginPassBtn").addEventListener("click", () => {
+      const inp = $("loginPassword");
+      inp.type = inp.type === "password" ? "text" : "password";
+    });
+
+    $("changeSavedTokenBtn").addEventListener("click", () => {
+      $("tokenInputWrap").classList.remove("hidden");
+      $("savedTokenBadge").classList.add("hidden");
+      $("changeSavedTokenBtn").classList.add("hidden");
+      $("loginToken").focus();
+    });
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = $("loginError");
+      errEl.classList.add("hidden");
+
+      const username = $("loginUsername").value.trim();
+      const password = $("loginPassword").value;
+      const typedToken = $("loginToken").value.trim();
+      const tokenToUse = typedToken || getSavedToken();
+
+      if (!tokenToUse) {
+        errEl.textContent = "لطفاً توکن اتصال به گیت‌هاب (GitHub PAT) را وارد کنید.";
+        errEl.classList.remove("hidden");
+        $("tokenInputWrap").classList.remove("hidden");
+        return;
+      }
+
+      const btn = $("loginSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "در حال بررسی و اتصال...";
+
+      try {
+        const expectedHash = state.config.auth.passwordHash;
+        const computedHash = await sha256Hex(`${state.config.auth.salt}:${password}`);
+        if (username !== state.config.auth.username || computedHash !== expectedHash) {
+          throw new Error("نام کاربری یا رمز عبور نادرست است.");
+        }
+
+        await verifyAndEnterDashboard(tokenToUse);
+        if (typedToken || $("rememberTokenChk").checked) {
+          saveToken(tokenToUse, $("rememberTokenChk").checked);
+        }
+      } catch (err) {
+        errEl.textContent = err.message || "ورود ناموفق بود.";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "ورود به پنل مدیریت";
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      $("dashboardView").classList.add("hidden");
+      $("loginView").classList.remove("hidden");
+      $("loginPassword").value = "";
+    });
+
+    document.querySelectorAll(".admin-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const target = tab.dataset.tab;
+        $("tabProducts").classList.toggle("hidden", target !== "products");
+        $("tabSettings").classList.toggle("hidden", target !== "settings");
+      });
+    });
+
+    $("adminSearchInput").addEventListener("input", renderDashboard);
+    $("adminCategoryFilter").addEventListener("change", renderDashboard);
+    $("addProductBtn").addEventListener("click", () => openProductModal(null));
+    $("closeProductModalBtn").addEventListener("click", closeProductModal);
+    $("cancelProductModalBtn").addEventListener("click", closeProductModal);
+
+    $("prodCode").addEventListener("input", (e) => {
+      const slug = e.target.value.trim().toLowerCase() || "...";
+      $("prodSlugPreview").textContent = `URL: /products/${slug}/`;
+    });
+
+    $("triggerUploadBtn").addEventListener("click", () => $("prodImageInput").click());
+    $("prodImageInput").addEventListener("change", (e) => {
+      handleImageFiles(e.target.files);
+      e.target.value = "";
+    });
+
+    const dz = $("uploadDropzone");
+    dz.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dz.classList.add("dragover");
+    });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dz.classList.remove("dragover");
+      handleImageFiles(e.dataTransfer.files);
+    });
+
+    $("prodPhotosPreview").addEventListener("change", (e) => {
+      const idx = e.target.dataset.photoColor;
+      if (idx !== undefined && state.modalPhotos[idx]) {
+        state.modalPhotos[idx].colorKey = e.target.value || null;
+      }
+    });
+
+    $("prodPhotosPreview").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-photo]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.removePhoto);
+      const removed = state.modalPhotos.splice(idx, 1)[0];
+      if (removed && removed.previewUrl) URL.revokeObjectURL(removed.previewUrl);
+      renderModalPhotosPreview();
+    });
+
+    $("adminProductsList").addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-code]");
+      if (editBtn) {
+        openProductModal(editBtn.dataset.editCode);
+        return;
+      }
+      const delBtn = e.target.closest("[data-delete-code]");
+      if (delBtn) {
+        openDeleteModal(delBtn.dataset.deleteCode);
+      }
+    });
+
+    $("productForm").addEventListener("submit", saveProductSubmit);
+    $("closeDeleteModalBtn").addEventListener("click", () => $("deleteModal").classList.add("hidden"));
+    $("cancelDeleteBtn").addEventListener("click", () => $("deleteModal").classList.add("hidden"));
+    $("confirmDeleteBtn").addEventListener("click", confirmDeleteProduct);
+
+    $("changeAuthForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newU = $("newAuthUsername").value.trim();
+      const p1 = $("newAuthPassword").value;
+      const p2 = $("confirmAuthPassword").value;
+      if (p1 !== p2) {
+        showToast("رمز عبور جدید و تکرار آن یکسان نیستند.", "error");
+        return;
+      }
+      const btn = $("saveAuthBtn");
+      btn.disabled = true;
+      try {
+        const newSalt = randomHex(16);
+        const newHash = await sha256Hex(`${newSalt}:${p1}`);
+        state.config.auth = { username: newU, salt: newSalt, passwordHash: newHash };
+        const commitSha = await commitChanges(
+          "chore(admin): update panel credentials",
+          [{ path: state.config.github.configPath, text: JSON.stringify(state.config, null, 2) + "\n" }],
+          []
+        );
+        $("newAuthPassword").value = "";
+        $("confirmAuthPassword").value = "";
+        showToast("نام کاربری و رمز جدید در گیت‌هاب ذخیره شد!", "ok");
+        watchPagesDeployment(commitSha);
+      } catch (err) {
+        showToast(err.message || "خطا در تغییر رمز", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("updateTokenForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const tok = $("settingsNewToken").value.trim();
+      if (!tok) return;
+      const prev = state.token;
+      try {
+        state.token = tok;
+        const repoInfo = await ghJson("");
+        if (!repoInfo.permissions || !repoInfo.permissions.push) {
+          throw new Error("این توکن دسترسی نوشتن ندارد.");
+        }
+        saveToken(tok, true);
+        $("settingsNewToken").value = "";
+        showToast("توکن جدید با موفقیت تایید و ذخیره شد.", "ok");
+      } catch (err) {
+        state.token = prev;
+        showToast(err.message || "توکن نامعتبر است.", "error");
+      }
+    });
+
+    $("clearLocalTokenBtn").addEventListener("click", () => {
+      clearSavedToken();
+      sessionStorage.removeItem(SESSION_KEY);
+      showToast("توکن از حافظه این مرورگر حذف شد.", "ok");
+      setTimeout(() => location.reload(), 900);
+    });
+  }
+
+  init();
+})();
