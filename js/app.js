@@ -55,9 +55,9 @@
 
   function productPageUrl(code) {
     const slug = code.toLowerCase();
-    if (pageType === "products") return `${slug}/index.html`;
-    if (pageType === "product-detail") return `../${slug}/index.html`;
-    return `${root}/products/${slug}/index.html`;
+    if (pageType === "products") return `${slug}/`;
+    if (pageType === "product-detail") return `../${slug}/`;
+    return root === "." ? `products/${slug}/` : `${root}/products/${slug}/`;
   }
 
   function t(path) {
@@ -398,7 +398,7 @@
                 ? `${count} مدل تولیدی`
                 : `${count} models`;
           return `
-            <a href="products/index.html?cat=${key}" class="home-cat-card">
+            <a href="products/?cat=${key}" class="home-cat-card">
               <strong>${cats[key]}</strong>
               <span>${countTxt}</span>
             </a>
