@@ -23,9 +23,10 @@
     config: null,
     token: "",
     catalog: null,
+    agents: null,
     editingCode: null, // null = creating new, string = editing existing
     modalPhotos: [], // { src, colorKey, labelFa, labelEn, previewUrl?, bytes?, isNew? }
-    deleteTargetCode: null,
+    deleteTarget: null, // { type: "product" | "dealer" | "province", id: string }
     busy: false
   };
 
@@ -75,14 +76,6 @@
     const data = new TextEncoder().encode(text);
     const hashBuf = await crypto.subtle.digest("SHA-256", data);
     return Array.from(new Uint8Array(hashBuf))
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
-  }
-
-  function randomHex(byteLen = 16) {
-    const arr = new Uint8Array(byteLen);
-    crypto.getRandomValues(arr);
-    return Array.from(arr)
       .map((b) => b.toString(16).padStart(2, "0"))
       .join("");
   }
@@ -142,14 +135,26 @@
   }
 
   async function loadCatalogFromGitHub() {
-    const { dataPath, branch } = state.config.github;
-    const url = `${ghRepoUrl(`/contents/${dataPath}`)}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
-    const res = await fetch(url, {
+    const { dataPath, agentsPath, branch } = state.config.github;
+    const prodUrl = `${ghRepoUrl(`/contents/${dataPath}`)}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+    const res = await fetch(prodUrl, {
       headers: ghHeaders({ Accept: "application/vnd.github.raw+json" }),
       cache: "no-store"
     });
     if (!res.ok) throw new Error(`خواندن ${dataPath} از گیت‌هاب ناموفق بود (${res.status}).`);
     state.catalog = await res.json();
+
+    const agPath = agentsPath || "data/agents.json";
+    const agUrl = `${ghRepoUrl(`/contents/${agPath}`)}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+    const agRes = await fetch(agUrl, {
+      headers: ghHeaders({ Accept: "application/vnd.github.raw+json" }),
+      cache: "no-store"
+    });
+    if (agRes.ok) {
+      state.agents = await agRes.json();
+    } else {
+      state.agents = { version: 1, updatedAt: new Date().toISOString(), dealers: [], provinces: [] };
+    }
   }
 
   async function commitChanges(message, updates = [], deletions = []) {
@@ -328,7 +333,7 @@
   <link rel="alternate" hreflang="en" href="${escapeHtml(url)}?lang=en" />
   <link rel="alternate" hreflang="ar" href="${escapeHtml(url)}?lang=ar" />
   <link rel="alternate" hreflang="x-default" href="${escapeHtml(url)}" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20261212b" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261212c" />
 
   <script type="application/ld+json">
 ${JSON.stringify(ldJson, null, 2)}
@@ -530,10 +535,10 @@ ${JSON.stringify(ldJson, null, 2)}
     </div>
   </div>
 
-  <script src="../../js/data.js?v=20261212b"></script>
-  <script src="../../js/pdf-photos.js?v=20261212b"></script>
-  <script src="../../js/i18n.js?v=20261212b"></script>
-  <script src="../../js/app.js?v=20261212b"></script>
+  <script src="../../js/data.js?v=20261212c"></script>
+  <script src="../../js/pdf-photos.js?v=20261212c"></script>
+  <script src="../../js/i18n.js?v=20261212c"></script>
+  <script src="../../js/app.js?v=20261212c"></script>
 </body>
 </html>
 `;
@@ -958,49 +963,213 @@ ${urlBlocks.join("\n")}
     }
   }
 
-  function openDeleteModal(code) {
-    state.deleteTargetCode = code;
-    const p = state.catalog.products.find((item) => item.code === code);
-    $("deleteConfirmText").textContent = `آیا از حذف کامل مدل ${code} (${p?.name?.fa || ""}) مطمئن هستید؟`;
+  function renderAgentsDashboard() {
+    const dealers = (state.agents && state.agents.dealers) || [];
+    const provinces = (state.agents && state.agents.provinces) || [];
+    $("statTotalDealers").textContent = dealers.length;
+    $("statTotalProvinces").textContent = provinces.length;
+
+    $("adminDealersList").innerHTML =
+      dealers.length === 0
+        ? `<div class="panel-card" style="grid-column:1/-1; text-align:center;">هنوز نمایندگی ثبت نشده است.</div>`
+        : dealers
+            .map(
+              (d) => `
+          <article class="agent-admin-card">
+            <span class="code-badge" style="align-self:flex-start;">${escapeHtml(d.badge?.fa || "")}</span>
+            <h3>${escapeHtml(d.title?.fa || "")}</h3>
+            <p class="agent-admin-meta">📍 ${escapeHtml(d.address?.fa || "")}</p>
+            <p class="agent-admin-meta">📞 ${escapeHtml(d.managers?.fa || "")}</p>
+            ${d.note?.fa ? `<p class="agent-admin-meta">${escapeHtml(d.note.fa)}</p>` : ""}
+            <div class="agent-admin-foot">
+              <button type="button" class="btn btn-danger-outline btn-sm" data-delete-dealer="${escapeHtml(d.id)}">حذف نمایندگی</button>
+            </div>
+          </article>
+        `
+            )
+            .join("");
+
+    $("adminProvincesList").innerHTML =
+      provinces.length === 0
+        ? `<div class="panel-card" style="grid-column:1/-1; text-align:center;">هنوز استانی ثبت نشده است.</div>`
+        : provinces
+            .map(
+              (pr) => `
+          <article class="agent-admin-card">
+            <h3>${escapeHtml(pr.name?.fa || "")}</h3>
+            <p class="agent-admin-meta">${escapeHtml(pr.cities?.fa || "")}</p>
+            <div class="agent-admin-foot">
+              <button type="button" class="btn btn-danger-outline btn-sm" data-delete-province="${escapeHtml(pr.id)}">حذف استان</button>
+            </div>
+          </article>
+        `
+            )
+            .join("");
+  }
+
+  function openDeleteModal(type, id) {
+    state.deleteTarget = { type, id };
+    if (type === "product") {
+      const p = state.catalog.products.find((item) => item.code === id);
+      $("deleteModalTitle").textContent = "حذف کامل محصول";
+      $("deleteConfirmText").textContent = `آیا از حذف کامل مدل ${id} (${p?.name?.fa || ""}) مطمئن هستید؟`;
+      $("deleteConfirmHint").textContent = "این عملیات محصول را از فایل JSON، صفحه اختصاصی آن و نقشه سایت در گیت‌هاب حذف می‌کند.";
+    } else if (type === "dealer") {
+      const d = (state.agents?.dealers || []).find((item) => item.id === id);
+      $("deleteModalTitle").textContent = "حذف نمایندگی";
+      $("deleteConfirmText").textContent = `آیا از حذف «${d?.title?.fa || id}» مطمئن هستید؟`;
+      $("deleteConfirmHint").textContent = "این نمایندگی از صفحه نمایندگی‌های سایت حذف خواهد شد.";
+    } else if (type === "province") {
+      const pr = (state.agents?.provinces || []).find((item) => item.id === id);
+      $("deleteModalTitle").textContent = "حذف استان از پوشش نمایندگی";
+      $("deleteConfirmText").textContent = `آیا از حذف «${pr?.name?.fa || id}» مطمئن هستید؟`;
+      $("deleteConfirmHint").textContent = "این استان از جدول پوشش استانی صفحه نمایندگی‌ها حذف خواهد شد.";
+    }
     $("deleteModal").classList.remove("hidden");
   }
 
-  async function confirmDeleteProduct() {
-    if (state.busy || !state.deleteTargetCode) return;
-    const code = state.deleteTargetCode;
-    const slug = code.toLowerCase();
+  async function saveDealerSubmit(e) {
+    e.preventDefault();
+    if (state.busy) return;
+    const badge = $("dealerBadge").value.trim();
+    const title = $("dealerTitle").value.trim();
+    const address = $("dealerAddress").value.trim();
+    const managers = $("dealerManagers").value.trim();
+    const note = $("dealerNote").value.trim();
+    const btn = $("saveDealerBtn");
+    state.busy = true;
+    btn.disabled = true;
+    btn.textContent = "در حال ثبت...";
+
+    try {
+      const newDealer = {
+        id: `dealer-${Date.now()}`,
+        badge: { fa: badge, en: badge, ar: badge },
+        title: { fa: title, en: title, ar: title },
+        address: { fa: address, en: address, ar: address },
+        managers: { fa: managers, en: managers, ar: managers },
+        note: { fa: note, en: note, ar: note }
+      };
+      if (!Array.isArray(state.agents.dealers)) state.agents.dealers = [];
+      state.agents.dealers.push(newDealer);
+      state.agents.updatedAt = new Date().toISOString();
+
+      const agPath = state.config.github.agentsPath || "data/agents.json";
+      const commitSha = await commitChanges(
+        `cms(agents): add dealer ${newDealer.id} via /admin`,
+        [{ path: agPath, text: JSON.stringify(state.agents, null, 2) + "\n" }],
+        []
+      );
+      $("dealerForm").reset();
+      $("dealerModal").classList.add("hidden");
+      renderAgentsDashboard();
+      showToast("نمایندگی جدید اضافه و در گیت‌هاب ثبت شد!", "ok");
+      watchPagesDeployment(commitSha);
+    } catch (err) {
+      showToast(err.message || "خطا در افزودن نمایندگی", "error");
+    } finally {
+      state.busy = false;
+      btn.disabled = false;
+      btn.textContent = "افزودن و انتشار در گیت‌هاب";
+    }
+  }
+
+  async function saveProvinceSubmit(e) {
+    e.preventDefault();
+    if (state.busy) return;
+    const name = $("provinceName").value.trim();
+    const cities = $("provinceCities").value.trim();
+    const btn = $("saveProvinceBtn");
+    state.busy = true;
+    btn.disabled = true;
+    btn.textContent = "در حال ثبت...";
+
+    try {
+      const newProv = {
+        id: `prov-${Date.now()}`,
+        name: { fa: name, en: name, ar: name },
+        cities: { fa: cities, en: cities, ar: cities }
+      };
+      if (!Array.isArray(state.agents.provinces)) state.agents.provinces = [];
+      state.agents.provinces.push(newProv);
+      state.agents.updatedAt = new Date().toISOString();
+
+      const agPath = state.config.github.agentsPath || "data/agents.json";
+      const commitSha = await commitChanges(
+        `cms(agents): add province ${newProv.id} via /admin`,
+        [{ path: agPath, text: JSON.stringify(state.agents, null, 2) + "\n" }],
+        []
+      );
+      $("provinceForm").reset();
+      $("provinceModal").classList.add("hidden");
+      renderAgentsDashboard();
+      showToast("استان جدید به لیست پوشش اضافه شد!", "ok");
+      watchPagesDeployment(commitSha);
+    } catch (err) {
+      showToast(err.message || "خطا در افزودن استان", "error");
+    } finally {
+      state.busy = false;
+      btn.disabled = false;
+      btn.textContent = "افزودن و انتشار در گیت‌هاب";
+    }
+  }
+
+  async function confirmDeleteTarget() {
+    if (state.busy || !state.deleteTarget) return;
+    const { type, id } = state.deleteTarget;
     const btn = $("confirmDeleteBtn");
     state.busy = true;
     btn.disabled = true;
     btn.textContent = "در حال حذف...";
 
     try {
-      state.catalog.products = state.catalog.products.filter((p) => p.code !== code);
-      if (Array.isArray(state.catalog.featuredCodes)) {
-        state.catalog.featuredCodes = state.catalog.featuredCodes.filter((c) => c !== code);
-      }
-      state.catalog.updatedAt = new Date().toISOString();
-
-      const updates = [
-        {
-          path: state.config.github.dataPath,
-          text: JSON.stringify(state.catalog, null, 2) + "\n"
-        },
-        {
-          path: state.config.github.sitemapPath,
-          text: buildSitemapXml(state.catalog.products)
+      let commitSha = null;
+      if (type === "product") {
+        const slug = id.toLowerCase();
+        state.catalog.products = state.catalog.products.filter((p) => p.code !== id);
+        if (Array.isArray(state.catalog.featuredCodes)) {
+          state.catalog.featuredCodes = state.catalog.featuredCodes.filter((c) => c !== id);
         }
-      ];
-      const deletions = [`products/${slug}/index.html`];
+        state.catalog.updatedAt = new Date().toISOString();
+        commitSha = await commitChanges(
+          `cms(delete): remove ${id} via /admin`,
+          [
+            { path: state.config.github.dataPath, text: JSON.stringify(state.catalog, null, 2) + "\n" },
+            { path: state.config.github.sitemapPath, text: buildSitemapXml(state.catalog.products) }
+          ],
+          [`products/${slug}/index.html`]
+        );
+        renderDashboard();
+        showToast(`محصول ${id} به‌طور کامل حذف شد.`, "ok");
+      } else if (type === "dealer") {
+        state.agents.dealers = (state.agents.dealers || []).filter((d) => d.id !== id);
+        state.agents.updatedAt = new Date().toISOString();
+        const agPath = state.config.github.agentsPath || "data/agents.json";
+        commitSha = await commitChanges(
+          `cms(agents): remove dealer ${id} via /admin`,
+          [{ path: agPath, text: JSON.stringify(state.agents, null, 2) + "\n" }],
+          []
+        );
+        renderAgentsDashboard();
+        showToast("نمایندگی مورد نظر حذف شد.", "ok");
+      } else if (type === "province") {
+        state.agents.provinces = (state.agents.provinces || []).filter((pr) => pr.id !== id);
+        state.agents.updatedAt = new Date().toISOString();
+        const agPath = state.config.github.agentsPath || "data/agents.json";
+        commitSha = await commitChanges(
+          `cms(agents): remove province ${id} via /admin`,
+          [{ path: agPath, text: JSON.stringify(state.agents, null, 2) + "\n" }],
+          []
+        );
+        renderAgentsDashboard();
+        showToast("استان مورد نظر حذف شد.", "ok");
+      }
 
-      const commitSha = await commitChanges(`cms(delete): remove ${code} via /admin`, updates, deletions);
       $("deleteModal").classList.add("hidden");
-      state.deleteTargetCode = null;
-      renderDashboard();
-      showToast(`محصول ${code} به‌طور کامل حذف شد.`, "ok");
+      state.deleteTarget = null;
       watchPagesDeployment(commitSha);
     } catch (err) {
-      showToast(err.message || "خطا در حذف محصول", "error");
+      showToast(err.message || "خطا در حذف مورد", "error");
     } finally {
       state.busy = false;
       btn.disabled = false;
@@ -1018,9 +1187,8 @@ ${urlBlocks.join("\n")}
     sessionStorage.setItem(SESSION_KEY, "1");
     $("loginView").classList.add("hidden");
     $("dashboardView").classList.remove("hidden");
-    $("newAuthUsername").value = state.config.auth.username;
-    $("settingsRepoInfo").textContent = `${state.config.github.owner}/${state.config.github.repo}`;
     renderDashboard();
+    renderAgentsDashboard();
   }
 
   async function init() {
@@ -1113,7 +1281,7 @@ ${urlBlocks.join("\n")}
         tab.classList.add("active");
         const target = tab.dataset.tab;
         $("tabProducts").classList.toggle("hidden", target !== "products");
-        $("tabSettings").classList.toggle("hidden", target !== "settings");
+        $("tabAgents").classList.toggle("hidden", target !== "agents");
       });
     });
 
@@ -1170,72 +1338,34 @@ ${urlBlocks.join("\n")}
       }
       const delBtn = e.target.closest("[data-delete-code]");
       if (delBtn) {
-        openDeleteModal(delBtn.dataset.deleteCode);
+        openDeleteModal("product", delBtn.dataset.deleteCode);
       }
+    });
+
+    $("addDealerBtn").addEventListener("click", () => $("dealerModal").classList.remove("hidden"));
+    $("closeDealerModalBtn").addEventListener("click", () => $("dealerModal").classList.add("hidden"));
+    $("cancelDealerModalBtn").addEventListener("click", () => $("dealerModal").classList.add("hidden"));
+    $("dealerForm").addEventListener("submit", saveDealerSubmit);
+
+    $("addProvinceBtn").addEventListener("click", () => $("provinceModal").classList.remove("hidden"));
+    $("closeProvinceModalBtn").addEventListener("click", () => $("provinceModal").classList.add("hidden"));
+    $("cancelProvinceModalBtn").addEventListener("click", () => $("provinceModal").classList.add("hidden"));
+    $("provinceForm").addEventListener("submit", saveProvinceSubmit);
+
+    $("adminDealersList").addEventListener("click", (e) => {
+      const delBtn = e.target.closest("[data-delete-dealer]");
+      if (delBtn) openDeleteModal("dealer", delBtn.dataset.deleteDealer);
+    });
+
+    $("adminProvincesList").addEventListener("click", (e) => {
+      const delBtn = e.target.closest("[data-delete-province]");
+      if (delBtn) openDeleteModal("province", delBtn.dataset.deleteProvince);
     });
 
     $("productForm").addEventListener("submit", saveProductSubmit);
     $("closeDeleteModalBtn").addEventListener("click", () => $("deleteModal").classList.add("hidden"));
     $("cancelDeleteBtn").addEventListener("click", () => $("deleteModal").classList.add("hidden"));
-    $("confirmDeleteBtn").addEventListener("click", confirmDeleteProduct);
-
-    $("changeAuthForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const newU = $("newAuthUsername").value.trim();
-      const p1 = $("newAuthPassword").value;
-      const p2 = $("confirmAuthPassword").value;
-      if (p1 !== p2) {
-        showToast("رمز عبور جدید و تکرار آن یکسان نیستند.", "error");
-        return;
-      }
-      const btn = $("saveAuthBtn");
-      btn.disabled = true;
-      try {
-        const newSalt = randomHex(16);
-        const newHash = await sha256Hex(`${newSalt}:${p1}`);
-        state.config.auth = { username: newU, salt: newSalt, passwordHash: newHash };
-        const commitSha = await commitChanges(
-          "chore(admin): update panel credentials",
-          [{ path: state.config.github.configPath, text: JSON.stringify(state.config, null, 2) + "\n" }],
-          []
-        );
-        $("newAuthPassword").value = "";
-        $("confirmAuthPassword").value = "";
-        showToast("نام کاربری و رمز جدید در گیت‌هاب ذخیره شد!", "ok");
-        watchPagesDeployment(commitSha);
-      } catch (err) {
-        showToast(err.message || "خطا در تغییر رمز", "error");
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    $("updateTokenForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const tok = $("settingsNewToken").value.trim();
-      if (!tok) return;
-      const prev = state.token;
-      try {
-        state.token = tok;
-        const repoInfo = await ghJson("");
-        if (!repoInfo.permissions || !repoInfo.permissions.push) {
-          throw new Error("این توکن دسترسی نوشتن ندارد.");
-        }
-        saveToken(tok, true);
-        $("settingsNewToken").value = "";
-        showToast("توکن جدید با موفقیت تایید و ذخیره شد.", "ok");
-      } catch (err) {
-        state.token = prev;
-        showToast(err.message || "توکن نامعتبر است.", "error");
-      }
-    });
-
-    $("clearLocalTokenBtn").addEventListener("click", () => {
-      clearSavedToken();
-      sessionStorage.removeItem(SESSION_KEY);
-      showToast("توکن از حافظه این مرورگر حذف شد.", "ok");
-      setTimeout(() => location.reload(), 900);
-    });
+    $("confirmDeleteBtn").addEventListener("click", confirmDeleteTarget);
   }
 
   init();

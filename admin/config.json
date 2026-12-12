@@ -6,7 +6,8 @@
                    "branch":  "main",
                    "dataPath":  "data/products.json",
                    "sitemapPath":  "sitemap.xml",
-                   "configPath":  "admin/config.json"
+                   "configPath":  "admin/config.json",
+                   "agentsPath":  "data/agents.json"
                },
     "auth":  {
                  "username":  "sarem",

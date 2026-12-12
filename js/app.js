@@ -784,30 +784,57 @@
         note: "يمكن لشركات التوزيع المتخصصة التواصل مع قسم المبيعات لمناقشة شروط الوكالة."
       }
     ];
-    const list = state.lang === "ar" ? arCards : state.lang === "fa" ? faCards : enCards;
+    const esc = (s) =>
+      String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const jsonAgents = window.SAREM_AGENTS;
+    const list =
+      jsonAgents && Array.isArray(jsonAgents.dealers)
+        ? jsonAgents.dealers.map((d) => ({
+            badge: localizedText(d.badge, ""),
+            title: localizedText(d.title, ""),
+            address: localizedText(d.address, ""),
+            managers: localizedText(d.managers, ""),
+            note: localizedText(d.note, "")
+          }))
+        : state.lang === "ar"
+          ? arCards
+          : state.lang === "fa"
+            ? faCards
+            : enCards;
     cardsGrid.innerHTML = list
       .map(
         (c) => `
         <article class="dealer-card">
-          <span class="dealer-badge">${c.badge}</span>
-          <h3>${c.title}</h3>
-          <p class="dealer-address">${c.address}</p>
-          <p class="dealer-managers">${c.managers}</p>
-          <p class="dealer-note">${c.note}</p>
+          ${c.badge ? `<span class="dealer-badge">${esc(c.badge)}</span>` : ""}
+          <h3>${esc(c.title)}</h3>
+          ${c.address ? `<p class="dealer-address">${esc(c.address)}</p>` : ""}
+          ${c.managers ? `<p class="dealer-managers">${esc(c.managers)}</p>` : ""}
+          ${c.note ? `<p class="dealer-note">${esc(c.note)}</p>` : ""}
         </article>
       `
       )
       .join("");
 
     const provincesGrid = document.querySelector("#provincesCoverage .provinces-grid");
-    const provinces = t("agents.provinces");
+    const provinces =
+      jsonAgents && Array.isArray(jsonAgents.provinces)
+        ? jsonAgents.provinces.map((pr) => ({
+            name: localizedText(pr.name, ""),
+            cities: localizedText(pr.cities, "")
+          }))
+        : t("agents.provinces");
     if (provincesGrid && Array.isArray(provinces)) {
       provincesGrid.innerHTML = provinces
         .map(
           (pr) => `
           <div class="province-card">
-            <strong>${pr.name}</strong>
-            <span>${pr.cities}</span>
+            <strong>${esc(pr.name)}</strong>
+            <span>${esc(pr.cities)}</span>
           </div>
         `
         )
@@ -1193,31 +1220,43 @@
   }
 
   async function loadCatalogJson() {
-    try {
-      const prefix = root === "." ? "" : `${root}/`;
-      const res = await fetch(`${prefix}data/products.json?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data && typeof data === "object") {
-        if (data.colors && typeof data.colors === "object") {
-          window.SAREM_COLORS = data.colors;
+    const prefix = root === "." ? "" : `${root}/`;
+    const prodPromise = fetch(`${prefix}data/products.json?t=${Date.now()}`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data === "object") {
+          if (data.colors && typeof data.colors === "object") {
+            window.SAREM_COLORS = data.colors;
+          }
+          if (Array.isArray(data.products)) {
+            window.SAREM_PRODUCTS = data.products;
+            const photosMap = {};
+            data.products.forEach((p) => {
+              photosMap[p.code] = Array.isArray(p.photos) ? p.photos : [];
+            });
+            window.SAREM_PDF_PHOTOS = photosMap;
+          }
+          if (Array.isArray(data.featuredCodes)) {
+            window.SAREM_FEATURED_CODES = data.featuredCodes;
+          }
+          initStateFromCatalog();
         }
-        if (Array.isArray(data.products)) {
-          window.SAREM_PRODUCTS = data.products;
-          const photosMap = {};
-          data.products.forEach((p) => {
-            photosMap[p.code] = Array.isArray(p.photos) ? p.photos : [];
-          });
-          window.SAREM_PDF_PHOTOS = photosMap;
-        }
-        if (Array.isArray(data.featuredCodes)) {
-          window.SAREM_FEATURED_CODES = data.featuredCodes;
-        }
-        initStateFromCatalog();
-      }
-    } catch (_) {
-      // Fallback to embedded js/data.js and js/pdf-photos.js
-    }
+      })
+      .catch(() => {});
+
+    const agentsPromise =
+      pageType === "agents"
+        ? fetch(`${prefix}data/agents.json?t=${Date.now()}`, { cache: "no-store" })
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+              if (data && typeof data === "object") {
+                window.SAREM_AGENTS = data;
+              }
+            })
+            .catch(() => {})
+        : Promise.resolve();
+
+    await Promise.allSettled([prodPromise, agentsPromise]);
   }
 
   bindEvents();

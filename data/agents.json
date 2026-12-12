@@ -1,0 +1,222 @@
+{
+    "version":  1,
+    "updatedAt":  "2026-12-12T18:06:57Z",
+    "dealers":  [
+                    {
+                        "id":  "tehran-hq",
+                        "badge":  {
+                                      "fa":  "دفتر مرکزی پخش و هماهنگی",
+                                      "en":  "Central Distribution Hub",
+                                      "ar":  "المركز الرئيسي للمبيعات والتوزيع"
+                                  },
+                        "title":  {
+                                      "fa":  "دفتر مرکزی فروش صارم — تهران",
+                                      "en":  "SAREM Central Sales Office — Tehran",
+                                      "ar":  "المكتب الرئيسي لمبيعات صارم — طهران"
+                                  },
+                        "address":  {
+                                        "fa":  "تهران، بزرگراه جلال آل‌احمد، محدوده شهرک آزمایش",
+                                        "en":  "Jalal Al-Ahmad Hwy, Shahrak-e Azmayesh, Tehran",
+                                        "ar":  "طهران، طريق جلال آل أحمد السريع، منطقة شهرك آزمايش"
+                                    },
+                        "managers":  {
+                                         "fa":  "دپارتمان فروش: اسماعیلی (09121134673) | شبکه نمایندگی‌ها: اکبری (09121200508)",
+                                         "en":  "Sales Dept: Esmaeili (09121134673) | Dealers Network: Akbari (09121200508)",
+                                         "ar":  "قسم المبيعات: إسماعيلي (09121134673) | شبكة الوكلاء: أكبري (09121200508)"
+                                     },
+                        "note":  {
+                                     "fa":  "معرفی نزدیک‌ترین نمایندگی فعال در استان شما، ثبت سفارش عمده همکاران و هماهنگی ارسال بار به سراسر کشور.",
+                                     "en":  "Locate your nearest provincial dealer, coordinate bulk orders, and arrange nationwide freight dispatch.",
+                                     "ar":  "توجيهكم إلى أقرب وكيل معتمد، تنسيق طلبات الجملة، وترتيب الشحن لجميع المناطق."
+                                 }
+                    },
+                    {
+                        "id":  "provincial-network",
+                        "badge":  {
+                                      "fa":  "شبکه نمایندگی‌های استانی",
+                                      "en":  "Provincial Dealers",
+                                      "ar":  "شبكة الوكلاء في المحافظات"
+                                  },
+                        "title":  {
+                                      "fa":  "عاملان پخش و نمایندگی‌های مجاز (از جمله صارم یراق)",
+                                      "en":  "Authorized Distributors (Including Sarem Yaragh)",
+                                      "ar":  "الموزعون والوكلاء المعتمدون (بما في ذلك صارم يراق)"
+                                  },
+                        "address":  {
+                                        "fa":  "پوشش سراسری در تهران و مراکز استان‌های ایران",
+                                        "en":  "Serving Tehran and major provinces across Iran",
+                                        "ar":  "تغطية شاملة في طهران وعواصم المحافظات"
+                                    },
+                        "managers":  {
+                                         "fa":  "تأمین ویژه بنکداران، فروشندگان یراق‌آلات و کارگاه‌های کابینت‌سازی",
+                                         "en":  "Dedicated supply for hardware wholesalers and cabinetry workshops",
+                                         "ar":  "توريد متخصص لتجار الجملة وورش الخزائن والمطابخ"
+                                     },
+                        "note":  {
+                                     "fa":  "برای دریافت آدرس و شماره تماس دقیق نمایندگی رسمی صارم در شهر یا استان خود، از طریق تماس، واتساپ یا تلگرام با واحد فروش در ارتباط باشید.",
+                                     "en":  "Contact our sales department via Phone, WhatsApp, or Telegram to receive exact local dealer contact details.",
+                                     "ar":  "للحصول على عنوان ورقم أقرب وكيل رسمي في مدينتكم تواصلوا مباشرة عبر الهاتف أو واتساب أو تيليجرام."
+                                 }
+                    },
+                    {
+                        "id":  "apply-dealership",
+                        "badge":  {
+                                      "fa":  "همکاری و اعطای نمایندگی",
+                                      "en":  "Dealer Partnership",
+                                      "ar":  "شراكة الوكالة المعتمدة"
+                                  },
+                        "title":  {
+                                      "fa":  "درخواست اخذ نمایندگی فروش صارم",
+                                      "en":  "Apply for Authorized Dealership",
+                                      "ar":  "طلب اعتماد وكالة مبيعات صارم"
+                                  },
+                        "address":  {
+                                        "fa":  "ویژه پخش‌کنندگان معتبر یراق‌آلات کابینت در سراسر کشور",
+                                        "en":  "Open to established cabinet hardware distributors nationwide",
+                                        "ar":  "متاح للموزعين المعتمدين لإكسسوارات الخزائن"
+                                    },
+                        "managers":  {
+                                         "fa":  "شرایط همکاری عمده و تأمین مستمر سبد کامل ۳۱ مدل صارم",
+                                         "en":  "Full 31-model product line support \u0026 wholesale terms",
+                                         "ar":  "دعم كامل لمجموعة الـ ٣١ موديلاً بشروط الجملة"
+                                     },
+                        "note":  {
+                                     "fa":  "مجموعه‌های فعال در زمینه توزیع یراق‌آلات دکوراسیون می‌توانند جهت بررسی شرایط اخذ نمایندگی با دپارتمان فروش تماس بگیرند.",
+                                     "en":  "Established hardware distributors interested in representing SAREM in their province can reach out directly.",
+                                     "ar":  "يمكن لشركات التوزيع المتخصصة التواصل مع قسم المبيعات لمناقشة شروط الوكالة."
+                                 }
+                    }
+                ],
+    "provinces":  [
+                      {
+                          "id":  "tehran",
+                          "name":  {
+                                       "fa":  "استان تهران و حومه",
+                                       "en":  "Tehran Province",
+                                       "ar":  "محافظة طهران وضواحيها"
+                                   },
+                          "cities":  {
+                                         "fa":  "تهران، شهریار، اسلامشهر، رباط‌کریم، ورامین، پردیس و دماوند (دفتر مرکزی جلال آل‌احمد / شهرک آزمایش)",
+                                         "en":  "Tehran, Shahriar, Eslamshahr, Robat Karim, Varamin, Pardis \u0026 Damavand (Central Office: Jalal Al-Ahmad Hwy)",
+                                         "ar":  "طهران، شهريار، إسلام شهر، رباط كريم، ورامين، برديس ودماوند (المكتب الرئيسي: جلال آل أحمد)"
+                                     }
+                      },
+                      {
+                          "id":  "alborz",
+                          "name":  {
+                                       "fa":  "استان البرز",
+                                       "en":  "Alborz Province",
+                                       "ar":  "محافظة ألبرز"
+                                   },
+                          "cities":  {
+                                         "fa":  "کرج، فردیس، مهرشهر، محمدشهر و هشتگرد",
+                                         "en":  "Karaj, Fardis, Mehrshahr, Mohammadshahr \u0026 Hashtgerd",
+                                         "ar":  "كرج، فرديس، مهرشهر، محمدشهر وهشتغرد"
+                                     }
+                      },
+                      {
+                          "id":  "isfahan",
+                          "name":  {
+                                       "fa":  "استان اصفهان",
+                                       "en":  "Isfahan Province",
+                                       "ar":  "محافظة أصفهان"
+                                   },
+                          "cities":  {
+                                         "fa":  "اصفهان، کاشان، خمینی‌شهر، نجف‌آباد و شاهین‌شهر",
+                                         "en":  "Isfahan, Kashan, Khomeini Shahr, Najafabad \u0026 Shahin Shahr",
+                                         "ar":  "أصفهان، كاشان، خميني شهر، نجف آباد وشاهين شهر"
+                                     }
+                      },
+                      {
+                          "id":  "khorasan",
+                          "name":  {
+                                       "fa":  "استان خراسان رضوی",
+                                       "en":  "Razavi Khorasan",
+                                       "ar":  "محافظة خراسان الرضوية"
+                                   },
+                          "cities":  {
+                                         "fa":  "مشهد، نیشابور، سبزوار و تربت‌حیدریه",
+                                         "en":  "Mashhad, Neyshabur, Sabzevar \u0026 Torbat-e Heydarieh",
+                                         "ar":  "مشهد، نيسابور، سبزوار وتربت حيدرية"
+                                     }
+                      },
+                      {
+                          "id":  "fars",
+                          "name":  {
+                                       "fa":  "استان فارس",
+                                       "en":  "Fars Province",
+                                       "ar":  "محافظة فارس"
+                                   },
+                          "cities":  {
+                                         "fa":  "شیراز، مرودشت، جهرم و کازرون",
+                                         "en":  "Shiraz, Marvdasht, Jahrom \u0026 Kazerun",
+                                         "ar":  "شيراز، مرودشت، جهرم وكازرون"
+                                     }
+                      },
+                      {
+                          "id":  "east-azerbaijan",
+                          "name":  {
+                                       "fa":  "استان آذربایجان شرقی",
+                                       "en":  "East Azerbaijan",
+                                       "ar":  "محافظة أذربيجان الشرقية"
+                                   },
+                          "cities":  {
+                                         "fa":  "تبریز، مراغه، مرند و اهر",
+                                         "en":  "Tabriz, Maragheh, Marand \u0026 Ahar",
+                                         "ar":  "تبريز، مراغة، مرند وأهر"
+                                     }
+                      },
+                      {
+                          "id":  "khuzestan",
+                          "name":  {
+                                       "fa":  "استان خوزستان",
+                                       "en":  "Khuzestan Province",
+                                       "ar":  "محافظة خوزستان"
+                                   },
+                          "cities":  {
+                                         "fa":  "اهواز، دزفول، آبادان، ماهشهر و بهبهان",
+                                         "en":  "Ahvaz, Dezful, Abadan, Mahshahr \u0026 Behbahan",
+                                         "ar":  "الأهواز، دزفول، عبادان، ماهشهر وبهبهان"
+                                     }
+                      },
+                      {
+                          "id":  "mazandaran-gilan",
+                          "name":  {
+                                       "fa":  "استان مازندران و گیلان",
+                                       "en":  "Mazandaran \u0026 Gilan",
+                                       "ar":  "مازندران وجيلان"
+                                   },
+                          "cities":  {
+                                         "fa":  "ساری، بابل، آمل، قائم‌شهر، نوشهر، رشت، لاهیجان و انزلی",
+                                         "en":  "Sari, Babol, Amol, Qaem Shahr, Nowshahr, Rasht, Lahijan \u0026 Anzali",
+                                         "ar":  "ساري، بابل، آمل، قائم شهر، نوشهر، رشت، لاهيجان وأنزلي"
+                                     }
+                      },
+                      {
+                          "id":  "central-west",
+                          "name":  {
+                                       "fa":  "استان‌های مرکزی و غربی کشور",
+                                       "en":  "Central \u0026 Western Iran",
+                                       "ar":  "المناطق الوسطى والغربية"
+                                   },
+                          "cities":  {
+                                         "fa":  "قم، اراک، قزوین، همدان، زنجان، کرمانشاه، سنندج و ارومیه",
+                                         "en":  "Qom, Arak, Qazvin, Hamedan, Zanjan, Kermanshah, Sanandaj \u0026 Urmia",
+                                         "ar":  "قم، أراك، قزوين، همدان، زنجان، كرمانشاه، سنندج وأورمية"
+                                     }
+                      },
+                      {
+                          "id":  "central-east-south",
+                          "name":  {
+                                       "fa":  "استان‌های مرکزی، شرقی و جنوبی",
+                                       "en":  "Central, Eastern \u0026 Southern Iran",
+                                       "ar":  "المناطق الوسطى والشرقية والجنوبية"
+                                   },
+                          "cities":  {
+                                         "fa":  "یزد، کرمان، بندرعباس، بوشهر، زاهدان و گرگان",
+                                         "en":  "Yazd, Kerman, Bandar Abbas, Bushehr, Zahedan \u0026 Gorgan",
+                                         "ar":  "يزد، كرمان، بندر عباس، بوشهر، زاهدان وغرغان"
+                                     }
+                      }
+                  ]
+}

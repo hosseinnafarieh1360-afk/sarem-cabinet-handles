@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="admin.css?v=2" />
+  <link rel="stylesheet" href="admin.css?v=3" />
 </head>
 <body>
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
@@ -27,7 +27,7 @@
       </div>
 
       <p class="login-subtitle">
-        مدیریت کامل محصولات (افزودن، ویرایش، حذف و مدیریت تصاویر) با انتشار مستقیم روی گیت‌هاب و سایت.
+        مدیریت محصولات و بخش نمایندگی‌ها با انتشار مستقیم روی گیت‌هاب و سایت.
       </p>
 
       <form id="loginForm" class="admin-form" autocomplete="on">
@@ -94,7 +94,7 @@
 
         <nav class="admin-tabs" aria-label="بخش‌های مدیریت">
           <button type="button" class="admin-tab active" data-tab="products">مدیریت محصولات</button>
-          <button type="button" class="admin-tab" data-tab="settings">تنظیمات و رمز عبور</button>
+          <button type="button" class="admin-tab" data-tab="agents">مدیریت نمایندگی‌ها</button>
         </nav>
 
         <div class="admin-header-actions">
@@ -149,47 +149,39 @@
         <div id="adminProductsList" class="products-admin-grid"></div>
       </section>
 
-      <!-- SETTINGS TAB -->
-      <section id="tabSettings" class="tab-panel hidden">
-        <div class="settings-grid">
-          <div class="panel-card">
-            <h2>تغییر نام کاربری و رمز عبور پنل</h2>
-            <p class="panel-desc">
-              نام کاربری و رمز عبور به‌صورت هش امن (SHA-256 + Salt) در فایل <code>admin/config.json</code> روی گیت‌هاب ذخیره می‌شوند.
-            </p>
-            <form id="changeAuthForm" class="admin-form">
-              <div class="form-group">
-                <label for="newAuthUsername">نام کاربری جدید</label>
-                <input type="text" id="newAuthUsername" required dir="ltr" />
-              </div>
-              <div class="form-group">
-                <label for="newAuthPassword">رمز عبور جدید</label>
-                <input type="password" id="newAuthPassword" required minlength="6" dir="ltr" placeholder="حداقل ۶ کاراکتر" />
-              </div>
-              <div class="form-group">
-                <label for="confirmAuthPassword">تکرار رمز عبور جدید</label>
-                <input type="password" id="confirmAuthPassword" required minlength="6" dir="ltr" />
-              </div>
-              <button type="submit" id="saveAuthBtn" class="btn btn-gold">ذخیره رمز جدید روی گیت‌هاب</button>
-            </form>
+      <!-- AGENTS TAB -->
+      <section id="tabAgents" class="tab-panel hidden">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">نمایندگی‌ها و مراکز پخش</span>
+            <strong class="stat-val" id="statTotalDealers">0</strong>
           </div>
+          <div class="stat-card">
+            <span class="stat-label">استان‌های تحت پوشش</span>
+            <strong class="stat-val" id="statTotalProvinces">0</strong>
+          </div>
+        </div>
 
-          <div class="panel-card">
-            <h2>اتصال گیت‌هاب در این مرورگر</h2>
-            <p class="panel-desc">
-              مخزن متصل: <code dir="ltr" id="settingsRepoInfo">hosseinnafarieh1360-afk/sarem-cabinet-handles</code>
-            </p>
-            <form id="updateTokenForm" class="admin-form">
-              <div class="form-group">
-                <label for="settingsNewToken">جایگزینی توکن گیت‌هاب (GitHub PAT)</label>
-                <input type="password" id="settingsNewToken" placeholder="ghp_... یا github_pat_..." dir="ltr" />
-              </div>
-              <div class="btn-row">
-                <button type="submit" class="btn btn-gold">به‌روزرسانی توکن</button>
-                <button type="button" id="clearLocalTokenBtn" class="btn btn-danger-outline">حذف توکن از این مرورگر</button>
-              </div>
-            </form>
+        <div class="agents-section-block">
+          <div class="agents-section-head">
+            <div>
+              <h2>کارت‌های نمایندگی‌ها و مراکز پخش</h2>
+              <p class="panel-desc" style="margin:0;">نمایندگی‌های جدید اضافه کنید یا موارد قدیمی را حذف کنید.</p>
+            </div>
+            <button type="button" id="addDealerBtn" class="btn btn-gold">+ افزودن نمایندگی جدید</button>
           </div>
+          <div id="adminDealersList" class="dealers-admin-grid"></div>
+        </div>
+
+        <div class="agents-section-block">
+          <div class="agents-section-head">
+            <div>
+              <h2>پوشش استانی و شهرها</h2>
+              <p class="panel-desc" style="margin:0;">استان‌ها و شهرهای تحت پوشش صفحه نمایندگی‌ها را اضافه یا حذف کنید.</p>
+            </div>
+            <button type="button" id="addProvinceBtn" class="btn btn-gold">+ افزودن استان جدید</button>
+          </div>
+          <div id="adminProvincesList" class="provinces-admin-grid"></div>
         </div>
       </section>
     </main>
@@ -316,16 +308,76 @@
     </div>
   </div>
 
+  <!-- ADD DEALER MODAL -->
+  <div id="dealerModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="dealerModalTitle">
+    <div class="modal-box modal-box--sm">
+      <div class="modal-head">
+        <h2 id="dealerModalTitle">افزودن نمایندگی جدید</h2>
+        <button type="button" class="modal-close" id="closeDealerModalBtn" aria-label="بستن">✕</button>
+      </div>
+      <form id="dealerForm" class="modal-body">
+        <div class="form-group">
+          <label for="dealerBadge">عنوان بخش / برچسب *</label>
+          <input type="text" id="dealerBadge" required placeholder="مثلاً نمایندگی رسمی استان اصفهان" />
+        </div>
+        <div class="form-group">
+          <label for="dealerTitle">نام نمایندگی یا فروشگاه *</label>
+          <input type="text" id="dealerTitle" required placeholder="مثلاً پخش یراق‌آلات صارم — اصفهان" />
+        </div>
+        <div class="form-group">
+          <label for="dealerAddress">آدرس *</label>
+          <input type="text" id="dealerAddress" required placeholder="شهر، خیابان، پلاک..." />
+        </div>
+        <div class="form-group">
+          <label for="dealerManagers">شماره تماس / نام مسئول *</label>
+          <input type="text" id="dealerManagers" required placeholder="مثلاً آقای رضایی — 0913..." />
+        </div>
+        <div class="form-group">
+          <label for="dealerNote">توضیحات تکمیلی</label>
+          <textarea id="dealerNote" rows="2" placeholder="ساعت کاری یا خدمات پخش عمده..."></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="cancelDealerModalBtn">انصراف</button>
+          <button type="submit" id="saveDealerBtn" class="btn btn-gold">افزودن و انتشار در گیت‌هاب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD PROVINCE MODAL -->
+  <div id="provinceModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="provinceModalTitle">
+    <div class="modal-box modal-box--sm">
+      <div class="modal-head">
+        <h2 id="provinceModalTitle">افزودن استان به پوشش نمایندگی‌ها</h2>
+        <button type="button" class="modal-close" id="closeProvinceModalBtn" aria-label="بستن">✕</button>
+      </div>
+      <form id="provinceForm" class="modal-body">
+        <div class="form-group">
+          <label for="provinceName">نام استان *</label>
+          <input type="text" id="provinceName" required placeholder="مثلاً استان گیلان" />
+        </div>
+        <div class="form-group">
+          <label for="provinceCities">شهرها یا توضیحات پوشش *</label>
+          <textarea id="provinceCities" rows="2" required placeholder="مثلاً رشت، انزلی، لاهیجان و آستارا"></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="cancelProvinceModalBtn">انصراف</button>
+          <button type="submit" id="saveProvinceBtn" class="btn btn-gold">افزودن و انتشار در گیت‌هاب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- DELETE CONFIRM MODAL -->
   <div id="deleteModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-box modal-box--sm">
       <div class="modal-head">
-        <h2>حذف کامل محصول</h2>
+        <h2 id="deleteModalTitle">تایید حذف</h2>
         <button type="button" class="modal-close" id="closeDeleteModalBtn" aria-label="بستن">✕</button>
       </div>
       <div class="modal-body">
         <p id="deleteConfirmText" class="delete-msg"></p>
-        <p class="help-text">این عملیات محصول را از فایل JSON، صفحه اختصاصی آن و نقشه سایت (`sitemap.xml`) در گیت‌هاب حذف می‌کند.</p>
+        <p id="deleteConfirmHint" class="help-text"></p>
         <div class="modal-foot">
           <button type="button" class="btn btn-ghost" id="cancelDeleteBtn">انصراف</button>
           <button type="button" id="confirmDeleteBtn" class="btn btn-danger">حذف کامل از گیت‌هاب</button>
@@ -334,6 +386,6 @@
     </div>
   </div>
 
-  <script src="admin.js?v=2"></script>
+  <script src="admin.js?v=3"></script>
 </body>
 </html>
