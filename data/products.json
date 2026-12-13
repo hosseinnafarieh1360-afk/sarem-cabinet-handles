@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T12:07:21.857Z",
+  "updatedAt": "2026-12-13T12:08:33.818Z",
   "featuredCodes": [
     "S401",
     "S501",
@@ -388,7 +388,7 @@
           "labelEn": "Satin"
         }
       ],
-      "visible": true
+      "visible": false
     },
     {
       "code": "S601",
