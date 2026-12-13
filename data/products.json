@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T12:22:21.512Z",
+  "updatedAt": "2026-12-13T13:37:34.571Z",
   "featuredCodes": [
     "S401",
     "S501",
@@ -174,7 +174,7 @@
           "labelEn": "White"
         }
       ],
-      "visible": false
+      "visible": true
     },
     {
       "code": "S301",
@@ -241,7 +241,7 @@
       "category": "linear",
       "material": "zamak",
       "page": 5,
-      "visible": false,
+      "visible": true,
       "featured": true,
       "name": {
         "fa": "دستگیره کابینت منحنی لوکس صارم مدل S401",
@@ -388,7 +388,7 @@
           "labelEn": "Satin"
         }
       ],
-      "visible": false
+      "visible": true
     },
     {
       "code": "S601",
@@ -609,7 +609,7 @@
           "labelEn": "Golden & Olive Overview"
         }
       ],
-      "visible": false
+      "visible": true
     },
     {
       "code": "S901",
@@ -1536,7 +1536,7 @@
           "labelEn": "Chrome"
         }
       ],
-      "visible": false
+      "visible": true
     },
     {
       "code": "S102",
@@ -1608,7 +1608,7 @@
           "labelEn": "White"
         }
       ],
-      "visible": false
+      "visible": true
     },
     {
       "code": "S103",
@@ -1758,7 +1758,7 @@
           "labelEn": "Black"
         }
       ],
-      "visible": false
+      "visible": true
     },
     {
       "code": "S105",
