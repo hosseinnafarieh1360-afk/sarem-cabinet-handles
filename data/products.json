@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T12:05:50.090Z",
+  "updatedAt": "2026-12-13T12:07:21.857Z",
   "featuredCodes": [
     "S401",
     "S501",
@@ -241,6 +241,7 @@
       "category": "linear",
       "material": "zamak",
       "page": 5,
+      "visible": false,
       "featured": true,
       "name": {
         "fa": "دستگیره کابینت منحنی لوکس صارم مدل S401",
@@ -264,12 +265,12 @@
       ],
       "colors": [
         "Black",
-        "Golden Black",
-        "Olive",
         "Golden",
+        "Olive",
+        "Chrome",
         "Satin",
-        "Golden White",
-        "Chrome"
+        "Golden Black",
+        "Golden White"
       ],
       "photos": [
         {
@@ -311,11 +312,10 @@
         {
           "src": "assets/products/S401/s401-group.webp",
           "colorKey": null,
-          "labelFa": "نمای گروهی رنگ‌ها",
-          "labelEn": "All Finishes Studio"
+          "labelFa": "نمای اصلی",
+          "labelEn": "Main View"
         }
-      ],
-      "visible": false
+      ]
     },
     {
       "code": "S501",
@@ -609,7 +609,7 @@
           "labelEn": "Golden & Olive Overview"
         }
       ],
-      "visible": true
+      "visible": false
     },
     {
       "code": "S901",
