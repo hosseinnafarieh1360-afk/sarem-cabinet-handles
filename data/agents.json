@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "updatedAt":  "2026-12-12T18:06:57Z",
+    "updatedAt":  "2026-12-13T11:49:13Z",
     "dealers":  [
                     {
                         "id":  "tehran-hq",
@@ -28,7 +28,8 @@
                                      "fa":  "معرفی نزدیک‌ترین نمایندگی فعال در استان شما، ثبت سفارش عمده همکاران و هماهنگی ارسال بار به سراسر کشور.",
                                      "en":  "Locate your nearest provincial dealer, coordinate bulk orders, and arrange nationwide freight dispatch.",
                                      "ar":  "توجيهكم إلى أقرب وكيل معتمد، تنسيق طلبات الجملة، وترتيب الشحن لجميع المناطق."
-                                 }
+                                 },
+                        "visible":  true
                     },
                     {
                         "id":  "provincial-network",
@@ -56,7 +57,8 @@
                                      "fa":  "برای دریافت آدرس و شماره تماس دقیق نمایندگی رسمی صارم در شهر یا استان خود، از طریق تماس، واتساپ یا تلگرام با واحد فروش در ارتباط باشید.",
                                      "en":  "Contact our sales department via Phone, WhatsApp, or Telegram to receive exact local dealer contact details.",
                                      "ar":  "للحصول على عنوان ورقم أقرب وكيل رسمي في مدينتكم تواصلوا مباشرة عبر الهاتف أو واتساب أو تيليجرام."
-                                 }
+                                 },
+                        "visible":  true
                     },
                     {
                         "id":  "apply-dealership",
@@ -84,7 +86,8 @@
                                      "fa":  "مجموعه‌های فعال در زمینه توزیع یراق‌آلات دکوراسیون می‌توانند جهت بررسی شرایط اخذ نمایندگی با دپارتمان فروش تماس بگیرند.",
                                      "en":  "Established hardware distributors interested in representing SAREM in their province can reach out directly.",
                                      "ar":  "يمكن لشركات التوزيع المتخصصة التواصل مع قسم المبيعات لمناقشة شروط الوكالة."
-                                 }
+                                 },
+                        "visible":  true
                     }
                 ],
     "provinces":  [
@@ -99,7 +102,8 @@
                                          "fa":  "تهران، شهریار، اسلامشهر، رباط‌کریم، ورامین، پردیس و دماوند (دفتر مرکزی جلال آل‌احمد / شهرک آزمایش)",
                                          "en":  "Tehran, Shahriar, Eslamshahr, Robat Karim, Varamin, Pardis \u0026 Damavand (Central Office: Jalal Al-Ahmad Hwy)",
                                          "ar":  "طهران، شهريار، إسلام شهر، رباط كريم، ورامين، برديس ودماوند (المكتب الرئيسي: جلال آل أحمد)"
-                                     }
+                                     },
+                          "visible":  true
                       },
                       {
                           "id":  "alborz",
@@ -112,7 +116,8 @@
                                          "fa":  "کرج، فردیس، مهرشهر، محمدشهر و هشتگرد",
                                          "en":  "Karaj, Fardis, Mehrshahr, Mohammadshahr \u0026 Hashtgerd",
                                          "ar":  "كرج، فرديس، مهرشهر، محمدشهر وهشتغرد"
-                                     }
+                                     },
+                          "visible":  true
                       },
                       {
                           "id":  "isfahan",
@@ -125,7 +130,8 @@
                                          "fa":  "اصفهان، کاشان، خمینی‌شهر، نجف‌آباد و شاهین‌شهر",
                                          "en":  "Isfahan, Kashan, Khomeini Shahr, Najafabad \u0026 Shahin Shahr",
                                          "ar":  "أصفهان، كاشان، خميني شهر، نجف آباد وشاهين شهر"
-                                     }
+                                     },
+                          "visible":  true
                       },
                       {
                           "id":  "khorasan",
@@ -138,7 +144,8 @@
                                          "fa":  "مشهد، نیشابور، سبزوار و تربت‌حیدریه",
                                          "en":  "Mashhad, Neyshabur, Sabzevar \u0026 Torbat-e Heydarieh",
                                          "ar":  "مشهد، نيسابور، سبزوار وتربت حيدرية"
-                                     }
+                                     },
+                          "visible":  true
                       },
                       {
                           "id":  "fars",
@@ -151,7 +158,8 @@
                                          "fa":  "شیراز، مرودشت، جهرم و کازرون",
                                          "en":  "Shiraz, Marvdasht, Jahrom \u0026 Kazerun",
                                          "ar":  "شيراز، مرودشت، جهرم وكازرون"
-                                     }
+                                     },
+                          "visible":  true
                       },
                       {
                           "id":  "east-azerbaijan",
@@ -164,7 +172,8 @@
                                          "fa":  "تبریز، مراغه، مرند و اهر",
                                          "en":  "Tabriz, Maragheh, Marand \u0026 Ahar",
                                          "ar":  "تبريز، مراغة، مرند وأهر"
-                                     }
+                                     },
+                          "visible":  true
                       },
                       {
                           "id":  "khuzestan",
@@ -177,7 +186,8 @@
                                          "fa":  "اهواز، دزفول، آبادان، ماهشهر و بهبهان",
                                          "en":  "Ahvaz, Dezful, Abadan, Mahshahr \u0026 Behbahan",
                                          "ar":  "الأهواز، دزفول، عبادان، ماهشهر وبهبهان"
-                                     }
+                                     },
+                          "visible":  true
                       },
                       {
                           "id":  "mazandaran-gilan",
@@ -190,7 +200,8 @@
                                          "fa":  "ساری، بابل، آمل، قائم‌شهر، نوشهر، رشت، لاهیجان و انزلی",
                                          "en":  "Sari, Babol, Amol, Qaem Shahr, Nowshahr, Rasht, Lahijan \u0026 Anzali",
                                          "ar":  "ساري، بابل، آمل، قائم شهر، نوشهر، رشت، لاهيجان وأنزلي"
-                                     }
+                                     },
+                          "visible":  true
                       },
                       {
                           "id":  "central-west",
@@ -203,7 +214,8 @@
                                          "fa":  "قم، اراک، قزوین، همدان، زنجان، کرمانشاه، سنندج و ارومیه",
                                          "en":  "Qom, Arak, Qazvin, Hamedan, Zanjan, Kermanshah, Sanandaj \u0026 Urmia",
                                          "ar":  "قم، أراك، قزوين، همدان، زنجان، كرمانشاه، سنندج وأورمية"
-                                     }
+                                     },
+                          "visible":  true
                       },
                       {
                           "id":  "central-east-south",
@@ -216,7 +228,8 @@
                                          "fa":  "یزد، کرمان، بندرعباس، بوشهر، زاهدان و گرگان",
                                          "en":  "Yazd, Kerman, Bandar Abbas, Bushehr, Zahedan \u0026 Gorgan",
                                          "ar":  "يزد، كرمان، بندر عباس، بوشهر، زاهدان وغرغان"
-                                     }
+                                     },
+                          "visible":  true
                       }
                   ]
 }

@@ -940,5 +940,40 @@ textarea:focus {
   padding-top: 0.65rem;
   border-top: 1px solid var(--border);
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.vis-badge {
+  font-size: 0.72rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.vis-badge--on {
+  background: rgba(56, 183, 120, 0.16);
+  color: #6ee7ab;
+}
+
+.vis-badge--off {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+}
+
+.vis-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.admin-prod-card.is-hidden-item,
+.agent-admin-card.is-hidden-item {
+  opacity: 0.72;
+  border-style: dashed;
 }

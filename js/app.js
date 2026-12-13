@@ -405,15 +405,20 @@
     `;
   }
 
+  function getVisibleProducts() {
+    return (window.SAREM_PRODUCTS || []).filter((p) => p.visible !== false);
+  }
+
   function renderHomePage() {
     renderHeroShowcase();
 
+    const visibleProducts = getVisibleProducts();
     const catsGrid = document.getElementById("homeCatsGrid");
     if (catsGrid) {
       const cats = window.SAREM_I18N[state.lang].catalog.categories;
       catsGrid.innerHTML = Object.keys(cats)
         .map((key) => {
-          const count = window.SAREM_PRODUCTS.filter((p) => p.category === key).length;
+          const count = visibleProducts.filter((p) => p.category === key).length;
           const countTxt =
             state.lang === "ar"
               ? `${count} موديلاً`
@@ -435,7 +440,7 @@
       const order = Array.isArray(window.SAREM_FEATURED_CODES)
         ? window.SAREM_FEATURED_CODES
         : ["S401", "S501", "S901", "S704", "S1001", "S1002"];
-      const flagged = window.SAREM_PRODUCTS.filter((p) => p.featured === true);
+      const flagged = visibleProducts.filter((p) => p.featured === true);
       let featured = [];
       if (flagged.length > 0) {
         const orderSet = new Set(order);
@@ -443,13 +448,13 @@
         const extra = flagged.filter((p) => !orderSet.has(p.code));
         featured = [...ordered, ...extra];
       } else {
-        featured = order.map((c) => window.SAREM_PRODUCTS.find((p) => p.code === c)).filter(Boolean);
-        if (featured.length === 0) featured = window.SAREM_PRODUCTS.slice(0, 6);
+        featured = order.map((c) => visibleProducts.find((p) => p.code === c)).filter(Boolean);
+        if (featured.length === 0) featured = visibleProducts.slice(0, 6);
       }
       featuredGrid.innerHTML = featured.map(renderProductCardHtml).join("");
     }
 
-    const totalCount = window.SAREM_PRODUCTS.length;
+    const totalCount = visibleProducts.length;
     const totalFa = totalCount.toLocaleString("fa-IR");
     const statModelsEl = document.querySelector('[data-i18n="home.statModels"]');
     if (statModelsEl) statModelsEl.textContent = state.lang === "en" ? String(totalCount) : totalFa;
@@ -472,7 +477,9 @@
     const swatchesEl = document.getElementById("heroSwatchesRow");
     if (!svgBox || !capEl) return;
 
-    const p = window.SAREM_PRODUCTS.find((item) => item.code === state.heroModel) || window.SAREM_PRODUCTS[2];
+    const visibleProducts = getVisibleProducts();
+    const p = visibleProducts.find((item) => item.code === state.heroModel) || visibleProducts[0] || window.SAREM_PRODUCTS[0];
+    if (!p) return;
     const photos = getPhotosForProduct(p.code);
     if (photos.length > 0 && !photos.some((ph) => ph.colorKey === state.heroColor)) {
       state.heroColor = photos[0].colorKey;
@@ -514,13 +521,14 @@
   function renderCategoryTabs() {
     const tabsEl = document.getElementById("categoryTabs");
     if (!tabsEl) return;
+    const visibleProducts = getVisibleProducts();
     const cats = window.SAREM_I18N[state.lang].catalog.categories;
     const allItems = [
-      { key: "all", label: t("catalog.allCategories"), count: window.SAREM_PRODUCTS.length },
+      { key: "all", label: t("catalog.allCategories"), count: visibleProducts.length },
       ...Object.keys(cats).map((key) => ({
         key,
         label: cats[key],
-        count: window.SAREM_PRODUCTS.filter((p) => p.category === key).length
+        count: visibleProducts.filter((p) => p.category === key).length
       }))
     ];
 
@@ -543,7 +551,7 @@
     const countNum = document.getElementById("resultsCountNum");
 
     const q = state.searchQuery.trim().toLowerCase();
-    const list = window.SAREM_PRODUCTS.filter((p) => {
+    const list = getVisibleProducts().filter((p) => {
       if (state.activeCategory !== "all" && p.category !== state.activeCategory) return false;
       if (q) {
         const hay = [
@@ -582,6 +590,21 @@
   function renderProductDetailPage() {
     const p = window.SAREM_PRODUCTS.find((item) => item.code === detailCode);
     if (!p) return;
+
+    if (p.visible === false) {
+      const gridWrap = document.querySelector(".product-detail-grid");
+      if (gridWrap) {
+        const msg =
+          state.lang === "en"
+            ? "This product is currently being finalized and is temporarily hidden."
+            : state.lang === "ar"
+              ? "هذا المنتج قيد الإعداد حالياً ومخفي مؤقتاً."
+              : "این محصول در حال تکمیل است و در حال حاضر در سایت نمایش داده نمی‌شود.";
+        const backLabel = state.lang === "en" ? "Back to Catalog" : state.lang === "ar" ? "العودة للمنتجات" : "بازگشت به کاتالوگ محصولات";
+        gridWrap.innerHTML = `<div class="page-hero-card" style="grid-column:1/-1; text-align:center; padding:3rem 1.5rem;"><h1>${p.code}</h1><p>${msg}</p><a href="../" class="btn btn-gold" style="margin-top:1rem;">${backLabel}</a></div>`;
+      }
+      return;
+    }
 
     const bcHome = document.getElementById("bcHome");
     const bcProducts = document.getElementById("bcProducts");
@@ -712,7 +735,7 @@
 
     const relatedGrid = document.getElementById("relatedProductsGrid");
     if (relatedGrid) {
-      const related = window.SAREM_PRODUCTS.filter((item) => item.category === p.category && item.code !== p.code).slice(0, 3);
+      const related = getVisibleProducts().filter((item) => item.category === p.category && item.code !== p.code).slice(0, 3);
       relatedGrid.innerHTML = related.map(renderProductCardHtml).join("");
     }
   }
@@ -799,13 +822,15 @@
     const jsonAgents = window.SAREM_AGENTS;
     const list =
       jsonAgents && Array.isArray(jsonAgents.dealers)
-        ? jsonAgents.dealers.map((d) => ({
-            badge: localizedText(d.badge, ""),
-            title: localizedText(d.title, ""),
-            address: localizedText(d.address, ""),
-            managers: localizedText(d.managers, ""),
-            note: localizedText(d.note, "")
-          }))
+        ? jsonAgents.dealers
+            .filter((d) => d.visible !== false)
+            .map((d) => ({
+              badge: localizedText(d.badge, ""),
+              title: localizedText(d.title, ""),
+              address: localizedText(d.address, ""),
+              managers: localizedText(d.managers, ""),
+              note: localizedText(d.note, "")
+            }))
         : state.lang === "ar"
           ? arCards
           : state.lang === "fa"
@@ -828,10 +853,12 @@
     const provincesGrid = document.querySelector("#provincesCoverage .provinces-grid");
     const provinces =
       jsonAgents && Array.isArray(jsonAgents.provinces)
-        ? jsonAgents.provinces.map((pr) => ({
-            name: localizedText(pr.name, ""),
-            cities: localizedText(pr.cities, "")
-          }))
+        ? jsonAgents.provinces
+            .filter((pr) => pr.visible !== false)
+            .map((pr) => ({
+              name: localizedText(pr.name, ""),
+              cities: localizedText(pr.cities, "")
+            }))
         : t("agents.provinces");
     if (provincesGrid && Array.isArray(provinces)) {
       provincesGrid.innerHTML = provinces

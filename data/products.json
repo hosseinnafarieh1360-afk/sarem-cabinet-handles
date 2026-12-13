@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "updatedAt":  "2026-12-12T17:58:58Z",
+    "updatedAt":  "2026-12-13T11:49:13Z",
     "featuredCodes":  [
                           "S401",
                           "S501",
@@ -173,7 +173,8 @@
                                             "labelFa":  "سفید",
                                             "labelEn":  "White"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S301",
@@ -232,7 +233,8 @@
                                             "labelFa":  "کروم",
                                             "labelEn":  "Chrome"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S401",
@@ -312,7 +314,8 @@
                                             "labelFa":  "نمای گروهی رنگ‌ها",
                                             "labelEn":  "All Finishes Studio"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S501",
@@ -384,7 +387,8 @@
                                             "labelFa":  "ساتن",
                                             "labelEn":  "Satin"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S601",
@@ -466,7 +470,8 @@
                                             "labelFa":  "سفید‌طلایی",
                                             "labelEn":  "Golden White"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S701",
@@ -551,7 +556,8 @@
                                             "labelFa":  "سفید‌طلایی",
                                             "labelEn":  "Golden White"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S801",
@@ -602,7 +608,8 @@
                                             "labelFa":  "نمای مقایسه طلایی و زیتونی",
                                             "labelEn":  "Golden \u0026 Olive Overview"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S901",
@@ -682,7 +689,8 @@
                                             "labelFa":  "سفید‌طلایی",
                                             "labelEn":  "Golden White"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S402",
@@ -761,7 +769,8 @@
                                             "labelFa":  "طلایی",
                                             "labelEn":  "Golden"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S204",
@@ -858,7 +867,8 @@
                                             "labelFa":  "مشکی‌طلایی",
                                             "labelEn":  "Golden Black"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S704",
@@ -929,7 +939,8 @@
                                             "labelFa":  "زیتونی (نمای تکی)",
                                             "labelEn":  "Olive (Single View)"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S1001",
@@ -994,7 +1005,8 @@
                                             "labelFa":  "نمای گروهی دستگیره و تک‌پیچ",
                                             "labelEn":  "Complete Set Overview"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S1002",
@@ -1057,7 +1069,8 @@
                                             "labelFa":  "نمای گروهی دستگیره و تک‌پیچ",
                                             "labelEn":  "Complete Set Overview"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S404",
@@ -1135,7 +1148,8 @@
                                             "labelFa":  "طوسی",
                                             "labelEn":  "Gray"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S406",
@@ -1198,7 +1212,8 @@
                                             "labelFa":  "ساتن",
                                             "labelEn":  "Satin"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S407",
@@ -1273,7 +1288,8 @@
                                             "labelFa":  "طلایی",
                                             "labelEn":  "Golden"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S20",
@@ -1336,7 +1352,8 @@
                                             "labelFa":  "طلایی (نمای استودیویی)",
                                             "labelEn":  "Golden (Studio View)"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S10",
@@ -1419,7 +1436,8 @@
                                             "labelFa":  "مشکی (نمای زاویه‌دار)",
                                             "labelEn":  "Black (Angled)"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S101",
@@ -1517,7 +1535,8 @@
                                             "labelFa":  "کروم",
                                             "labelEn":  "Chrome"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S102",
@@ -1588,7 +1607,8 @@
                                             "labelFa":  "سفید",
                                             "labelEn":  "White"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S103",
@@ -1665,7 +1685,8 @@
                                             "labelFa":  "طلایی (نمای استودیویی)",
                                             "labelEn":  "Golden (Studio)"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S104",
@@ -1736,7 +1757,8 @@
                                             "labelFa":  "مشکی",
                                             "labelEn":  "Black"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S105",
@@ -1800,7 +1822,8 @@
                                             "labelFa":  "سفید",
                                             "labelEn":  "White"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S106",
@@ -1871,7 +1894,8 @@
                                             "labelFa":  "سفید",
                                             "labelEn":  "White"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "S107",
@@ -1948,7 +1972,8 @@
                                             "labelFa":  "نمای مقایسه دو رنگ",
                                             "labelEn":  "Finish Comparison"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "V1",
@@ -1993,7 +2018,8 @@
                                             "labelFa":  "مشکی",
                                             "labelEn":  "Black"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "V2",
@@ -2039,7 +2065,8 @@
                                             "labelFa":  "طلایی",
                                             "labelEn":  "Golden"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "V3",
@@ -2097,7 +2124,8 @@
                                             "labelFa":  "مشکی (نمای زاویه‌دار)",
                                             "labelEn":  "Black (Angled View)"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "V4",
@@ -2143,7 +2171,8 @@
                                             "labelFa":  "مشکی",
                                             "labelEn":  "Black"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "V5",
@@ -2189,7 +2218,8 @@
                                             "labelFa":  "طلایی",
                                             "labelEn":  "Golden"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      },
                      {
                          "code":  "V6",
@@ -2241,7 +2271,8 @@
                                             "labelFa":  "مشکی مات · ۶۰۰ میلی‌متر",
                                             "labelEn":  "Matte Black · 600 mm"
                                         }
-                                    ]
+                                    ],
+                         "visible":  true
                      }
                  ]
 }

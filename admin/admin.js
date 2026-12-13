@@ -334,7 +334,7 @@
   <link rel="alternate" hreflang="en" href="${escapeHtml(url)}?lang=en" />
   <link rel="alternate" hreflang="ar" href="${escapeHtml(url)}?lang=ar" />
   <link rel="alternate" hreflang="x-default" href="${escapeHtml(url)}" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20261212d" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261213a" />
 
   <script type="application/ld+json">
 ${JSON.stringify(ldJson, null, 2)}
@@ -536,10 +536,10 @@ ${JSON.stringify(ldJson, null, 2)}
     </div>
   </div>
 
-  <script src="../../js/data.js?v=20261212d"></script>
-  <script src="../../js/pdf-photos.js?v=20261212d"></script>
-  <script src="../../js/i18n.js?v=20261212d"></script>
-  <script src="../../js/app.js?v=20261212d"></script>
+  <script src="../../js/data.js?v=20261213a"></script>
+  <script src="../../js/pdf-photos.js?v=20261213a"></script>
+  <script src="../../js/i18n.js?v=20261213a"></script>
+  <script src="../../js/app.js?v=20261213a"></script>
 </body>
 </html>
 `;
@@ -603,13 +603,15 @@ ${JSON.stringify(ldJson, null, 2)}
     };
 
     corePages.forEach((c) => pushBlock(c.loc, c.freq, c.prio, c.img, c.title));
-    products.forEach((p) => {
-      const slug = p.code.toLowerCase();
-      const loc = `https://dastgire-sarem.ir/products/${slug}/`;
-      const imgSrc = p.photos && p.photos[0] && p.photos[0].src ? `https://dastgire-sarem.ir/${p.photos[0].src}` : "";
-      const title = `دستگیره صارم مدل ${p.code} — ${(p.name && p.name.fa) || p.code}`;
-      pushBlock(loc, "monthly", "0.9", imgSrc, title);
-    });
+    products
+      .filter((p) => p.visible !== false)
+      .forEach((p) => {
+        const slug = p.code.toLowerCase();
+        const loc = `https://dastgire-sarem.ir/products/${slug}/`;
+        const imgSrc = p.photos && p.photos[0] && p.photos[0].src ? `https://dastgire-sarem.ir/${p.photos[0].src}` : "";
+        const title = `دستگیره صارم مدل ${p.code} — ${(p.name && p.name.fa) || p.code}`;
+        pushBlock(loc, "monthly", "0.9", imgSrc, title);
+      });
 
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
@@ -653,14 +655,20 @@ ${urlBlocks.join("\n")}
 
   function renderDashboard() {
     const products = state.catalog.products || [];
+    const visibleCount = products.filter((p) => p.visible !== false).length;
     $("statTotalProducts").textContent = products.length;
+    $("statVisibleProducts").textContent = visibleCount;
+    $("statHiddenProducts").textContent = products.length - visibleCount;
     $("statFeaturedProducts").textContent = products.filter((p) => p.featured).length;
-    $("statTotalPhotos").textContent = products.reduce((sum, p) => sum + ((p.photos && p.photos.length) || 0), 0);
 
     const q = $("adminSearchInput").value.trim().toLowerCase();
     const cat = $("adminCategoryFilter").value;
+    const vis = $("adminVisibilityFilter").value;
     const filtered = products.filter((p) => {
+      const isVis = p.visible !== false;
       if (cat !== "all" && p.category !== cat) return false;
+      if (vis === "visible" && !isVis) return false;
+      if (vis === "hidden" && isVis) return false;
       if (q) {
         const hay = `${p.code} ${p.name?.fa || ""} ${p.name?.en || ""} ${p.desc?.fa || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -676,18 +684,23 @@ ${urlBlocks.join("\n")}
 
     listEl.innerHTML = filtered
       .map((p) => {
+        const isVis = p.visible !== false;
         const thumbSrc = p.photos && p.photos[0] && p.photos[0].src ? `../${p.photos[0].src}` : "";
         const thumbHtml = thumbSrc
           ? `<img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(p.code)}" class="admin-prod-thumb" loading="lazy" />`
           : `<div class="admin-prod-thumb admin-prod-thumb--empty">بدون عکس</div>`;
         const featBadge = p.featured ? `<span class="feat-badge">صفحه اصلی</span>` : "";
+        const visBadge = isVis
+          ? `<span class="vis-badge vis-badge--on">✓ نمایش در سایت</span>`
+          : `<span class="vis-badge vis-badge--off">مخفی</span>`;
         return `
-          <article class="admin-prod-card">
+          <article class="admin-prod-card ${isVis ? "" : "is-hidden-item"}">
             <div class="admin-prod-top">
               ${thumbHtml}
               <div class="admin-prod-info">
                 <div class="admin-prod-badges">
                   <span class="code-badge">${escapeHtml(p.code)}</span>
+                  ${visBadge}
                   ${featBadge}
                 </div>
                 <h3 class="admin-prod-title">${escapeHtml(p.name?.fa || p.code)}</h3>
@@ -696,10 +709,13 @@ ${urlBlocks.join("\n")}
             </div>
             <p class="admin-prod-desc">${escapeHtml(p.desc?.fa || "")}</p>
             <div class="admin-prod-actions">
-              <a href="../products/${encodeURIComponent(p.code.toLowerCase())}/" target="_blank" rel="noopener" class="link-btn">مشاهده صفحه ↗</a>
+              <label class="vis-toggle-label">
+                <input type="checkbox" data-toggle-product-vis="${escapeHtml(p.code)}" ${isVis ? "checked" : ""} />
+                <span>نمایش</span>
+              </label>
               <div class="action-group">
+                <a href="../products/${encodeURIComponent(p.code.toLowerCase())}/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">مشاهده ↗</a>
                 <button type="button" class="btn btn-outline btn-sm" data-edit-code="${escapeHtml(p.code)}">ویرایش</button>
-                <button type="button" class="btn btn-danger-outline btn-sm" data-delete-code="${escapeHtml(p.code)}">حذف</button>
               </div>
             </div>
           </article>
@@ -775,6 +791,7 @@ ${urlBlocks.join("\n")}
       $("prodDescFa").value = p.desc?.fa || "";
       $("prodDescEn").value = p.desc?.en || "";
       $("prodDescAr").value = p.desc?.ar || "";
+      $("prodVisible").checked = p.visible !== false;
       $("prodFeatured").checked = Boolean(p.featured);
       renderModalColorsPicker(p.colors || []);
       state.modalPhotos = (p.photos || []).map((ph) => ({ ...ph, isNew: false }));
@@ -793,6 +810,7 @@ ${urlBlocks.join("\n")}
       $("prodDescFa").value = "";
       $("prodDescEn").value = "";
       $("prodDescAr").value = "";
+      $("prodVisible").checked = true;
       $("prodFeatured").checked = true;
       renderModalColorsPicker(["Golden", "Black"]);
       state.modalPhotos = [];
@@ -868,6 +886,7 @@ ${urlBlocks.join("\n")}
     const descEn = $("prodDescEn").value.trim() || descFa;
     const descAr = $("prodDescAr").value.trim() || descFa;
     const shortTagFa = $("prodShortTagFa").value.trim() || CATEGORIES[$("prodCategory").value];
+    const visible = $("prodVisible").checked;
     const featured = $("prodFeatured").checked;
 
     const saveBtn = $("saveProductBtn");
@@ -905,6 +924,7 @@ ${urlBlocks.join("\n")}
         category: $("prodCategory").value,
         material: $("prodMaterial").value,
         page: existing && existing.page ? existing.page : null,
+        visible,
         featured,
         name: { fa: nameFa, en: nameEn, ar: nameAr },
         shortTag: {
@@ -974,38 +994,123 @@ ${urlBlocks.join("\n")}
       dealers.length === 0
         ? `<div class="panel-card" style="grid-column:1/-1; text-align:center;">هنوز نمایندگی ثبت نشده است.</div>`
         : dealers
-            .map(
-              (d) => `
-          <article class="agent-admin-card">
-            <span class="code-badge" style="align-self:flex-start;">${escapeHtml(d.badge?.fa || "")}</span>
+            .map((d) => {
+              const isVis = d.visible !== false;
+              const visBadge = isVis
+                ? `<span class="vis-badge vis-badge--on">✓ نمایش در سایت</span>`
+                : `<span class="vis-badge vis-badge--off">مخفی</span>`;
+              return `
+          <article class="agent-admin-card ${isVis ? "" : "is-hidden-item"}">
+            <div class="admin-prod-badges">
+              <span class="code-badge">${escapeHtml(d.badge?.fa || "")}</span>
+              ${visBadge}
+            </div>
             <h3>${escapeHtml(d.title?.fa || "")}</h3>
             <p class="agent-admin-meta">📍 ${escapeHtml(d.address?.fa || "")}</p>
             <p class="agent-admin-meta">📞 ${escapeHtml(d.managers?.fa || "")}</p>
             ${d.note?.fa ? `<p class="agent-admin-meta">${escapeHtml(d.note.fa)}</p>` : ""}
             <div class="agent-admin-foot">
+              <label class="vis-toggle-label">
+                <input type="checkbox" data-toggle-dealer-vis="${escapeHtml(d.id)}" ${isVis ? "checked" : ""} />
+                <span>نمایش در سایت</span>
+              </label>
               <button type="button" class="btn btn-danger-outline btn-sm" data-delete-dealer="${escapeHtml(d.id)}">حذف نمایندگی</button>
             </div>
           </article>
-        `
-            )
+        `;
+            })
             .join("");
 
     $("adminProvincesList").innerHTML =
       provinces.length === 0
         ? `<div class="panel-card" style="grid-column:1/-1; text-align:center;">هنوز استانی ثبت نشده است.</div>`
         : provinces
-            .map(
-              (pr) => `
-          <article class="agent-admin-card">
+            .map((pr) => {
+              const isVis = pr.visible !== false;
+              const visBadge = isVis
+                ? `<span class="vis-badge vis-badge--on">✓ نمایش در سایت</span>`
+                : `<span class="vis-badge vis-badge--off">مخفی</span>`;
+              return `
+          <article class="agent-admin-card ${isVis ? "" : "is-hidden-item"}">
+            <div class="admin-prod-badges">${visBadge}</div>
             <h3>${escapeHtml(pr.name?.fa || "")}</h3>
             <p class="agent-admin-meta">${escapeHtml(pr.cities?.fa || "")}</p>
             <div class="agent-admin-foot">
+              <label class="vis-toggle-label">
+                <input type="checkbox" data-toggle-province-vis="${escapeHtml(pr.id)}" ${isVis ? "checked" : ""} />
+                <span>نمایش</span>
+              </label>
               <button type="button" class="btn btn-danger-outline btn-sm" data-delete-province="${escapeHtml(pr.id)}">حذف استان</button>
             </div>
           </article>
-        `
-            )
+        `;
+            })
             .join("");
+  }
+
+  async function toggleProductVisibility(code, isVisible, checkboxEl) {
+    if (state.busy) {
+      checkboxEl.checked = !isVisible;
+      showToast("لطفاً تا پایان ذخیره قبلی صبر کنید.", "error");
+      return;
+    }
+    const p = (state.catalog.products || []).find((item) => item.code === code);
+    if (!p) return;
+    const prev = p.visible;
+    p.visible = isVisible;
+    state.busy = true;
+    try {
+      state.catalog.updatedAt = new Date().toISOString();
+      const commitSha = await commitChanges(
+        `cms(visibility): ${isVisible ? "show" : "hide"} ${code} via /admin`,
+        [
+          { path: state.config.github.dataPath, text: JSON.stringify(state.catalog, null, 2) + "\n" },
+          { path: state.config.github.sitemapPath, text: buildSitemapXml(state.catalog.products) }
+        ],
+        []
+      );
+      renderDashboard();
+      showToast(isVisible ? `محصول ${code} در سایت فعال شد.` : `محصول ${code} در سایت مخفی شد.`, "ok");
+      watchPagesDeployment(commitSha);
+    } catch (err) {
+      p.visible = prev;
+      checkboxEl.checked = prev !== false;
+      showToast(err.message || "خطا در تغییر وضعیت نمایش", "error");
+    } finally {
+      state.busy = false;
+    }
+  }
+
+  async function toggleAgentVisibility(kind, id, isVisible, checkboxEl) {
+    if (state.busy) {
+      checkboxEl.checked = !isVisible;
+      showToast("لطفاً تا پایان ذخیره قبلی صبر کنید.", "error");
+      return;
+    }
+    const list = kind === "dealer" ? state.agents.dealers : state.agents.provinces;
+    const item = (list || []).find((x) => x.id === id);
+    if (!item) return;
+    const prev = item.visible;
+    item.visible = isVisible;
+    state.busy = true;
+    try {
+      state.agents.updatedAt = new Date().toISOString();
+      const agPath = state.config.github.agentsPath || "data/agents.json";
+      const commitSha = await commitChanges(
+        `cms(agents-visibility): ${isVisible ? "show" : "hide"} ${id} via /admin`,
+        [{ path: agPath, text: JSON.stringify(state.agents, null, 2) + "\n" }],
+        []
+      );
+      renderAgentsDashboard();
+      showToast(isVisible ? "نمایش در سایت فعال شد." : "در سایت مخفی شد.", "ok");
+      watchPagesDeployment(commitSha);
+    } catch (err) {
+      item.visible = prev;
+      checkboxEl.checked = prev !== false;
+      showToast(err.message || "خطا در تغییر وضعیت نمایش", "error");
+    } finally {
+      state.busy = false;
+    }
   }
 
   function openDeleteModal(type, id) {
@@ -1045,6 +1150,7 @@ ${urlBlocks.join("\n")}
     try {
       const newDealer = {
         id: `dealer-${Date.now()}`,
+        visible: $("dealerVisible").checked,
         badge: { fa: badge, en: badge, ar: badge },
         title: { fa: title, en: title, ar: title },
         address: { fa: address, en: address, ar: address },
@@ -1088,6 +1194,7 @@ ${urlBlocks.join("\n")}
     try {
       const newProv = {
         id: `prov-${Date.now()}`,
+        visible: $("provinceVisible").checked,
         name: { fa: name, en: name, ar: name },
         cities: { fa: cities, en: cities, ar: cities }
       };
@@ -1288,6 +1395,7 @@ ${urlBlocks.join("\n")}
 
     $("adminSearchInput").addEventListener("input", renderDashboard);
     $("adminCategoryFilter").addEventListener("change", renderDashboard);
+    $("adminVisibilityFilter").addEventListener("change", renderDashboard);
     $("addProductBtn").addEventListener("click", () => openProductModal(null));
     $("closeProductModalBtn").addEventListener("click", closeProductModal);
     $("cancelProductModalBtn").addEventListener("click", closeProductModal);
@@ -1335,11 +1443,13 @@ ${urlBlocks.join("\n")}
       const editBtn = e.target.closest("[data-edit-code]");
       if (editBtn) {
         openProductModal(editBtn.dataset.editCode);
-        return;
       }
-      const delBtn = e.target.closest("[data-delete-code]");
-      if (delBtn) {
-        openDeleteModal("product", delBtn.dataset.deleteCode);
+    });
+
+    $("adminProductsList").addEventListener("change", (e) => {
+      const chk = e.target.closest("[data-toggle-product-vis]");
+      if (chk) {
+        toggleProductVisibility(chk.dataset.toggleProductVis, chk.checked, chk);
       }
     });
 
@@ -1358,9 +1468,19 @@ ${urlBlocks.join("\n")}
       if (delBtn) openDeleteModal("dealer", delBtn.dataset.deleteDealer);
     });
 
+    $("adminDealersList").addEventListener("change", (e) => {
+      const chk = e.target.closest("[data-toggle-dealer-vis]");
+      if (chk) toggleAgentVisibility("dealer", chk.dataset.toggleDealerVis, chk.checked, chk);
+    });
+
     $("adminProvincesList").addEventListener("click", (e) => {
       const delBtn = e.target.closest("[data-delete-province]");
       if (delBtn) openDeleteModal("province", delBtn.dataset.deleteProvince);
+    });
+
+    $("adminProvincesList").addEventListener("change", (e) => {
+      const chk = e.target.closest("[data-toggle-province-vis]");
+      if (chk) toggleAgentVisibility("province", chk.dataset.toggleProvinceVis, chk.checked, chk);
     });
 
     $("productForm").addEventListener("submit", saveProductSubmit);
