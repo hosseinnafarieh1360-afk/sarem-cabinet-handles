@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="admin.css?v=4" />
+  <link rel="stylesheet" href="admin.css?v=5" />
 </head>
 <body>
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
@@ -30,7 +30,7 @@
         مدیریت محصولات و بخش نمایندگی‌ها با انتشار مستقیم روی گیت‌هاب و سایت.
       </p>
 
-      <form id="loginForm" class="admin-form" autocomplete="on">
+      <form id="loginForm" method="post" class="admin-form" autocomplete="on">
         <div class="form-group">
           <label for="loginUsername">نام کاربری</label>
           <input type="text" id="loginUsername" name="username" required autocomplete="username" placeholder="نام کاربری ادمین" dir="ltr" />
@@ -104,6 +104,21 @@
       </div>
     </header>
 
+    <div id="pendingSaveBar" class="pending-save-bar">
+      <div class="pending-save-inner">
+        <div class="pending-save-info">
+          <span class="pending-dot" id="pendingDot"></span>
+          <span id="pendingSaveText">هیچ تغییر ذخیره‌نشده‌ای وجود ندارد — تغییرات نمایش یا ویرایش را انجام دهید و سپس دکمه اعمال را بزنید.</span>
+        </div>
+        <div class="pending-save-actions">
+          <button type="button" id="discardChangesBtn" class="btn btn-ghost btn-sm hidden">لغو تغییرات</button>
+          <button type="button" id="applyAllChangesBtn" class="btn btn-gold" disabled>
+            ✓ اعمال و ذخیره تغییرات روی سایت
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div id="deployBanner" class="deploy-banner hidden">
       <div class="deploy-banner-inner">
         <span class="spinner-sm" id="deploySpinner"></span>
@@ -150,9 +165,13 @@
               <option value="hidden">فقط مخفی (پیش‌نویس)</option>
             </select>
           </div>
-          <button type="button" id="addProductBtn" class="btn btn-gold">
-            + افزودن محصول جدید
-          </button>
+          <div class="toolbar-actions-group">
+            <button type="button" id="showAllProductsBtn" class="btn btn-outline btn-sm">✓ نمایش همه</button>
+            <button type="button" id="hideAllProductsBtn" class="btn btn-ghost btn-sm">مخفی کردن همه</button>
+            <button type="button" id="addProductBtn" class="btn btn-gold">
+              + افزودن محصول جدید
+            </button>
+          </div>
         </div>
 
         <div id="adminProductsList" class="products-admin-grid"></div>
@@ -175,9 +194,13 @@
           <div class="agents-section-head">
             <div>
               <h2>کارت‌های نمایندگی‌ها و مراکز پخش</h2>
-              <p class="panel-desc" style="margin:0;">نمایندگی‌های جدید اضافه کنید یا موارد قدیمی را حذف کنید.</p>
+              <p class="panel-desc" style="margin:0;">نمایندگی‌های جدید اضافه کنید، ویرایش یا حذف کنید، یا تیک نمایش را بزنید.</p>
             </div>
-            <button type="button" id="addDealerBtn" class="btn btn-gold">+ افزودن نمایندگی جدید</button>
+            <div class="toolbar-actions-group">
+              <button type="button" id="showAllDealersBtn" class="btn btn-outline btn-sm">✓ نمایش همه</button>
+              <button type="button" id="hideAllDealersBtn" class="btn btn-ghost btn-sm">مخفی کردن همه</button>
+              <button type="button" id="addDealerBtn" class="btn btn-gold">+ افزودن نمایندگی جدید</button>
+            </div>
           </div>
           <div id="adminDealersList" class="dealers-admin-grid"></div>
         </div>
@@ -186,9 +209,13 @@
           <div class="agents-section-head">
             <div>
               <h2>پوشش استانی و شهرها</h2>
-              <p class="panel-desc" style="margin:0;">استان‌ها و شهرهای تحت پوشش صفحه نمایندگی‌ها را اضافه یا حذف کنید.</p>
+              <p class="panel-desc" style="margin:0;">استان‌ها و شهرهای تحت پوشش را اضافه، ویرایش، حذف یا مخفی کنید.</p>
             </div>
-            <button type="button" id="addProvinceBtn" class="btn btn-gold">+ افزودن استان جدید</button>
+            <div class="toolbar-actions-group">
+              <button type="button" id="showAllProvincesBtn" class="btn btn-outline btn-sm">✓ نمایش همه</button>
+              <button type="button" id="hideAllProvincesBtn" class="btn btn-ghost btn-sm">مخفی کردن همه</button>
+              <button type="button" id="addProvinceBtn" class="btn btn-gold">+ افزودن استان جدید</button>
+            </div>
           </div>
           <div id="adminProvincesList" class="provinces-admin-grid"></div>
         </div>
@@ -317,7 +344,7 @@
         <div class="modal-foot">
           <button type="button" class="btn btn-ghost" id="cancelProductModalBtn">انصراف</button>
           <button type="submit" id="saveProductBtn" class="btn btn-gold">
-            ذخیره و انتشار مستقیم روی گیت‌هاب
+            ثبت موقت تغییر (برای ارسال، دکمه اعمال بالا را بزنید)
           </button>
         </div>
       </form>
@@ -358,7 +385,7 @@
         </label>
         <div class="modal-foot">
           <button type="button" class="btn btn-ghost" id="cancelDealerModalBtn">انصراف</button>
-          <button type="submit" id="saveDealerBtn" class="btn btn-gold">افزودن و انتشار در گیت‌هاب</button>
+          <button type="submit" id="saveDealerBtn" class="btn btn-gold">ثبت موقت در لیست</button>
         </div>
       </form>
     </div>
@@ -386,7 +413,7 @@
         </label>
         <div class="modal-foot">
           <button type="button" class="btn btn-ghost" id="cancelProvinceModalBtn">انصراف</button>
-          <button type="submit" id="saveProvinceBtn" class="btn btn-gold">افزودن و انتشار در گیت‌هاب</button>
+          <button type="submit" id="saveProvinceBtn" class="btn btn-gold">ثبت موقت در لیست</button>
         </div>
       </form>
     </div>
@@ -410,6 +437,6 @@
     </div>
   </div>
 
-  <script src="admin.js?v=4"></script>
+  <script src="admin.js?v=5"></script>
 </body>
 </html>

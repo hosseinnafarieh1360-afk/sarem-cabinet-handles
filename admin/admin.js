@@ -25,8 +25,15 @@
     catalog: null,
     agents: null,
     editingCode: null, // null = creating new, string = editing existing
+    editingDealerId: null, // null = creating new, string = editing existing
+    editingProvinceId: null, // null = creating new, string = editing existing
     modalPhotos: [], // { src, colorKey, labelFa, labelEn, previewUrl?, bytes?, isNew? }
-    deleteTarget: null, // { type: "product" | "dealer" | "province", id: string }
+    deleteTarget: null, // { type: "dealer" | "province", id: string }
+    dirtyProducts: false,
+    dirtyAgents: false,
+    pendingChangesCount: 0,
+    pendingProductHtmlCodes: new Set(),
+    pendingImageFiles: new Map(), // path -> Uint8Array
     busy: false
   };
 
@@ -685,10 +692,15 @@ ${urlBlocks.join("\n")}
     listEl.innerHTML = filtered
       .map((p) => {
         const isVis = p.visible !== false;
-        const thumbSrc = p.photos && p.photos[0] && p.photos[0].src ? `../${p.photos[0].src}` : "";
-        const thumbHtml = thumbSrc
-          ? `<img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(p.code)}" class="admin-prod-thumb" loading="lazy" />`
-          : `<div class="admin-prod-thumb admin-prod-thumb--empty">بدون عکس</div>`;
+        const thumbSrc = p.photos && p.photos[0] && p.photos[0].src ? p.photos[0].src : "";
+        let thumbHtml = `<div class="admin-prod-thumb admin-prod-thumb--empty">بدون عکس</div>`;
+        if (thumbSrc) {
+          const pendingBytes = state.pendingImageFiles.get(thumbSrc);
+          const resolvedSrc = pendingBytes
+            ? URL.createObjectURL(new Blob([pendingBytes], { type: "image/webp" }))
+            : `../${thumbSrc}`;
+          thumbHtml = `<img src="${escapeHtml(resolvedSrc)}" alt="${escapeHtml(p.code)}" class="admin-prod-thumb" loading="lazy" />`;
+        }
         const featBadge = p.featured ? `<span class="feat-badge">صفحه اصلی</span>` : "";
         const visBadge = isVis
           ? `<span class="vis-badge vis-badge--on">✓ نمایش در سایت</span>`
@@ -752,7 +764,10 @@ ${urlBlocks.join("\n")}
 
     container.innerHTML = state.modalPhotos
       .map((ph, idx) => {
-        const imgSrc = ph.previewUrl || `../${ph.src}`;
+        const pendingBytes = !ph.previewUrl && ph.src ? state.pendingImageFiles.get(ph.src) : null;
+        const imgSrc =
+          ph.previewUrl ||
+          (pendingBytes ? URL.createObjectURL(new Blob([pendingBytes], { type: "image/webp" })) : `../${ph.src}`);
         const options = [
           `<option value="">نمای عمومی / بدون رنگ خاص</option>`,
           ...Object.keys(colorsObj).map(
@@ -854,7 +869,42 @@ ${urlBlocks.join("\n")}
     renderModalPhotosPreview();
   }
 
-  async function saveProductSubmit(e) {
+  function updatePendingBar() {
+    const bar = $("pendingSaveBar");
+    const txt = $("pendingSaveText");
+    const applyBtn = $("applyAllChangesBtn");
+    const discardBtn = $("discardChangesBtn");
+    const hasChanges = state.dirtyProducts || state.dirtyAgents || state.pendingChangesCount > 0;
+
+    bar.classList.toggle("has-changes", hasChanges);
+    applyBtn.disabled = !hasChanges || state.busy;
+    discardBtn.classList.toggle("hidden", !hasChanges);
+
+    if (hasChanges) {
+      const count = Math.max(1, state.pendingChangesCount);
+      txt.textContent = `${count} تغییر آماده اعمال است — برای ثبت نهایی روی سایت، دکمه «اعمال و ذخیره تغییرات روی سایت» را بزنید.`;
+    } else {
+      txt.textContent = "هیچ تغییر ذخیره‌نشده‌ای وجود ندارد — تغییرات نمایش یا ویرایش را انجام دهید و سپس دکمه اعمال را بزنید.";
+    }
+  }
+
+  function markPendingChange(kind) {
+    if (kind === "products") state.dirtyProducts = true;
+    if (kind === "agents") state.dirtyAgents = true;
+    state.pendingChangesCount += 1;
+    updatePendingBar();
+  }
+
+  function clearPendingState() {
+    state.dirtyProducts = false;
+    state.dirtyAgents = false;
+    state.pendingChangesCount = 0;
+    state.pendingProductHtmlCodes.clear();
+    state.pendingImageFiles.clear();
+    updatePendingBar();
+  }
+
+  function saveProductSubmit(e) {
     e.preventDefault();
     if (state.busy) return;
     const errEl = $("productFormError");
@@ -889,99 +939,68 @@ ${urlBlocks.join("\n")}
     const visible = $("prodVisible").checked;
     const featured = $("prodFeatured").checked;
 
-    const saveBtn = $("saveProductBtn");
-    state.busy = true;
-    saveBtn.disabled = true;
-    saveBtn.textContent = "در حال ذخیره و ارسال به گیت‌هاب...";
+    const colorsObj = state.catalog.colors || {};
+    const finalPhotos = [];
+    const slug = rawCode.toLowerCase();
+    const stamp = Date.now();
 
-    try {
-      const updates = [];
-      const colorsObj = state.catalog.colors || {};
-      const finalPhotos = [];
-      const slug = rawCode.toLowerCase();
-      const stamp = Date.now();
+    state.modalPhotos.forEach((ph, idx) => {
+      const cKey = ph.colorKey || null;
+      const cMeta = cKey && colorsObj[cKey] ? colorsObj[cKey] : null;
+      const labelFa = cMeta ? cMeta.fa : "نمای اصلی";
+      const labelEn = cMeta ? cMeta.en : "Main View";
 
-      state.modalPhotos.forEach((ph, idx) => {
-        const cKey = ph.colorKey || null;
-        const cMeta = cKey && colorsObj[cKey] ? colorsObj[cKey] : null;
-        const labelFa = cMeta ? cMeta.fa : "نمای اصلی";
-        const labelEn = cMeta ? cMeta.en : "Main View";
-
-        if (ph.isNew && ph.bytes) {
-          const filePath = `assets/products/${rawCode}/${slug}-${stamp}-${idx + 1}.${ph.ext || "webp"}`;
-          updates.push({ path: filePath, bytes: ph.bytes });
-          finalPhotos.push({ src: filePath, colorKey: cKey, labelFa, labelEn });
-        } else if (ph.src) {
-          finalPhotos.push({ src: ph.src, colorKey: cKey, labelFa, labelEn });
-        }
-      });
-
-      const existingIdx = state.catalog.products.findIndex((p) => p.code === rawCode);
-      const existing = existingIdx >= 0 ? state.catalog.products[existingIdx] : null;
-
-      const productObj = {
-        code: rawCode,
-        category: $("prodCategory").value,
-        material: $("prodMaterial").value,
-        page: existing && existing.page ? existing.page : null,
-        visible,
-        featured,
-        name: { fa: nameFa, en: nameEn, ar: nameAr },
-        shortTag: {
-          fa: shortTagFa,
-          en: (existing && existing.shortTag && existing.shortTag.en) || shortTagFa,
-          ar: (existing && existing.shortTag && existing.shortTag.ar) || shortTagFa
-        },
-        desc: { fa: descFa, en: descEn, ar: descAr },
-        sizes: sizes.length > 0 ? sizes : ["استاندارد"],
-        colors: selectedColors.length > 0 ? selectedColors : ["Golden"],
-        photos: finalPhotos
-      };
-
-      if (existingIdx >= 0) {
-        state.catalog.products[existingIdx] = productObj;
-      } else {
-        state.catalog.products.unshift(productObj);
+      if (ph.isNew && ph.bytes) {
+        const filePath = `assets/products/${rawCode}/${slug}-${stamp}-${idx + 1}.${ph.ext || "webp"}`;
+        state.pendingImageFiles.set(filePath, ph.bytes);
+        finalPhotos.push({ src: filePath, colorKey: cKey, labelFa, labelEn });
+      } else if (ph.src) {
+        finalPhotos.push({ src: ph.src, colorKey: cKey, labelFa, labelEn });
       }
+    });
 
-      if (featured) {
-        if (!Array.isArray(state.catalog.featuredCodes)) state.catalog.featuredCodes = [];
-        if (!state.catalog.featuredCodes.includes(rawCode)) {
-          state.catalog.featuredCodes.unshift(rawCode);
-        }
-      } else if (Array.isArray(state.catalog.featuredCodes)) {
-        state.catalog.featuredCodes = state.catalog.featuredCodes.filter((c) => c !== rawCode);
-      }
+    const existingIdx = state.catalog.products.findIndex((p) => p.code === rawCode);
+    const existing = existingIdx >= 0 ? state.catalog.products[existingIdx] : null;
 
-      state.catalog.updatedAt = new Date().toISOString();
+    const productObj = {
+      code: rawCode,
+      category: $("prodCategory").value,
+      material: $("prodMaterial").value,
+      page: existing && existing.page ? existing.page : null,
+      visible,
+      featured,
+      name: { fa: nameFa, en: nameEn, ar: nameAr },
+      shortTag: {
+        fa: shortTagFa,
+        en: (existing && existing.shortTag && existing.shortTag.en) || shortTagFa,
+        ar: (existing && existing.shortTag && existing.shortTag.ar) || shortTagFa
+      },
+      desc: { fa: descFa, en: descEn, ar: descAr },
+      sizes: sizes.length > 0 ? sizes : ["استاندارد"],
+      colors: selectedColors.length > 0 ? selectedColors : ["Golden"],
+      photos: finalPhotos
+    };
 
-      updates.push({
-        path: state.config.github.dataPath,
-        text: JSON.stringify(state.catalog, null, 2) + "\n"
-      });
-      updates.push({
-        path: `products/${slug}/index.html`,
-        text: buildProductDetailHtml(productObj)
-      });
-      updates.push({
-        path: state.config.github.sitemapPath,
-        text: buildSitemapXml(state.catalog.products)
-      });
-
-      const actionWord = existingIdx >= 0 ? "update" : "add";
-      const commitSha = await commitChanges(`cms(${actionWord}): ${rawCode} via /admin`, updates, []);
-      closeProductModal();
-      renderDashboard();
-      showToast(`محصول ${rawCode} با موفقیت در گیت‌هاب ثبت شد!`, "ok");
-      watchPagesDeployment(commitSha);
-    } catch (err) {
-      errEl.textContent = err.message || "خطا در ذخیره محصول.";
-      errEl.classList.remove("hidden");
-    } finally {
-      state.busy = false;
-      saveBtn.disabled = false;
-      saveBtn.textContent = "ذخیره و انتشار مستقیم روی گیت‌هاب";
+    if (existingIdx >= 0) {
+      state.catalog.products[existingIdx] = productObj;
+    } else {
+      state.catalog.products.unshift(productObj);
     }
+
+    if (featured) {
+      if (!Array.isArray(state.catalog.featuredCodes)) state.catalog.featuredCodes = [];
+      if (!state.catalog.featuredCodes.includes(rawCode)) {
+        state.catalog.featuredCodes.unshift(rawCode);
+      }
+    } else if (Array.isArray(state.catalog.featuredCodes)) {
+      state.catalog.featuredCodes = state.catalog.featuredCodes.filter((c) => c !== rawCode);
+    }
+
+    state.pendingProductHtmlCodes.add(rawCode);
+    markPendingChange("products");
+    closeProductModal();
+    renderDashboard();
+    showToast(`تغییرات ${rawCode} در لیست ثبت شد. برای انتشار دکمه «اعمال و ذخیره تغییرات» بالا را بزنید.`, "ok");
   }
 
   function renderAgentsDashboard() {
@@ -1014,7 +1033,10 @@ ${urlBlocks.join("\n")}
                 <input type="checkbox" data-toggle-dealer-vis="${escapeHtml(d.id)}" ${isVis ? "checked" : ""} />
                 <span>نمایش در سایت</span>
               </label>
-              <button type="button" class="btn btn-danger-outline btn-sm" data-delete-dealer="${escapeHtml(d.id)}">حذف نمایندگی</button>
+              <div class="action-group">
+                <button type="button" class="btn btn-outline btn-sm" data-edit-dealer="${escapeHtml(d.id)}">ویرایش</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" data-delete-dealer="${escapeHtml(d.id)}">حذف</button>
+              </div>
             </div>
           </article>
         `;
@@ -1040,7 +1062,10 @@ ${urlBlocks.join("\n")}
                 <input type="checkbox" data-toggle-province-vis="${escapeHtml(pr.id)}" ${isVis ? "checked" : ""} />
                 <span>نمایش</span>
               </label>
-              <button type="button" class="btn btn-danger-outline btn-sm" data-delete-province="${escapeHtml(pr.id)}">حذف استان</button>
+              <div class="action-group">
+                <button type="button" class="btn btn-outline btn-sm" data-edit-province="${escapeHtml(pr.id)}">ویرایش</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" data-delete-province="${escapeHtml(pr.id)}">حذف</button>
+              </div>
             </div>
           </article>
         `;
@@ -1048,93 +1073,123 @@ ${urlBlocks.join("\n")}
             .join("");
   }
 
-  async function toggleProductVisibility(code, isVisible, checkboxEl) {
-    if (state.busy) {
-      checkboxEl.checked = !isVisible;
-      showToast("لطفاً تا پایان ذخیره قبلی صبر کنید.", "error");
-      return;
-    }
+  function stageProductVisibility(code, isVisible) {
     const p = (state.catalog.products || []).find((item) => item.code === code);
     if (!p) return;
-    const prev = p.visible;
     p.visible = isVisible;
-    state.busy = true;
-    try {
-      state.catalog.updatedAt = new Date().toISOString();
-      const commitSha = await commitChanges(
-        `cms(visibility): ${isVisible ? "show" : "hide"} ${code} via /admin`,
-        [
-          { path: state.config.github.dataPath, text: JSON.stringify(state.catalog, null, 2) + "\n" },
-          { path: state.config.github.sitemapPath, text: buildSitemapXml(state.catalog.products) }
-        ],
-        []
-      );
+    markPendingChange("products");
+    renderDashboard();
+  }
+
+  function stageBulkProductVisibility(isVisible) {
+    const q = $("adminSearchInput").value.trim().toLowerCase();
+    const cat = $("adminCategoryFilter").value;
+    const vis = $("adminVisibilityFilter").value;
+    let changed = 0;
+    (state.catalog.products || []).forEach((p) => {
+      const curVis = p.visible !== false;
+      if (cat !== "all" && p.category !== cat) return;
+      if (vis === "visible" && !curVis) return;
+      if (vis === "hidden" && curVis) return;
+      if (q) {
+        const hay = `${p.code} ${p.name?.fa || ""} ${p.name?.en || ""} ${p.desc?.fa || ""}`.toLowerCase();
+        if (!hay.includes(q)) return;
+      }
+      if (curVis !== isVisible) {
+        p.visible = isVisible;
+        changed++;
+      }
+    });
+    if (changed > 0) {
+      state.dirtyProducts = true;
+      state.pendingChangesCount += changed;
+      updatePendingBar();
       renderDashboard();
-      showToast(isVisible ? `محصول ${code} در سایت فعال شد.` : `محصول ${code} در سایت مخفی شد.`, "ok");
-      watchPagesDeployment(commitSha);
-    } catch (err) {
-      p.visible = prev;
-      checkboxEl.checked = prev !== false;
-      showToast(err.message || "خطا در تغییر وضعیت نمایش", "error");
-    } finally {
-      state.busy = false;
+      showToast(`${changed} محصول در لیست موقت تغییر کرد. برای ذخیره نهایی دکمه اعمال بالا را بزنید.`);
     }
   }
 
-  async function toggleAgentVisibility(kind, id, isVisible, checkboxEl) {
-    if (state.busy) {
-      checkboxEl.checked = !isVisible;
-      showToast("لطفاً تا پایان ذخیره قبلی صبر کنید.", "error");
-      return;
-    }
+  function stageAgentVisibility(kind, id, isVisible) {
     const list = kind === "dealer" ? state.agents.dealers : state.agents.provinces;
     const item = (list || []).find((x) => x.id === id);
     if (!item) return;
-    const prev = item.visible;
     item.visible = isVisible;
-    state.busy = true;
-    try {
-      state.agents.updatedAt = new Date().toISOString();
-      const agPath = state.config.github.agentsPath || "data/agents.json";
-      const commitSha = await commitChanges(
-        `cms(agents-visibility): ${isVisible ? "show" : "hide"} ${id} via /admin`,
-        [{ path: agPath, text: JSON.stringify(state.agents, null, 2) + "\n" }],
-        []
-      );
+    markPendingChange("agents");
+    renderAgentsDashboard();
+  }
+
+  function stageBulkAgentVisibility(kind, isVisible) {
+    const list = kind === "dealer" ? state.agents.dealers : state.agents.provinces;
+    let changed = 0;
+    (list || []).forEach((item) => {
+      if ((item.visible !== false) !== isVisible) {
+        item.visible = isVisible;
+        changed++;
+      }
+    });
+    if (changed > 0) {
+      state.dirtyAgents = true;
+      state.pendingChangesCount += changed;
+      updatePendingBar();
       renderAgentsDashboard();
-      showToast(isVisible ? "نمایش در سایت فعال شد." : "در سایت مخفی شد.", "ok");
-      watchPagesDeployment(commitSha);
-    } catch (err) {
-      item.visible = prev;
-      checkboxEl.checked = prev !== false;
-      showToast(err.message || "خطا در تغییر وضعیت نمایش", "error");
-    } finally {
-      state.busy = false;
+      showToast(`${changed} مورد در بخش نمایندگی‌ها تغییر کرد. برای ذخیره نهایی دکمه اعمال بالا را بزنید.`);
     }
+  }
+
+  function openDealerModal(id = null) {
+    state.editingDealerId = id;
+    if (id) {
+      const d = (state.agents?.dealers || []).find((item) => item.id === id);
+      if (!d) return;
+      $("dealerModalTitle").textContent = "ویرایش نمایندگی";
+      $("dealerBadge").value = d.badge?.fa || "";
+      $("dealerTitle").value = d.title?.fa || "";
+      $("dealerAddress").value = d.address?.fa || "";
+      $("dealerManagers").value = d.managers?.fa || "";
+      $("dealerNote").value = d.note?.fa || "";
+      $("dealerVisible").checked = d.visible !== false;
+    } else {
+      $("dealerModalTitle").textContent = "افزودن نمایندگی جدید";
+      $("dealerForm").reset();
+      $("dealerVisible").checked = true;
+    }
+    $("dealerModal").classList.remove("hidden");
+  }
+
+  function openProvinceModal(id = null) {
+    state.editingProvinceId = id;
+    if (id) {
+      const pr = (state.agents?.provinces || []).find((item) => item.id === id);
+      if (!pr) return;
+      $("provinceModalTitle").textContent = "ویرایش استان تحت پوشش";
+      $("provinceName").value = pr.name?.fa || "";
+      $("provinceCities").value = pr.cities?.fa || "";
+      $("provinceVisible").checked = pr.visible !== false;
+    } else {
+      $("provinceModalTitle").textContent = "افزودن استان به پوشش نمایندگی‌ها";
+      $("provinceForm").reset();
+      $("provinceVisible").checked = true;
+    }
+    $("provinceModal").classList.remove("hidden");
   }
 
   function openDeleteModal(type, id) {
     state.deleteTarget = { type, id };
-    if (type === "product") {
-      const p = state.catalog.products.find((item) => item.code === id);
-      $("deleteModalTitle").textContent = "حذف کامل محصول";
-      $("deleteConfirmText").textContent = `آیا از حذف کامل مدل ${id} (${p?.name?.fa || ""}) مطمئن هستید؟`;
-      $("deleteConfirmHint").textContent = "این عملیات محصول را از فایل JSON، صفحه اختصاصی آن و نقشه سایت در گیت‌هاب حذف می‌کند.";
-    } else if (type === "dealer") {
+    if (type === "dealer") {
       const d = (state.agents?.dealers || []).find((item) => item.id === id);
       $("deleteModalTitle").textContent = "حذف نمایندگی";
       $("deleteConfirmText").textContent = `آیا از حذف «${d?.title?.fa || id}» مطمئن هستید؟`;
-      $("deleteConfirmHint").textContent = "این نمایندگی از صفحه نمایندگی‌های سایت حذف خواهد شد.";
+      $("deleteConfirmHint").textContent = "پس از تایید، با زدن دکمه «اعمال و ذخیره تغییرات» از سایت حذف می‌شود.";
     } else if (type === "province") {
       const pr = (state.agents?.provinces || []).find((item) => item.id === id);
       $("deleteModalTitle").textContent = "حذف استان از پوشش نمایندگی";
       $("deleteConfirmText").textContent = `آیا از حذف «${pr?.name?.fa || id}» مطمئن هستید؟`;
-      $("deleteConfirmHint").textContent = "این استان از جدول پوشش استانی صفحه نمایندگی‌ها حذف خواهد شد.";
+      $("deleteConfirmHint").textContent = "پس از تایید، با زدن دکمه «اعمال و ذخیره تغییرات» از سایت حذف می‌شود.";
     }
     $("deleteModal").classList.remove("hidden");
   }
 
-  async function saveDealerSubmit(e) {
+  function saveDealerSubmit(e) {
     e.preventDefault();
     if (state.busy) return;
     const badge = $("dealerBadge").value.trim();
@@ -1142,146 +1197,174 @@ ${urlBlocks.join("\n")}
     const address = $("dealerAddress").value.trim();
     const managers = $("dealerManagers").value.trim();
     const note = $("dealerNote").value.trim();
-    const btn = $("saveDealerBtn");
-    state.busy = true;
-    btn.disabled = true;
-    btn.textContent = "در حال ثبت...";
+    const visible = $("dealerVisible").checked;
 
-    try {
-      const newDealer = {
+    if (!Array.isArray(state.agents.dealers)) state.agents.dealers = [];
+    if (state.editingDealerId) {
+      const idx = state.agents.dealers.findIndex((d) => d.id === state.editingDealerId);
+      if (idx >= 0) {
+        const existing = state.agents.dealers[idx];
+        state.agents.dealers[idx] = {
+          ...existing,
+          visible,
+          badge: { ...(existing.badge || {}), fa: badge, en: existing.badge?.en || badge, ar: existing.badge?.ar || badge },
+          title: { ...(existing.title || {}), fa: title, en: existing.title?.en || title, ar: existing.title?.ar || title },
+          address: { ...(existing.address || {}), fa: address, en: existing.address?.en || address, ar: existing.address?.ar || address },
+          managers: { ...(existing.managers || {}), fa: managers, en: existing.managers?.en || managers, ar: existing.managers?.ar || managers },
+          note: { ...(existing.note || {}), fa: note, en: existing.note?.en || note, ar: existing.note?.ar || note }
+        };
+      }
+    } else {
+      state.agents.dealers.push({
         id: `dealer-${Date.now()}`,
-        visible: $("dealerVisible").checked,
+        visible,
         badge: { fa: badge, en: badge, ar: badge },
         title: { fa: title, en: title, ar: title },
         address: { fa: address, en: address, ar: address },
         managers: { fa: managers, en: managers, ar: managers },
         note: { fa: note, en: note, ar: note }
-      };
-      if (!Array.isArray(state.agents.dealers)) state.agents.dealers = [];
-      state.agents.dealers.push(newDealer);
-      state.agents.updatedAt = new Date().toISOString();
-
-      const agPath = state.config.github.agentsPath || "data/agents.json";
-      const commitSha = await commitChanges(
-        `cms(agents): add dealer ${newDealer.id} via /admin`,
-        [{ path: agPath, text: JSON.stringify(state.agents, null, 2) + "\n" }],
-        []
-      );
-      $("dealerForm").reset();
-      $("dealerModal").classList.add("hidden");
-      renderAgentsDashboard();
-      showToast("نمایندگی جدید اضافه و در گیت‌هاب ثبت شد!", "ok");
-      watchPagesDeployment(commitSha);
-    } catch (err) {
-      showToast(err.message || "خطا در افزودن نمایندگی", "error");
-    } finally {
-      state.busy = false;
-      btn.disabled = false;
-      btn.textContent = "افزودن و انتشار در گیت‌هاب";
+      });
     }
+
+    state.editingDealerId = null;
+    $("dealerForm").reset();
+    $("dealerModal").classList.add("hidden");
+    markPendingChange("agents");
+    renderAgentsDashboard();
+    showToast("تغییرات نمایندگی در لیست ثبت شد. برای اعمال نهایی دکمه بالا را بزنید.", "ok");
   }
 
-  async function saveProvinceSubmit(e) {
+  function saveProvinceSubmit(e) {
     e.preventDefault();
     if (state.busy) return;
     const name = $("provinceName").value.trim();
     const cities = $("provinceCities").value.trim();
-    const btn = $("saveProvinceBtn");
-    state.busy = true;
-    btn.disabled = true;
-    btn.textContent = "در حال ثبت...";
+    const visible = $("provinceVisible").checked;
 
-    try {
-      const newProv = {
+    if (!Array.isArray(state.agents.provinces)) state.agents.provinces = [];
+    if (state.editingProvinceId) {
+      const idx = state.agents.provinces.findIndex((pr) => pr.id === state.editingProvinceId);
+      if (idx >= 0) {
+        const existing = state.agents.provinces[idx];
+        state.agents.provinces[idx] = {
+          ...existing,
+          visible,
+          name: { ...(existing.name || {}), fa: name, en: existing.name?.en || name, ar: existing.name?.ar || name },
+          cities: { ...(existing.cities || {}), fa: cities, en: existing.cities?.en || cities, ar: existing.cities?.ar || cities }
+        };
+      }
+    } else {
+      state.agents.provinces.push({
         id: `prov-${Date.now()}`,
-        visible: $("provinceVisible").checked,
+        visible,
         name: { fa: name, en: name, ar: name },
         cities: { fa: cities, en: cities, ar: cities }
-      };
-      if (!Array.isArray(state.agents.provinces)) state.agents.provinces = [];
-      state.agents.provinces.push(newProv);
-      state.agents.updatedAt = new Date().toISOString();
+      });
+    }
 
-      const agPath = state.config.github.agentsPath || "data/agents.json";
-      const commitSha = await commitChanges(
-        `cms(agents): add province ${newProv.id} via /admin`,
-        [{ path: agPath, text: JSON.stringify(state.agents, null, 2) + "\n" }],
-        []
-      );
-      $("provinceForm").reset();
-      $("provinceModal").classList.add("hidden");
+    state.editingProvinceId = null;
+    $("provinceForm").reset();
+    $("provinceModal").classList.add("hidden");
+    markPendingChange("agents");
+    renderAgentsDashboard();
+    showToast("تغییرات استان در لیست ثبت شد. برای اعمال نهایی دکمه بالا را بزنید.", "ok");
+  }
+
+  function confirmDeleteTarget() {
+    if (state.busy || !state.deleteTarget) return;
+    const { type, id } = state.deleteTarget;
+    if (type === "dealer") {
+      state.agents.dealers = (state.agents.dealers || []).filter((d) => d.id !== id);
+      markPendingChange("agents");
       renderAgentsDashboard();
-      showToast("استان جدید به لیست پوشش اضافه شد!", "ok");
+      showToast("نمایندگی از لیست حذف شد. برای اعمال نهایی دکمه بالا را بزنید.");
+    } else if (type === "province") {
+      state.agents.provinces = (state.agents.provinces || []).filter((pr) => pr.id !== id);
+      markPendingChange("agents");
+      renderAgentsDashboard();
+      showToast("استان از لیست حذف شد. برای اعمال نهایی دکمه بالا را بزنید.");
+    }
+    $("deleteModal").classList.add("hidden");
+    state.deleteTarget = null;
+  }
+
+  async function applyAllPendingChanges() {
+    if (state.busy || (!state.dirtyProducts && !state.dirtyAgents)) return;
+    const applyBtn = $("applyAllChangesBtn");
+    const discardBtn = $("discardChangesBtn");
+    state.busy = true;
+    applyBtn.disabled = true;
+    discardBtn.disabled = true;
+    applyBtn.textContent = "در حال ارسال و ذخیره در گیت‌هاب...";
+
+    try {
+      const updates = [];
+      const parts = [];
+
+      if (state.dirtyProducts) {
+        for (const [filePath, bytes] of state.pendingImageFiles.entries()) {
+          updates.push({ path: filePath, bytes });
+        }
+        state.catalog.updatedAt = new Date().toISOString();
+        updates.push({
+          path: state.config.github.dataPath,
+          text: JSON.stringify(state.catalog, null, 2) + "\n"
+        });
+        for (const code of state.pendingProductHtmlCodes) {
+          const p = state.catalog.products.find((item) => item.code === code);
+          if (p) {
+            updates.push({
+              path: `products/${code.toLowerCase()}/index.html`,
+              text: buildProductDetailHtml(p)
+            });
+          }
+        }
+        updates.push({
+          path: state.config.github.sitemapPath,
+          text: buildSitemapXml(state.catalog.products)
+        });
+        parts.push("products");
+      }
+
+      if (state.dirtyAgents) {
+        state.agents.updatedAt = new Date().toISOString();
+        updates.push({
+          path: state.config.github.agentsPath || "data/agents.json",
+          text: JSON.stringify(state.agents, null, 2) + "\n"
+        });
+        parts.push("agents");
+      }
+
+      const commitSha = await commitChanges(`cms(${parts.join(",")}): apply ${state.pendingChangesCount} change(s) via /admin`, updates, []);
+      clearPendingState();
+      renderDashboard();
+      renderAgentsDashboard();
+      showToast("تمامی تغییرات با موفقیت روی گیت‌هاب ثبت شد!", "ok");
       watchPagesDeployment(commitSha);
     } catch (err) {
-      showToast(err.message || "خطا در افزودن استان", "error");
+      showToast(err.message || "خطا در ثبت تغییرات در گیت‌هاب", "error");
     } finally {
       state.busy = false;
-      btn.disabled = false;
-      btn.textContent = "افزودن و انتشار در گیت‌هاب";
+      discardBtn.disabled = false;
+      applyBtn.textContent = "✓ اعمال و ذخیره تغییرات روی سایت";
+      updatePendingBar();
     }
   }
 
-  async function confirmDeleteTarget() {
-    if (state.busy || !state.deleteTarget) return;
-    const { type, id } = state.deleteTarget;
-    const btn = $("confirmDeleteBtn");
+  async function discardAllPendingChanges() {
+    if (state.busy) return;
     state.busy = true;
-    btn.disabled = true;
-    btn.textContent = "در حال حذف...";
-
     try {
-      let commitSha = null;
-      if (type === "product") {
-        const slug = id.toLowerCase();
-        state.catalog.products = state.catalog.products.filter((p) => p.code !== id);
-        if (Array.isArray(state.catalog.featuredCodes)) {
-          state.catalog.featuredCodes = state.catalog.featuredCodes.filter((c) => c !== id);
-        }
-        state.catalog.updatedAt = new Date().toISOString();
-        commitSha = await commitChanges(
-          `cms(delete): remove ${id} via /admin`,
-          [
-            { path: state.config.github.dataPath, text: JSON.stringify(state.catalog, null, 2) + "\n" },
-            { path: state.config.github.sitemapPath, text: buildSitemapXml(state.catalog.products) }
-          ],
-          [`products/${slug}/index.html`]
-        );
-        renderDashboard();
-        showToast(`محصول ${id} به‌طور کامل حذف شد.`, "ok");
-      } else if (type === "dealer") {
-        state.agents.dealers = (state.agents.dealers || []).filter((d) => d.id !== id);
-        state.agents.updatedAt = new Date().toISOString();
-        const agPath = state.config.github.agentsPath || "data/agents.json";
-        commitSha = await commitChanges(
-          `cms(agents): remove dealer ${id} via /admin`,
-          [{ path: agPath, text: JSON.stringify(state.agents, null, 2) + "\n" }],
-          []
-        );
-        renderAgentsDashboard();
-        showToast("نمایندگی مورد نظر حذف شد.", "ok");
-      } else if (type === "province") {
-        state.agents.provinces = (state.agents.provinces || []).filter((pr) => pr.id !== id);
-        state.agents.updatedAt = new Date().toISOString();
-        const agPath = state.config.github.agentsPath || "data/agents.json";
-        commitSha = await commitChanges(
-          `cms(agents): remove province ${id} via /admin`,
-          [{ path: agPath, text: JSON.stringify(state.agents, null, 2) + "\n" }],
-          []
-        );
-        renderAgentsDashboard();
-        showToast("استان مورد نظر حذف شد.", "ok");
-      }
-
-      $("deleteModal").classList.add("hidden");
-      state.deleteTarget = null;
-      watchPagesDeployment(commitSha);
+      await loadCatalogFromGitHub();
+      clearPendingState();
+      renderDashboard();
+      renderAgentsDashboard();
+      showToast("تغییرات ذخیره‌نشده لغو و داده‌های اصلی بازگردانی شد.");
     } catch (err) {
-      showToast(err.message || "خطا در حذف مورد", "error");
+      showToast(err.message || "خطا در بازگردانی اطلاعات", "error");
     } finally {
       state.busy = false;
-      btn.disabled = false;
-      btn.textContent = "حذف کامل از گیت‌هاب";
+      updatePendingBar();
     }
   }
 
@@ -1292,6 +1375,7 @@ ${urlBlocks.join("\n")}
       throw new Error("توکن واردشده دسترسی نوشتن (Push) روی مخزن گیت‌هاب را ندارد.");
     }
     await loadCatalogFromGitHub();
+    clearPendingState();
     sessionStorage.setItem(SESSION_KEY, "1");
     $("loginView").classList.add("hidden");
     $("dashboardView").classList.remove("hidden");
@@ -1300,6 +1384,9 @@ ${urlBlocks.join("\n")}
   }
 
   async function init() {
+    if (window.location.search) {
+      history.replaceState(null, "", window.location.pathname);
+    }
     try {
       await loadConfig();
     } catch (err) {
@@ -1449,39 +1536,59 @@ ${urlBlocks.join("\n")}
     $("adminProductsList").addEventListener("change", (e) => {
       const chk = e.target.closest("[data-toggle-product-vis]");
       if (chk) {
-        toggleProductVisibility(chk.dataset.toggleProductVis, chk.checked, chk);
+        stageProductVisibility(chk.dataset.toggleProductVis, chk.checked);
       }
     });
 
-    $("addDealerBtn").addEventListener("click", () => $("dealerModal").classList.remove("hidden"));
+    $("showAllProductsBtn").addEventListener("click", () => stageBulkProductVisibility(true));
+    $("hideAllProductsBtn").addEventListener("click", () => stageBulkProductVisibility(false));
+
+    $("addDealerBtn").addEventListener("click", () => openDealerModal(null));
     $("closeDealerModalBtn").addEventListener("click", () => $("dealerModal").classList.add("hidden"));
     $("cancelDealerModalBtn").addEventListener("click", () => $("dealerModal").classList.add("hidden"));
     $("dealerForm").addEventListener("submit", saveDealerSubmit);
+    $("showAllDealersBtn").addEventListener("click", () => stageBulkAgentVisibility("dealer", true));
+    $("hideAllDealersBtn").addEventListener("click", () => stageBulkAgentVisibility("dealer", false));
 
-    $("addProvinceBtn").addEventListener("click", () => $("provinceModal").classList.remove("hidden"));
+    $("addProvinceBtn").addEventListener("click", () => openProvinceModal(null));
     $("closeProvinceModalBtn").addEventListener("click", () => $("provinceModal").classList.add("hidden"));
     $("cancelProvinceModalBtn").addEventListener("click", () => $("provinceModal").classList.add("hidden"));
     $("provinceForm").addEventListener("submit", saveProvinceSubmit);
+    $("showAllProvincesBtn").addEventListener("click", () => stageBulkAgentVisibility("province", true));
+    $("hideAllProvincesBtn").addEventListener("click", () => stageBulkAgentVisibility("province", false));
 
     $("adminDealersList").addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-dealer]");
+      if (editBtn) {
+        openDealerModal(editBtn.dataset.editDealer);
+        return;
+      }
       const delBtn = e.target.closest("[data-delete-dealer]");
       if (delBtn) openDeleteModal("dealer", delBtn.dataset.deleteDealer);
     });
 
     $("adminDealersList").addEventListener("change", (e) => {
       const chk = e.target.closest("[data-toggle-dealer-vis]");
-      if (chk) toggleAgentVisibility("dealer", chk.dataset.toggleDealerVis, chk.checked, chk);
+      if (chk) stageAgentVisibility("dealer", chk.dataset.toggleDealerVis, chk.checked);
     });
 
     $("adminProvincesList").addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-province]");
+      if (editBtn) {
+        openProvinceModal(editBtn.dataset.editProvince);
+        return;
+      }
       const delBtn = e.target.closest("[data-delete-province]");
       if (delBtn) openDeleteModal("province", delBtn.dataset.deleteProvince);
     });
 
     $("adminProvincesList").addEventListener("change", (e) => {
       const chk = e.target.closest("[data-toggle-province-vis]");
-      if (chk) toggleAgentVisibility("province", chk.dataset.toggleProvinceVis, chk.checked, chk);
+      if (chk) stageAgentVisibility("province", chk.dataset.toggleProvinceVis, chk.checked);
     });
+
+    $("applyAllChangesBtn").addEventListener("click", applyAllPendingChanges);
+    $("discardChangesBtn").addEventListener("click", discardAllPendingChanges);
 
     $("productForm").addEventListener("submit", saveProductSubmit);
     $("closeDeleteModalBtn").addEventListener("click", () => $("deleteModal").classList.add("hidden"));
