@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T12:20:54.441Z",
+  "updatedAt": "2026-12-13T12:23:44.400Z",
   "dealers": [
     {
       "id": "tehran-hq",
@@ -187,7 +187,7 @@
         "en": "Ahvaz, Dezful, Abadan, Mahshahr & Behbahan",
         "ar": "الأهواز، دزفول، عبادان، ماهشهر وبهبهان"
       },
-      "visible": false
+      "visible": true
     },
     {
       "id": "mazandaran-gilan",
