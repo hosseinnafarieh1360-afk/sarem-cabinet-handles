@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T12:04:22.266Z",
+  "updatedAt": "2026-12-13T12:05:50.090Z",
   "featuredCodes": [
     "S401",
     "S501",
@@ -315,7 +315,7 @@
           "labelEn": "All Finishes Studio"
         }
       ],
-      "visible": true
+      "visible": false
     },
     {
       "code": "S501",
