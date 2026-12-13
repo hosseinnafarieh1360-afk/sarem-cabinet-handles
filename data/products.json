@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T12:13:35.769Z",
+  "updatedAt": "2026-12-13T12:22:21.512Z",
   "featuredCodes": [
     "S401",
     "S501",
@@ -174,7 +174,7 @@
           "labelEn": "White"
         }
       ],
-      "visible": true
+      "visible": false
     },
     {
       "code": "S301",
@@ -1536,7 +1536,7 @@
           "labelEn": "Chrome"
         }
       ],
-      "visible": true
+      "visible": false
     },
     {
       "code": "S102",
@@ -1608,7 +1608,7 @@
           "labelEn": "White"
         }
       ],
-      "visible": true
+      "visible": false
     },
     {
       "code": "S103",
@@ -1758,7 +1758,7 @@
           "labelEn": "Black"
         }
       ],
-      "visible": true
+      "visible": false
     },
     {
       "code": "S105",
