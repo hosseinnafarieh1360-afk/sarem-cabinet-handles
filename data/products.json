@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T12:08:33.818Z",
+  "updatedAt": "2026-12-13T12:13:35.769Z",
   "featuredCodes": [
     "S401",
     "S501",
@@ -1070,7 +1070,7 @@
           "labelEn": "Complete Set Overview"
         }
       ],
-      "visible": true
+      "visible": false
     },
     {
       "code": "S404",
