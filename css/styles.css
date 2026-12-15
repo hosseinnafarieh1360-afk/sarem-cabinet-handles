@@ -689,6 +689,27 @@ html[dir="ltr"] .dir-arrow {
   border-color: var(--gold-primary);
 }
 
+.btn-catalog-download {
+  border-color: rgba(212, 175, 55, 0.45);
+  background: #17191B;
+  color: var(--text-primary);
+}
+
+.btn-catalog-download svg {
+  color: var(--gold-primary);
+  transition: transform var(--transition);
+}
+
+.btn-catalog-download:hover {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: var(--gold-primary);
+  color: var(--gold-bright);
+}
+
+.btn-catalog-download:hover svg {
+  transform: translateY(2px);
+}
+
 .btn-whatsapp {
   border-color: rgba(120, 168, 136, 0.48);
   background: #1A241E;
