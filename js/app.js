@@ -18,8 +18,9 @@
 
   const state = {
     lang: initialLang,
-    heroModel: "S10",
-    heroColor: "Golden",
+    heroModels: [],
+    heroModel: null,
+    heroColor: null,
     activeCategory: initialCat,
     searchQuery: "",
     cardColors: {},
@@ -27,10 +28,21 @@
   };
 
   function initStateFromCatalog() {
-    window.SAREM_PRODUCTS.forEach((p) => {
+    const allProds = window.SAREM_PRODUCTS || [];
+    const pool = allProds.filter((p) => p && p.visible !== false);
+    const shuffled = pool.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    state.heroModels = shuffled.slice(0, 6).map((p) => p.code);
+    state.heroModel = state.heroModels[0] || null;
+    state.heroColor = null;
+
+    allProds.forEach((p) => {
       const pdfList = (window.SAREM_PDF_PHOTOS && window.SAREM_PDF_PHOTOS[p.code]) || [];
       if (pdfList.length > 0) {
-        state.cardColors[p.code] = pdfList[0].colorKey || (p.colors && p.colors[0]) || "";
+        state.cardColors[p.code] = pdfList[0].colorKey || null;
       } else {
         const cols = Array.isArray(p.colors) && p.colors.length > 0 ? p.colors : ["Golden"];
         state.cardColors[p.code] = cols.includes("Golden") ? "Golden" : cols[0];
@@ -42,14 +54,14 @@
       if (dp) {
         const pdfList = (window.SAREM_PDF_PHOTOS && window.SAREM_PDF_PHOTOS[dp.code]) || [];
         const cols = Array.isArray(dp.colors) && dp.colors.length > 0 ? dp.colors : ["Golden"];
-        state.detailColor = pdfList.length > 0 ? pdfList[0].colorKey || cols[0] : cols.includes("Golden") ? "Golden" : cols[0];
+        state.detailColor = pdfList.length > 0 ? pdfList[0].colorKey || null : cols.includes("Golden") ? "Golden" : cols[0];
       }
     }
   }
 
   initStateFromCatalog();
 
-  const ASSET_VER = "20261209g";
+  const ASSET_VER = "20261230a";
 
   function assetUrl(relPath) {
     if (!relPath) return "";
@@ -322,7 +334,7 @@
   function renderProductCardHtml(p) {
     const pColors = Array.isArray(p.colors) && p.colors.length > 0 ? p.colors : ["Golden"];
     const pSizes = Array.isArray(p.sizes) ? p.sizes : [];
-    const activeColor = state.cardColors[p.code] || pColors[0];
+    const activeColor = state.cardColors[p.code] !== undefined ? state.cardColors[p.code] : pColors[0];
     const photos = getPhotosForProduct(p.code);
     const badgeLabel =
       photos.length > 0
@@ -475,22 +487,38 @@
     const svgBox = document.getElementById("heroSvgStage");
     const capEl = document.getElementById("heroShowcaseCaption");
     const swatchesEl = document.getElementById("heroSwatchesRow");
+    const tabsEl = document.getElementById("heroModelTabs");
     if (!svgBox || !capEl) return;
 
     const visibleProducts = getVisibleProducts();
+    if (!Array.isArray(state.heroModels) || state.heroModels.length === 0) {
+      const shuffled = visibleProducts.slice();
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      state.heroModels = shuffled.slice(0, 6).map((item) => item.code);
+    }
+    if (!state.heroModel || !visibleProducts.some((item) => item.code === state.heroModel)) {
+      state.heroModel = state.heroModels[0] || (visibleProducts[0] && visibleProducts[0].code) || null;
+      state.heroColor = null;
+    }
+
     const p = visibleProducts.find((item) => item.code === state.heroModel) || visibleProducts[0] || window.SAREM_PRODUCTS[0];
     if (!p) return;
     const photos = getPhotosForProduct(p.code);
-    if (photos.length > 0 && !photos.some((ph) => ph.colorKey === state.heroColor)) {
-      state.heroColor = photos[0].colorKey;
+    if (state.heroColor && photos.length > 0 && !photos.some((ph) => ph.colorKey === state.heroColor)) {
+      state.heroColor = null;
     }
 
     svgBox.innerHTML = renderVisualForColor(p.code, state.heroColor, true);
     capEl.textContent = `${p.name[state.lang]} — ${getColorLabel(state.heroColor)}`;
 
-    document.querySelectorAll("#heroModelTabs .model-tab").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.model === p.code);
-    });
+    if (tabsEl && state.heroModels.length > 0) {
+      tabsEl.innerHTML = state.heroModels
+        .map((code) => `<button type="button" class="model-tab ${code === p.code ? "active" : ""}" data-model="${code}">${code}</button>`)
+        .join("");
+    }
 
     if (swatchesEl) {
       const photoKeys = photos
@@ -1136,6 +1164,7 @@
         const btn = e.target.closest(".model-tab");
         if (!btn) return;
         state.heroModel = btn.dataset.model;
+        state.heroColor = null;
         renderHeroShowcase();
       });
     }
@@ -1220,7 +1249,8 @@
 
       const detailColorBtn = e.target.closest("[data-detail-color]");
       if (detailColorBtn) {
-        state.detailColor = detailColorBtn.dataset.detailColor;
+        const val = detailColorBtn.dataset.detailColor;
+        state.detailColor = !val || val === "null" ? null : val;
         renderProductDetailPage();
       }
     });
@@ -1291,8 +1321,152 @@
     await Promise.allSettled([prodPromise, agentsPromise]);
   }
 
+  // ---- Dual Theme (Light Default / Velvet Dark) + Scroll Progress + Glow Parallax ----
+  const STORAGE_THEME = "sarem_theme";
+  const savedTheme = localStorage.getItem(STORAGE_THEME);
+  const initialTheme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : "light";
+  document.documentElement.setAttribute("data-theme", initialTheme);
+
+  function updateThemeToggleUi(theme) {
+    const btn = document.getElementById("themeToggleBtn");
+    if (!btn) return;
+    const isDark = theme === "dark";
+    btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    btn.setAttribute("title", isDark ? "حالت روز" : "حالت شب");
+    btn.setAttribute("aria-label", isDark ? "تغییر به حالت روز" : "تغییر به حالت شب");
+  }
+
+  function injectThemeAndChrome() {
+    // 1. Thin 2px scroll progress bar
+    if (!document.getElementById("saremScrollProgress")) {
+      const bar = document.createElement("div");
+      bar.id = "saremScrollProgress";
+      bar.className = "sarem-scroll-progress";
+      bar.setAttribute("aria-hidden", "true");
+      bar.style.cssText = "position:fixed;top:0;left:0;right:0;height:2px;background:var(--accent,#5C3A47);z-index:9999;pointer-events:none;transform-origin:right center;transform:scaleX(0);";
+      document.body.prepend(bar);
+    }
+
+    // 2. Pill Sun/Moon toggle next to inquiry button in fixed header
+    const inquiryBtn = document.getElementById("openGlobalInquiryBtn");
+    if (inquiryBtn && !document.getElementById("themeToggleBtn")) {
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.id = "themeToggleBtn";
+      toggle.className = "theme-toggle-btn";
+      toggle.innerHTML =
+        '<svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>' +
+        '<svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      inquiryBtn.parentNode.insertBefore(toggle, inquiryBtn);
+      updateThemeToggleUi(document.documentElement.getAttribute("data-theme") || "light");
+      toggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        const next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem(STORAGE_THEME, next);
+        updateThemeToggleUi(next);
+        toggle.classList.remove("sarem-pulse");
+        void toggle.offsetWidth;
+        toggle.classList.add("sarem-pulse");
+      });
+    }
+  }
+
+  function animateSwap(el) {
+    if (!el) return;
+    el.classList.remove("sarem-swap");
+    void el.offsetWidth;
+    el.classList.add("sarem-swap");
+  }
+
+  function initScrollAndReveal() {
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const bar = document.getElementById("saremScrollProgress");
+
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / max));
+        if (bar) bar.style.transform = `scaleX(${progress})`;
+        if (!prefersReduced) {
+          // Subtle 0..16px vertical parallax on background radial glows
+          const shift = (progress * 16).toFixed(1);
+          document.documentElement.style.setProperty("--glow-shift", `${shift}px`);
+        }
+        ticking = false;
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const animGroups = [
+      { sel: ".hero-showcase, .showcase-card", cls: "sarem-anim-float", step: 120 },
+      { sel: ".hero-glass-copy, .section-header, .craft-card, .dealer-card, .pillar-card, .faq-item, .contact-card", cls: "sarem-anim-side", step: 100 },
+      { sel: ".home-cat-card, .cat-card, .stat-card", cls: "sarem-anim-scale", step: 90 },
+      { sel: ".palette-chip, .craft-badge, .dealer-badge", cls: "sarem-anim-pop", step: 55 },
+      { sel: ".product-card, .material-card, .feature-card, .reveal", cls: "sarem-anim-rise", step: 85 }
+    ];
+    const animClasses = ["sarem-anim-float", "sarem-anim-side", "sarem-anim-scale", "sarem-anim-pop", "sarem-anim-rise"];
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -28px 0px" }
+    );
+
+    function observeAll() {
+      animGroups.forEach((grp) => {
+        const nodes = document.querySelectorAll(grp.sel);
+        nodes.forEach((el, idx) => {
+          if (el.classList.contains("visible") || el.dataset.saremAnimBound === "1") return;
+          if (!animClasses.some((c) => el.classList.contains(c))) {
+            el.classList.add(grp.cls);
+          }
+          el.dataset.saremAnimBound = "1";
+          el.style.setProperty("--reveal-delay", `${(idx % 6) * grp.step}ms`);
+          if (prefersReduced) {
+            el.classList.add("visible");
+          } else {
+            obs.observe(el);
+          }
+        });
+      });
+    }
+
+    observeAll();
+    const mo = new MutationObserver(() => observeAll());
+    mo.observe(document.body, { childList: true, subtree: true });
+
+    // Subtle selection pulse & swap animation on interactive controls
+    document.addEventListener("click", (e) => {
+      const pill = e.target.closest(".cat-tab, .btn-card, .swatch-btn, .btn-outline-gold, .btn-catalog-download, .filter-btn, .cat-filter-btn, .model-tab, .modal-color-pill, .card-swatch-btn, .gallery-thumb-btn, .faq-item summary");
+      if (pill && !prefersReduced) {
+        pill.classList.remove("sarem-pulse");
+        void pill.offsetWidth;
+        pill.classList.add("sarem-pulse");
+      }
+      if (e.target.closest(".model-tab, [data-hero-color]")) {
+        animateSwap(document.getElementById("heroSvgStage"));
+      }
+      if (e.target.closest("[data-detail-color]")) {
+        animateSwap(document.getElementById("detailMainSvg"));
+      }
+    });
+  }
+
+  injectThemeAndChrome();
   bindEvents();
   applyLanguage();
+  initScrollAndReveal();
   loadCatalogJson().then(() => {
     applyLanguage();
   });

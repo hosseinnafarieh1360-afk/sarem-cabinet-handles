@@ -14,16 +14,16 @@ window.SAREM_I18N = {
     },
     home: {
       pageTitle: "دستگیره صارم | تولیدکننده عمده دستگیره کابینت و کمددیواری و یراق‌آلات صادراتی",
-      metaDesc: "گروه صنعتی صارم (دستگیره صارم)؛ تولیدکننده عمده یراق‌آلات و ۳۱ مدل دستگیره کابینت و کمددیواری با آلیاژ زاماک سنگین، پروفیل آلومینیوم و آبکاری PVD صادرکننده. خرید عمده دستگیره کابینت و صادرات دستگیره ساخت ایران.",
+      metaDesc: "گروه صنعتی صارم (دستگیره صارم)؛ تولیدکننده عمده یراق‌آلات و ۳۹ مدل دستگیره کابینت و کمددیواری با آلیاژ زاماک سنگین، پروفیل آلومینیوم و آبکاری PVD صادرکننده. خرید عمده دستگیره کابینت و صادرات دستگیره ساخت ایران.",
       eyebrow: "وب‌سایت رسمی گروه صنعتی صارم · کاتالوگ ۱۴۰۴ / ۲۰۲۵",
       titleLine1: "تولیدکننده تخصصی دستگیره کابینت",
       titleLine2: "و یراق‌آلات لوکس دکوراسیون",
       subtitle:
-        "گروه صنعتی صارم (SAREM) طراح و تولیدکننده ۳۱ مدل دستگیره خطی دوپیچ، تک‌پیچ، پروفیلی سری V، توکار و ترکیبی سنگی با آلیاژ زاماک، آلومینیوم و آبکاری PVD در ایران است.",
-      ctaCatalog: "مشاهده آرشیو ۳۱ محصول",
+        "گروه صنعتی صارم (SAREM) طراح و تولیدکننده ۳۹ مدل دستگیره خطی دوپیچ، تک‌پیچ، پروفیلی سری V، توکار و ترکیبی سنگی با آلیاژ زاماک، آلومینیوم و آبکاری PVD در ایران است.",
+      ctaCatalog: "مشاهده آرشیو ۳۹ محصول",
       ctaAgents: "شبکه نمایندگی‌های سراسر ایران",
       downloadCatalog: "دانلود کاتالوگ محصولات",
-      statModels: "۳۱",
+      statModels: "۳۹",
       statModelsLabel: "صفحه اختصاصی محصول",
       statColors: "۱۵+",
       statColorsLabel: "تنوع رنگ و آبکاری سطح",
@@ -37,18 +37,18 @@ window.SAREM_I18N = {
       featuredEyebrow: "مدل‌های شاخص کاتالوگ",
       featuredTitle: "منتخب دستگیره‌های پرکاربرد صارم",
       featuredLead: "برای مشاهده جدول سایزها، گالری کامل رنگ‌ها و استعلام قیمت هر مدل، وارد صفحه اختصاصی همان محصول شوید.",
-      viewAllProducts: "مشاهده همه ۳۱ محصول صارم",
+      viewAllProducts: "مشاهده همه ۳۹ محصول صارم",
       agentsBannerTitle: "خرید عمده در سراسر ایران از طریق نمایندگی‌های مجاز",
       agentsBannerDesc: "ساختار عرضه صارم غیرفروشگاهی است. برای استعلام نماینده استان خود یا درخواست همکاری عمده وارد صفحه نمایندگی‌ها شوید.",
       agentsBannerBtn: "ورود به صفحه نمایندگی‌ها"
     },
     catalog: {
-      pageTitle: "کاتالوگ دستگیره صارم | ۳۱ مدل دستگیره کابینت و کمددیواری عمده و صادراتی",
-      metaDesc: "آرشیو ۳۱ مدل دستگیره کابینت و کمددیواری گروه صنعتی صارم همراه با مشخصات فنی سایز پیچ تا پیچ (آکس)، آلیاژ زاماک سنگین و آبکاری PVD برای خرید عمده، طراحان دکوراسیون و صادرات.",
+      pageTitle: "کاتالوگ دستگیره صارم | ۳۹ مدل دستگیره کابینت و کمددیواری عمده و صادراتی",
+      metaDesc: "آرشیو ۳۹ مدل دستگیره کابینت و کمددیواری گروه صنعتی صارم همراه با مشخصات فنی سایز پیچ تا پیچ (آکس)، آلیاژ زاماک سنگین و آبکاری PVD برای خرید عمده، طراحان دکوراسیون و صادرات.",
       eyebrow: "آرشیو رسمی محصولات تولیدی",
       title: "کاتالوگ کامل دستگیره کابینت و کمد صارم",
       subtitle:
-        "تمامی ۳۱ مدل تولیدی گروه صنعتی صارم همراه با رنگ‌بندی و سایز آکس. با کلیک روی هر مدل، وارد صفحه اختصاصی همان دستگیره شامل گالری تمام رنگ‌ها و جدول ابعاد شوید.",
+        "تمامی ۳۹ مدل تولیدی گروه صنعتی صارم همراه با رنگ‌بندی و سایز آکس. با کلیک روی هر مدل، وارد صفحه اختصاصی همان دستگیره شامل گالری تمام رنگ‌ها و جدول ابعاد شوید.",
       searchPlaceholder: "جستجو با کد مدل (مثل S201، S401، V3) یا نام محصول...",
       allCategories: "همه محصولات",
       categories: {
@@ -154,7 +154,7 @@ window.SAREM_I18N = {
         {
           num: "۰۳",
           title: "طیف کامل سبک‌های مدرن تا کلاسیک",
-          text: "تولید ۳۱ مدل رسمی شامل دستگیره‌های خطی دوپیچ، تک‌پیچ، شاخه‌ای سری V مخصوص کمد دیواری، مدل‌های توکار و دستگیره‌های ترکیبی با سنگ."
+          text: "تولید ۳۹ مدل رسمی شامل دستگیره‌های خطی دوپیچ، تک‌پیچ، شاخه‌ای سری V مخصوص کمد دیواری، مدل‌های توکار و دستگیره‌های ترکیبی با سنگ."
         }
       ],
       craftEyebrow: "متریال و پوشش‌دهی",
@@ -253,8 +253,8 @@ window.SAREM_I18N = {
       titleLine1: "Specialized Manufacturer of",
       titleLine2: "Luxury Cabinet Handles & Hardware",
       subtitle:
-        "SAREM Industrial Group designs and manufactures 31 official models of linear two-screw pulls, single-screw knobs, V-series aluminum profiles, flush handles, and stone-inlaid hardware with PVD finishes in Iran.",
-      ctaCatalog: "Browse All 31 Products",
+        "SAREM Industrial Group designs and manufactures 39 official models of linear two-screw pulls, single-screw knobs, V-series aluminum profiles, flush handles, and stone-inlaid hardware with PVD finishes in Iran.",
+      ctaCatalog: "Browse All 39 Products",
       ctaAgents: "Authorized Dealers Network",
       downloadCatalog: "Download Product Catalog",
       statModels: "31",
@@ -282,7 +282,7 @@ window.SAREM_I18N = {
       eyebrow: "OFFICIAL MANUFACTURED ARCHIVE",
       title: "Complete SAREM Cabinet Hardware Catalog",
       subtitle:
-        "Explore all 31 official SAREM models. Click any product to open its dedicated specification page with size table, color finishes, and complete real-photo gallery.",
+        "Explore all 39 official SAREM models. Click any product to open its dedicated specification page with size table, color finishes, and complete real-photo gallery.",
       searchPlaceholder: "Search by model code (e.g. S201, S401, V3) or name...",
       allCategories: "All Products",
       categories: {
@@ -387,7 +387,7 @@ window.SAREM_I18N = {
         },
         {
           num: "03",
-          title: "31 Official Modern to Classic Models",
+          title: "39 Official Modern to Classic Models",
           text: "Complete portfolio spanning linear two-screw pulls, single-screw knobs, V-series wardrobe profiles, flush handles, and stone-inlaid designs."
         }
       ],
@@ -482,16 +482,16 @@ window.SAREM_I18N = {
     },
     home: {
       pageTitle: "مقابض صارم | مصنع مقابض خزانة المطبخ والدواليب بالجملة والتصدير — مجموعة صارم الصناعية",
-      metaDesc: "مجموعة صارم الصناعية (مقابض صارم)؛ مصنع ومصدّر متخصص لـ ٣١ موديلاً من مقابض خزانة المطبخ والدواليب من سبيكة الزاماك الثقيلة والألمنيوم بطلاء PVD للتصدير وتجار الجملة.",
+      metaDesc: "مجموعة صارم الصناعية (مقابض صارم)؛ مصنع ومصدّر متخصص لـ ٣٩ موديلاً من مقابض خزانة المطبخ والدواليب من سبيكة الزاماك الثقيلة والألمنيوم بطلاء PVD للتصدير وتجار الجملة.",
       eyebrow: "الموقع الرسمي لمجموعة صارم الصناعية · كتالوج ٢٠٢٥ / ١٤٠٤",
       titleLine1: "المصنّع المتخصص لمقابض الخزائن",
       titleLine2: "وإكسسوارات الديكور الفاخرة",
       subtitle:
-        "تُصمّم مجموعة صارم الصناعية (SAREM) وتُنتج ٣١ موديلاً رسمياً من المقابض الخطية، مقابض المسمار الواحد والخطافات، مقابض الألمنيوم سلسلة V، المقابض المخفية والموديلات الحجرية بطلاء PVD المقاوم.",
-      ctaCatalog: "تصفح جميع الـ ٣١ موديلاً",
+        "تُصمّم مجموعة صارم الصناعية (SAREM) وتُنتج ٣٩ موديلاً رسمياً من المقابض الخطية، مقابض المسمار الواحد والخطافات، مقابض الألمنيوم سلسلة V، المقابض المخفية والموديلات الحجرية بطلاء PVD المقاوم.",
+      ctaCatalog: "تصفح جميع الـ ٣٩ موديلاً",
       ctaAgents: "شبكة الوكلاء المعتمدين",
       downloadCatalog: "تحميل كتالوج المنتجات",
-      statModels: "٣١",
+      statModels: "٣٩",
       statModelsLabel: "صفحة منتج مخصصة",
       statColors: "١٥+",
       statColorsLabel: "لوناً وتشطيباً سطحياً",
@@ -505,18 +505,18 @@ window.SAREM_I18N = {
       featuredEyebrow: "موديلات مختارة",
       featuredTitle: "أبرز مقابض الخزائن والأزرار من صارم",
       featuredLead: "افتح صفحة أي منتج لاستعراض جدول المقاسات، معرض الصور لجميع الألوان، وقنوات التواصل المباشرة.",
-      viewAllProducts: "عرض جميع الـ ٣١ موديلاً",
+      viewAllProducts: "عرض جميع الـ ٣٩ موديلاً",
       agentsBannerTitle: "توريد الجملة عبر شبكة الوكلاء المعتمدين",
       agentsBannerDesc: "صارم مصنع غير مخصص للبيع بالتجزئة. تواصل مع قسم المبيعات أو زر صفحة الوكلاء لتحديد الموزع المعتمد.",
       agentsBannerBtn: "الدخول إلى صفحة الوكلاء"
     },
     catalog: {
-      pageTitle: "كتالوج مقابض صارم | ٣١ موديلاً من مقابض خزانة المطبخ والدواليب بالجملة والتصدير",
-      metaDesc: "كتالوج مجموعة صارم الصناعية الكامل لـ ٣١ موديلاً من مقابض خزانة المطبخ والدواليب مع المقاسات من مسمار إلى مسمار، سبيكة الزاماك الثقيلة وطلاء PVD التصديري.",
+      pageTitle: "كتالوج مقابض صارم | ٣٩ موديلاً من مقابض خزانة المطبخ والدواليب بالجملة والتصدير",
+      metaDesc: "كتالوج مجموعة صارم الصناعية الكامل لـ ٣٩ موديلاً من مقابض خزانة المطبخ والدواليب مع المقاسات من مسمار إلى مسمار، سبيكة الزاماك الثقيلة وطلاء PVD التصديري.",
       eyebrow: "الأرشيف الرسمي للمنتجات المصنّعة",
       title: "الكتالوج الكامل لمقابض وإكسسوارات خزائن صارم",
       subtitle:
-        "استعرض جميع الـ ٣١ موديلاً رسمياً من مجموعة صارم مع الألوان والمقاسات. اضغط على أي موديل لفتح صفحته المخصصة وجدول المواصفات الفنية.",
+        "استعرض جميع الـ ٣٩ موديلاً رسمياً من مجموعة صارم مع الألوان والمقاسات. اضغط على أي موديل لفتح صفحته المخصصة وجدول المواصفات الفنية.",
       searchPlaceholder: "ابحث برمز الموديل (مثل S201، S401، V3) أو الاسم...",
       allCategories: "جميع المنتجات",
       categories: {
@@ -621,7 +621,7 @@ window.SAREM_I18N = {
         },
         {
           num: "٠٣",
-          title: "٣١ موديلاً رسمياً من الحديث إلى الكلاسيكي",
+          title: "٣٩ موديلاً رسمياً من الحديث إلى الكلاسيكي",
           text: "تشكيلة متكاملة تشمل المقابض الخطية بمسمارين، مقابض المسمار الواحد والخطافات، سلسلة V للدواليب الطويلة، المخفية والحجرية."
         }
       ],
