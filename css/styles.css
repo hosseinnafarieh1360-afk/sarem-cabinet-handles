@@ -4303,3 +4303,154 @@ html[data-theme="dark"] .social-pill--tg svg {
   color: var(--accent) !important;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
 }
+
+
+/* ==========================================================================
+   QA Fixes: Desktop/Mobile Header, Opaque Drawer, Dark Mode Contrast,
+   RTL Search Padding, Balanced Dealers Grid & Remaining Rounded Corners
+   ========================================================================== */
+
+/* 1. Hide hamburger button on desktop cleanly */
+@media (min-width: 1025px) {
+  .mobile-menu-btn,
+  #mobileMenuBtn {
+    display: none !important;
+  }
+}
+
+/* 2. Mobile header inquiry button shows crisp phone icon cleanly */
+@media (max-width: 640px) {
+  .btn-inquiry-header,
+  #openGlobalInquiryBtn {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+  }
+  .btn-inquiry-header span,
+  #openGlobalInquiryBtn span {
+    display: none !important;
+  }
+  .btn-inquiry-header svg,
+  #openGlobalInquiryBtn svg {
+    display: block !important;
+    width: 18px !important;
+    height: 18px !important;
+    flex-shrink: 0 !important;
+  }
+  .header-topbar {
+    padding: 4px 0 !important;
+  }
+  .topbar-brand-note {
+    font-size: 9px !important;
+    letter-spacing: 0.04em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 58% !important;
+  }
+  .topbar-lang-btn {
+    padding: 2px 6px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* 3. Opaque Frosted Mobile Nav Drawer (no bleed-through) */
+.mobile-nav {
+  background: rgba(248, 246, 244, 0.97) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.16) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  z-index: 950 !important;
+}
+
+html[data-theme="dark"] .mobile-nav {
+  background: rgba(19, 16, 20, 0.97) !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* 4. Dark Mode Contrast Fixes */
+html[data-theme="dark"] .topbar-lang-btn {
+  color: var(--text-muted) !important;
+}
+html[data-theme="dark"] .topbar-lang-btn.active {
+  color: var(--accent) !important;
+  border-bottom-color: var(--accent) !important;
+}
+html[data-theme="dark"] .showcase-card {
+  background: var(--card-glass) !important;
+  border-color: var(--border-color) !important;
+}
+html[data-theme="dark"] .showcase-title,
+html[data-theme="dark"] .hero-photo-caption,
+html[data-theme="dark"] .modal-active-finish,
+html[data-theme="dark"] .card-title {
+  color: var(--text-primary) !important;
+}
+html[data-theme="dark"] .showcase-hint,
+html[data-theme="dark"] .card-desc {
+  color: var(--text-muted) !important;
+}
+html[data-theme="dark"] .swatch-btn {
+  border-color: rgba(246, 242, 238, 0.28) !important;
+}
+html[data-theme="dark"] .hero-svg-stage img,
+html[data-theme="dark"] .detail-main-svg img,
+html[data-theme="dark"] .card-img-box img,
+html[data-theme="dark"] .gallery-thumb-svg img {
+  opacity: 1 !important;
+  filter: none !important;
+}
+html[data-theme="dark"] .btn-card:not(.btn-card--gold) {
+  color: var(--text-primary) !important;
+  border-color: rgba(246, 242, 238, 0.22) !important;
+}
+
+/* 5. RTL Search Icon Clearance (prevent placeholder/text overlap) */
+html[dir="rtl"] #catalogSearch,
+html[dir="rtl"] .catalog-search-input,
+html[dir="rtl"] input[type="search"] {
+  padding-right: 2.9rem !important;
+  padding-left: 1.15rem !important;
+}
+html[dir="ltr"] #catalogSearch,
+html[dir="ltr"] .catalog-search-input,
+html[dir="ltr"] input[type="search"] {
+  padding-left: 2.9rem !important;
+  padding-right: 1.15rem !important;
+}
+
+/* 6. Balanced /agents/ Dealers Grid (no empty left column for 2 cards) */
+.dealers-grid {
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)) !important;
+}
+
+/* 7. Round Remaining Product Detail Caption, Thumbnails & Inquiry Box */
+.modal-active-finish,
+.hero-photo-caption {
+  border-radius: 9999px !important;
+  padding: 0.42rem 1rem !important;
+  border: 1px solid var(--border-color) !important;
+  background: var(--card-glass-strong) !important;
+  color: var(--text-primary) !important;
+}
+
+.gallery-thumb-btn,
+.gallery-thumb-svg {
+  border-radius: 14px !important;
+}
+
+.modal-inquiry-box,
+.detail-inquiry-box,
+.product-inquiry-card,
+.detail-actions-box {
+  border-radius: 20px !important;
+  border: 1px solid var(--border-color) !important;
+  background: var(--card-glass) !important;
+}

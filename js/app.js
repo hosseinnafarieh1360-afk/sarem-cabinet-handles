@@ -61,7 +61,7 @@
 
   initStateFromCatalog();
 
-  const ASSET_VER = "20261230a";
+  const ASSET_VER = "20261231a";
 
   function assetUrl(relPath) {
     if (!relPath) return "";
@@ -790,7 +790,7 @@
         badge: "همکاری و اعطای نمایندگی",
         title: "درخواست اخذ نمایندگی فروش صارم",
         address: "ویژه پخش‌کنندگان معتبر یراق‌آلات کابینت در سراسر کشور",
-        managers: "شرایط همکاری عمده و تأمین مستمر سبد کامل ۳۱ مدل صارم",
+        managers: "شرایط همکاری عمده و تأمین مستمر سبد کامل ۳۹ مدل صارم",
         note: "مجموعه‌های فعال در زمینه توزیع یراق‌آلات دکوراسیون می‌توانند جهت بررسی شرایط اخذ نمایندگی با دپارتمان فروش تماس بگیرند."
       }
     ];
@@ -836,7 +836,7 @@
         badge: "شراكة الوكالة المعتمدة",
         title: "طلب اعتماد وكالة مبيعات صارم",
         address: "متاح للموزعين المعتمدين لإكسسوارات الخزائن",
-        managers: "دعم كامل لمجموعة الـ ٣١ موديلاً بشروط الجملة",
+        managers: "دعم كامل لمجموعة الـ ٣٩ موديلاً بشروط الجملة",
         note: "يمكن لشركات التوزيع المتخصصة التواصل مع قسم المبيعات لمناقشة شروط الوكالة."
       }
     ];
@@ -1424,6 +1424,7 @@
     );
 
     function observeAll() {
+      const vh = window.innerHeight || 800;
       animGroups.forEach((grp) => {
         const nodes = document.querySelectorAll(grp.sel);
         nodes.forEach((el, idx) => {
@@ -1433,7 +1434,9 @@
           }
           el.dataset.saremAnimBound = "1";
           el.style.setProperty("--reveal-delay", `${(idx % 6) * grp.step}ms`);
-          if (prefersReduced) {
+          const rect = el.getBoundingClientRect();
+          const inView = rect.top < vh + 40 && rect.bottom > -40;
+          if (prefersReduced || inView) {
             el.classList.add("visible");
           } else {
             obs.observe(el);
