@@ -6,6 +6,22 @@
   const root = document.body.dataset.root || ".";
   const detailCode = document.body.dataset.product || "";
 
+  // ---- GA4 / GTM Event Tracking Helper ----
+  window.dataLayer = window.dataLayer || [];
+  function trackEvent(eventName, extra = {}) {
+    const payload = {
+      product_code: extra.product_code || detailCode || "",
+      page_path: window.location.pathname + window.location.search,
+      ...extra
+    };
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, payload);
+    } else {
+      window.dataLayer.push({ event: eventName, ...payload });
+    }
+  }
+  window.saremTrackEvent = trackEvent;
+
   const urlParams = new URLSearchParams(window.location.search);
   const initialCat = urlParams.get("cat") || "all";
   const paramLang = urlParams.get("lang");
@@ -1076,6 +1092,7 @@
 
   function openInquiryModal(code = null) {
     setMobileNavOpen(false);
+    trackEvent("open_price_modal", { product_code: code || detailCode || "" });
     const modal = document.getElementById("inquiryModal");
     if (!modal) return;
     const p = code ? window.SAREM_PRODUCTS.find((item) => item.code === code) : null;
@@ -1494,15 +1511,33 @@
     };
     if (agentWaBtn) {
       agentWaBtn.addEventListener("click", () => {
+        trackEvent("click_whatsapp", { link_url: "https://wa.me/989121200508" });
         window.open(`https://wa.me/989121200508?text=${encodeURIComponent(buildAgentMsg())}`, "_blank", "noopener,noreferrer");
       });
     }
     if (agentTgBtn) {
       agentTgBtn.addEventListener("click", () => {
+        trackEvent("click_telegram", { link_url: "https://t.me/dastgire_sarem" });
         window.open("https://t.me/dastgire_sarem", "_blank", "noopener,noreferrer");
       });
     }
   }
+
+  // ---- Global GA4 CTA Tracking ----
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("a, button");
+    if (!el) return;
+    const href = (el.getAttribute("href") || "").trim();
+    if (href.startsWith("tel:")) {
+      trackEvent("click_phone", { phone_number: href.replace(/^tel:/, "") });
+    } else if (/wa\.me\//i.test(href)) {
+      trackEvent("click_whatsapp", { link_url: href });
+    } else if (/t\.me\//i.test(href)) {
+      trackEvent("click_telegram", { link_url: href });
+    } else if (el.classList.contains("btn-catalog-download") || /export=download/i.test(href)) {
+      trackEvent("download_catalog", { link_url: href });
+    }
+  });
 
   injectThemeAndChrome();
   bindEvents();
