@@ -4677,3 +4677,59 @@ html[dir="ltr"] input[type="search"] {
   min-width: 0 !important;
   overflow-wrap: break-word !important;
 }
+
+
+/* ==========================================================================
+   Final Polish: 100% Opaque Mobile Drawer, Clean Topbar & Uniform Form Select
+   ========================================================================== */
+.mobile-nav {
+  background: #F8F6F4 !important;
+}
+
+html[data-theme="dark"] .mobile-nav {
+  background: #131014 !important;
+}
+
+@media (max-width: 640px) {
+  .header-topbar {
+    min-height: 30px !important;
+    padding: 4px 0 !important;
+    overflow: visible !important;
+  }
+  .topbar-inner {
+    overflow: visible !important;
+    align-items: center !important;
+  }
+  .topbar-brand-note {
+    font-size: 8.5px !important;
+    max-width: 52% !important;
+    direction: ltr !important;
+    text-align: left !important;
+  }
+  .topbar-langs {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    flex-shrink: 0 !important;
+  }
+  .topbar-lang-btn {
+    padding: 3px 7px !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    border-bottom: none !important;
+  }
+  .topbar-lang-btn.active {
+    background: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    border-bottom: none !important;
+  }
+}
+
+.agents-request-form .catalog-search-input,
+.agents-request-form select.catalog-search-input {
+  height: 44px !important;
+  min-height: 44px !important;
+  padding-block: 0 !important;
+  line-height: 44px !important;
+  white-space: nowrap !important;
+}

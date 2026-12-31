@@ -219,6 +219,12 @@ window.SAREM_I18N = {
       ]
     },
     inquiryDialog: {
+      card1Role: "فروش عمده",
+      card1Name: "اسماعیلی",
+      card2Role: "امور نمایندگی‌ها",
+      card2Name: "اکبری",
+      card3Role: "دفتر مرکزی و صادرات",
+      card3Name: "گروه صنعتی صارم",
       title: "استعلام قیمت و ارتباط با واحد فروش صارم",
       subtitle: "این وب‌سایت فروشگاهی نیست. برای دریافت قیمت عمده، کاتالوگ کامل و معرفی نمایندگی مجاز استان خود، یکی از راه‌های زیر را انتخاب کنید:",
       salesPerson: "فروش: اسماعیلی (09121134673) · نمایندگی‌ها: اکبری (09121200508)",
@@ -453,6 +459,12 @@ window.SAREM_I18N = {
       ]
     },
     inquiryDialog: {
+      card1Role: "Wholesale Sales",
+      card1Name: "Mr. Esmaeili",
+      card2Role: "Dealer Relations",
+      card2Name: "Mr. Akbari",
+      card3Role: "Head Office & Export",
+      card3Name: "SAREM Industrial Group",
       title: "Price Inquiry & Direct Sales Contact",
       subtitle: "SAREM is a manufacturer (non-retail). For wholesale pricing, stock availability, or your nearest authorized dealer, connect directly via:",
       salesPerson: "Sales: Esmaeili (09121134673) · Dealers: Akbari (09121200508)",
@@ -687,6 +699,12 @@ window.SAREM_I18N = {
       ]
     },
     inquiryDialog: {
+      card1Role: "مبيعات الجملة",
+      card1Name: "السيد إسماعيلي",
+      card2Role: "شؤون الوكلاء",
+      card2Name: "السيد أكبري",
+      card3Role: "المكتب الرئيسي والتصدير",
+      card3Name: "مجموعة صارم الصناعية",
       title: "استعلام الأسعار والتواصل المباشر مع مبيعات صارم",
       subtitle: "الموقع تعريفي غير مخصص للتجزئة. لأسعار الجملة والوكلاء، اختر وسيلة التواصل المناسبة:",
       salesPerson: "المبيعات: إسماعيلي (09121134673) · الوكلاء: أكبري (09121200508)",
