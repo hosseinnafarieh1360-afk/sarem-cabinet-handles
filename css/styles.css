@@ -4454,3 +4454,86 @@ html[dir="ltr"] input[type="search"] {
   border: 1px solid var(--border-color) !important;
   background: var(--card-glass) !important;
 }
+
+
+/* ==========================================================================
+   3-Card Inquiry Modal & Agents Request Form
+   ========================================================================== */
+.inquiry-cards-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 0.85rem !important;
+  margin-top: 1rem !important;
+}
+
+.inquiry-contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  background: var(--card-glass-strong);
+  border: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.inquiry-card-role {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.inquiry-card-name {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inquiry-card-phone {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  margin: 0.15rem 0 0.45rem;
+}
+
+.inquiry-card-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.inquiry-pill {
+  padding: 7px 16px !important;
+  font-size: 12.5px !important;
+}
+
+.agents-form-box {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem !important;
+}
+
+.agents-form-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+}
+
+.agents-request-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.agents-request-form select.catalog-search-input {
+  appearance: auto;
+  cursor: pointer;
+}
+
+.agents-form-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}

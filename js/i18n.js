@@ -15,7 +15,7 @@ window.SAREM_I18N = {
     home: {
       pageTitle: "دستگیره صارم | تولیدکننده عمده دستگیره کابینت و کمددیواری و یراق‌آلات صادراتی",
       metaDesc: "گروه صنعتی صارم (دستگیره صارم)؛ تولیدکننده عمده یراق‌آلات و ۳۹ مدل دستگیره کابینت و کمددیواری با آلیاژ زاماک سنگین، پروفیل آلومینیوم و آبکاری PVD صادرکننده. خرید عمده دستگیره کابینت و صادرات دستگیره ساخت ایران.",
-      eyebrow: "وب‌سایت رسمی گروه صنعتی صارم · کاتالوگ ۱۴۰۴ / ۲۰۲۵",
+      eyebrow: "وب‌سایت رسمی گروه صنعتی صارم · کاتالوگ ۱۴۰۵ / ۲۰۲۶",
       titleLine1: "تولیدکننده تخصصی دستگیره کابینت",
       titleLine2: "و یراق‌آلات لوکس دکوراسیون",
       subtitle:
@@ -25,7 +25,7 @@ window.SAREM_I18N = {
       downloadCatalog: "دانلود کاتالوگ محصولات",
       statModels: "۳۹",
       statModelsLabel: "صفحه اختصاصی محصول",
-      statColors: "۱۵+",
+      statColors: "۱۵",
       statColorsLabel: "تنوع رنگ و آبکاری سطح",
       statLocation: "سراسر ایران",
       statLocationLabel: "عرضه از طریق نمایندگی‌های مجاز",
@@ -259,7 +259,7 @@ window.SAREM_I18N = {
       downloadCatalog: "Download Product Catalog",
       statModels: "31",
       statModelsLabel: "Dedicated Product Pages",
-      statColors: "15+",
+      statColors: "15",
       statColorsLabel: "Metallic & Stone Finishes",
       statLocation: "Iran-Wide",
       statLocationLabel: "Supplied via Authorized Dealers",
@@ -409,7 +409,7 @@ window.SAREM_I18N = {
         {
           badge: "PVD & PLATING",
           title: "Electrochemical Plating & PVD",
-          text: "Durable coatings across 15 curated finishes including Black, Golden, Golden Black, Golden White, Olive, Satin, Chrome, Gray, and Dingy Gray."
+          text: "Durable coatings across 15 curated finishes including Black, Golden, Golden Black, Golden White, Olive, Satin, Chrome, Gray, and Smoked Gray."
         }
       ],
       paletteTitle: "Official SAREM Finish Spectrum",
@@ -493,7 +493,7 @@ window.SAREM_I18N = {
       downloadCatalog: "تحميل كتالوج المنتجات",
       statModels: "٣٩",
       statModelsLabel: "صفحة منتج مخصصة",
-      statColors: "١٥+",
+      statColors: "١٥",
       statColorsLabel: "لوناً وتشطيباً سطحياً",
       statLocation: "تغطية شاملة",
       statLocationLabel: "التوريد عبر الوكلاء المعتمدين",

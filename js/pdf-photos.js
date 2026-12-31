@@ -587,10 +587,10 @@ window.SAREM_PDF_PHOTOS = {
       "labelEn": "Black"
     },
     {
-      "src": "assets/products/S404/color-dingy-gray.webp",
-      "colorKey": "Dingy Gray",
+      "src": "assets/products/S404/color-smoked-gray.webp",
+      "colorKey": "Smoked Gray",
       "labelFa": "دودی",
-      "labelEn": "Dingy Gray"
+      "labelEn": "Smoked Gray"
     },
     {
       "src": "assets/products/S404/color-olive.webp",
@@ -755,10 +755,10 @@ window.SAREM_PDF_PHOTOS = {
       "labelEn": "Main View · Sizes"
     },
     {
-      "src": "assets/products/S10/color-dingy-gray.webp",
-      "colorKey": "Dingy Gray",
+      "src": "assets/products/S10/color-smoked-gray.webp",
+      "colorKey": "Smoked Gray",
       "labelFa": "دودی",
-      "labelEn": "Dingy Gray"
+      "labelEn": "Smoked Gray"
     },
     {
       "src": "assets/products/S10/color-olive.webp",
@@ -923,10 +923,10 @@ window.SAREM_PDF_PHOTOS = {
       "labelEn": "Chrome"
     },
     {
-      "src": "assets/products/S103/color-dingy-gray.webp",
-      "colorKey": "Dingy Gray",
+      "src": "assets/products/S103/color-smoked-gray.webp",
+      "colorKey": "Smoked Gray",
       "labelFa": "دودی",
-      "labelEn": "Dingy Gray"
+      "labelEn": "Smoked Gray"
     },
     {
       "src": "assets/products/S103/color-golden.webp",
@@ -1081,10 +1081,10 @@ window.SAREM_PDF_PHOTOS = {
       "labelEn": "Black"
     },
     {
-      "src": "assets/products/S107/color-dingy-gray.webp",
-      "colorKey": "Dingy Gray",
+      "src": "assets/products/S107/color-smoked-gray.webp",
+      "colorKey": "Smoked Gray",
       "labelFa": "دودی",
-      "labelEn": "Dingy Gray"
+      "labelEn": "Smoked Gray"
     },
     {
       "src": "assets/products/S107/color-olive.webp",

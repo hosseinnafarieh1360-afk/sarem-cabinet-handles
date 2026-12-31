@@ -43,9 +43,9 @@ window.SAREM_COLORS = {
     "ar": "رمادي",
     "swatch": "linear-gradient(135deg, #9ca1ab 0%, #646870 55%, #31343a 100%)"
   },
-  "Dingy Gray": {
+  "Smoked Gray": {
     "fa": "دودی",
-    "en": "Dingy Gray",
+    "en": "Smoked Gray",
     "ar": "دخاني",
     "swatch": "linear-gradient(135deg, #747882 0%, #3d4047 55%, #17181c 100%)"
   },
@@ -1183,7 +1183,7 @@ window.SAREM_PRODUCTS = [
     ],
     "colors": [
       "Black",
-      "Dingy Gray",
+      "Smoked Gray",
       "Olive",
       "Golden",
       "Chrome",
@@ -1204,10 +1204,10 @@ window.SAREM_PRODUCTS = [
         "labelEn": "Black"
       },
       {
-        "src": "assets/products/S404/color-dingy-gray.webp",
-        "colorKey": "Dingy Gray",
+        "src": "assets/products/S404/color-smoked-gray.webp",
+        "colorKey": "Smoked Gray",
         "labelFa": "دودی",
-        "labelEn": "Dingy Gray"
+        "labelEn": "Smoked Gray"
       },
       {
         "src": "assets/products/S404/color-olive.webp",
@@ -1561,7 +1561,7 @@ window.SAREM_PRODUCTS = [
       "تک‌پیچ"
     ],
     "colors": [
-      "Dingy Gray",
+      "Smoked Gray",
       "Olive",
       "White",
       "Golden",
@@ -1576,10 +1576,10 @@ window.SAREM_PRODUCTS = [
         "labelEn": "Main View · Sizes"
       },
       {
-        "src": "assets/products/S10/color-dingy-gray.webp",
-        "colorKey": "Dingy Gray",
+        "src": "assets/products/S10/color-smoked-gray.webp",
+        "colorKey": "Smoked Gray",
         "labelFa": "دودی",
-        "labelEn": "Dingy Gray"
+        "labelEn": "Smoked Gray"
       },
       {
         "src": "assets/products/S10/color-olive.webp",
@@ -1819,7 +1819,7 @@ window.SAREM_PRODUCTS = [
       "Black",
       "Olive",
       "Chrome",
-      "Dingy Gray",
+      "Smoked Gray",
       "Golden",
       "Satin"
     ],
@@ -1849,10 +1849,10 @@ window.SAREM_PRODUCTS = [
         "labelEn": "Chrome"
       },
       {
-        "src": "assets/products/S103/color-dingy-gray.webp",
-        "colorKey": "Dingy Gray",
+        "src": "assets/products/S103/color-smoked-gray.webp",
+        "colorKey": "Smoked Gray",
         "labelFa": "دودی",
-        "labelEn": "Dingy Gray"
+        "labelEn": "Smoked Gray"
       },
       {
         "src": "assets/products/S103/color-golden.webp",
@@ -2122,7 +2122,7 @@ window.SAREM_PRODUCTS = [
     ],
     "colors": [
       "Black",
-      "Dingy Gray",
+      "Smoked Gray",
       "Olive",
       "Golden",
       "Chrome",
@@ -2142,10 +2142,10 @@ window.SAREM_PRODUCTS = [
         "labelEn": "Black"
       },
       {
-        "src": "assets/products/S107/color-dingy-gray.webp",
-        "colorKey": "Dingy Gray",
+        "src": "assets/products/S107/color-smoked-gray.webp",
+        "colorKey": "Smoked Gray",
         "labelFa": "دودی",
-        "labelEn": "Dingy Gray"
+        "labelEn": "Smoked Gray"
       },
       {
         "src": "assets/products/S107/color-olive.webp",

@@ -61,7 +61,7 @@
 
   initStateFromCatalog();
 
-  const ASSET_VER = "20261231a";
+  const ASSET_VER = "20261231b";
 
   function assetUrl(relPath) {
     if (!relPath) return "";
@@ -131,12 +131,12 @@
     const appAr = p.category === "profile" ? "للدواليب الطويلة وغرف الملابس" : p.category === "classic" ? "للمطابخ الكلاسيكية والفاخرة" : "لخزائن المطبخ والدواليب العصرية";
 
     if (state.lang === "ar") {
-      return `مقابض خزانة المطبخ والدواليب ${p.name.ar} موديل ${p.code} باللون ${finishLabel} من مجموعة صارم الصناعية ${appAr}`;
+      return `مقبض صارم موديل ${p.code} — ${finishLabel}`;
     }
     if (state.lang === "en") {
-      return `Sarem Industrial Group ${p.name.en} (${p.code}) in ${finishLabel} PVD plating for ${appEn}`;
+      return `SAREM cabinet handle ${p.code} — ${finishLabel}`;
     }
-    return `دستگیره صارم مدل ${p.code} (${p.shortTag.fa}) با آبکاری ${finishLabel} گروه صنعتی صارم مناسب ${appFa}`;
+    return `دستگیره صارم مدل ${p.code} — ${finishLabel}`;
   }
 
   function renderVisualForColor(code, colorKey, eager = false) {
@@ -347,7 +347,7 @@
           ? `${pColors.length} ألوان`
           : state.lang === "fa"
             ? `${pColors.length} رنگ`
-            : `${pColors.length} finishes`;
+            : `${pColors.length} ${pColors.length === 1 ? "finish" : "finishes"}`;
     const href = productPageUrl(p.code);
 
     const swatchesHtml = pColors
@@ -436,7 +436,7 @@
               ? `${count} موديلاً`
               : state.lang === "fa"
                 ? `${count} مدل تولیدی`
-                : `${count} models`;
+                : `${count} ${count === 1 ? "model" : "models"}`;
           return `
             <a href="products/?cat=${key}" class="home-cat-card">
               <strong>${cats[key]}</strong>
@@ -468,10 +468,26 @@
 
     const totalCount = visibleProducts.length;
     const totalFa = totalCount.toLocaleString("fa-IR");
+    const uniqueColors = new Set();
+    visibleProducts.forEach((p) => (p.colors || []).forEach((c) => uniqueColors.add(c)));
+    const totalColors = uniqueColors.size;
+    const totalColorsFa = totalColors.toLocaleString("fa-IR");
+
     const statModelsEl = document.querySelector('[data-i18n="home.statModels"]');
     if (statModelsEl) statModelsEl.textContent = state.lang === "en" ? String(totalCount) : totalFa;
+    const statColorsEl = document.querySelector('[data-i18n="home.statColors"]');
+    if (statColorsEl) statColorsEl.textContent = state.lang === "en" ? String(totalColors) : totalColorsFa;
+    const ctaCatalogEl = document.querySelector('[data-i18n="home.ctaCatalog"]');
+    if (ctaCatalogEl) {
+      ctaCatalogEl.textContent =
+        state.lang === "en"
+          ? `Browse All ${totalCount} Products`
+          : state.lang === "ar"
+            ? `استعراض أرشيف ${totalCount} موديلاً`
+            : `مشاهده آرشیو ${totalFa} محصول`;
+    }
     const viewAllEl = document.querySelector('[data-i18n="home.viewAllProducts"]');
-    if (viewAllEl && totalCount !== 31) {
+    if (viewAllEl) {
       viewAllEl.textContent =
         state.lang === "en"
           ? `View All ${totalCount} SAREM Models`
@@ -1464,6 +1480,28 @@
         animateSwap(document.getElementById("detailMainSvg"));
       }
     });
+  }
+
+  // ---- Agents Short Request Form (WhatsApp / Telegram) ----
+  const agentWaBtn = document.getElementById("agentSendWhatsapp");
+  const agentTgBtn = document.getElementById("agentSendTelegram");
+  if (agentWaBtn || agentTgBtn) {
+    const buildAgentMsg = () => {
+      const region = (document.getElementById("agentReqRegion")?.value || "").trim() || "نامشخص";
+      const reqType = (document.getElementById("agentReqType")?.value || "").trim() || "خرید عمده";
+      const phone = (document.getElementById("agentReqPhone")?.value || "").trim() || "نامشخص";
+      return `سلام وقت بخیر، درخواست ${reqType} از سایت گروه صنعتی صارم\nاستان/کشور: ${region}\nشماره تماس: ${phone}`;
+    };
+    if (agentWaBtn) {
+      agentWaBtn.addEventListener("click", () => {
+        window.open(`https://wa.me/989121200508?text=${encodeURIComponent(buildAgentMsg())}`, "_blank", "noopener,noreferrer");
+      });
+    }
+    if (agentTgBtn) {
+      agentTgBtn.addEventListener("click", () => {
+        window.open("https://t.me/dastgire_sarem", "_blank", "noopener,noreferrer");
+      });
+    }
   }
 
   injectThemeAndChrome();
