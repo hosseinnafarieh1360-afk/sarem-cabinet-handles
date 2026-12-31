@@ -1,0 +1,13 @@
+# Clean canonical 301 redirects (supported by Netlify / Cloudflare Pages)
+# Note: GitHub Pages does not execute _redirects; JS redirect shims are included for ?cat= queries.
+/index.html / 301
+/products/index.html /products/ 301
+/agents/index.html /agents/ 301
+/about/index.html /about/ 301
+/contact/index.html /contact/ 301
+/products/ cat=linear /products/linear/ 301
+/products/ cat=classic /products/classic/ 301
+/products/ cat=recessed /products/recessed/ 301
+/products/ cat=knobs /products/knobs/ 301
+/products/ cat=profile /products/profile/ 301
+/products/*/index.html /products/:splat/ 301

@@ -10,11 +10,11 @@
 - **Contact (`/contact/`)**: اطلاعات تماس مستقیم، واتساپ، تلگرام، اینستاگرام و سوالات متداول
 
 ## Product Categories (5 Categories)
-- `/products/?cat=linear` — دستگیره خطی و دوپیچ (15 مدل)
-- `/products/?cat=classic` — دستگیره کلاسیک و سنگی (3 مدل)
-- `/products/?cat=recessed` — دستگیره توکار (2 مدل)
-- `/products/?cat=knobs` — دستگیره تک‌پیچ و دکمه‌ای (9 مدل)
-- `/products/?cat=profile` — دستگیره شاخه‌ای و پروفیلی سری V (10 مدل)
+- `/products/linear/` — دستگیره خطی و دوپیچ (15 مدل)
+- `/products/classic/` — دستگیره کلاسیک و سنگی (3 مدل)
+- `/products/recessed/` — دستگیره توکار (2 مدل)
+- `/products/knobs/` — دستگیره تک‌پیچ و دکمه‌ای (9 مدل)
+- `/products/profile/` — دستگیره شاخه‌ای و پروفیلی سری V (10 مدل)
 
 ## Company Overview
 - **Brand Name**: گروه صنعتی صارم (SAREM / SAREM CO. / مجموعة صارم الصناعية)

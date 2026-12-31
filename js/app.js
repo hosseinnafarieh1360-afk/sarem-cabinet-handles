@@ -23,7 +23,7 @@
   window.saremTrackEvent = trackEvent;
 
   const urlParams = new URLSearchParams(window.location.search);
-  const initialCat = urlParams.get("cat") || "all";
+  const initialCat = document.body.dataset.category || urlParams.get("cat") || "all";
   const paramLang = urlParams.get("lang");
   const savedLang = localStorage.getItem(STORAGE_LANG);
   const initialLang = ["fa", "en", "ar"].includes(paramLang)
@@ -1032,6 +1032,8 @@
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
     const mobileNav = document.getElementById("mobileNav");
     if (!mobileMenuBtn || !mobileNav) return;
+    mobileNav.hidden = !isOpen;
+    mobileNav.setAttribute("aria-hidden", isOpen ? "false" : "true");
     mobileNav.classList.toggle("open", isOpen);
     mobileMenuBtn.classList.toggle("is-open", isOpen);
     mobileMenuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
@@ -1099,6 +1101,8 @@
     const colorKey = p ? state.cardColors[p.code] || p.colors[0] : null;
     const waLink = document.getElementById("globalWhatsappLink");
     if (waLink) waLink.href = buildWhatsappUrl(code, colorKey);
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
     modal.classList.remove("hidden");
     document.body.style.overflow = "hidden";
   }
@@ -1107,6 +1111,8 @@
     const modal = document.getElementById("inquiryModal");
     if (!modal) return;
     modal.classList.add("hidden");
+    modal.hidden = true;
+    modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
 
@@ -1146,6 +1152,7 @@
       } else {
         langContainer.addEventListener("click", (e) => {
           const btn = e.target.closest(".topbar-lang-btn[data-lang], .lang-pill[data-lang]");
+          if (btn) e.preventDefault();
           let nextLang;
           if (btn && ["fa", "en", "ar"].includes(btn.dataset.lang)) {
             nextLang = btn.dataset.lang;
@@ -1158,6 +1165,12 @@
             localStorage.setItem(STORAGE_LANG, state.lang);
             applyLanguage();
           }
+          langContainer.querySelectorAll(".topbar-lang-btn[data-lang]").forEach((el) => {
+            const isAct = el.dataset.lang === state.lang;
+            el.classList.toggle("active", isAct);
+            if (isAct) el.setAttribute("aria-current", "page");
+            else el.removeAttribute("aria-current");
+          });
         });
       }
     }
