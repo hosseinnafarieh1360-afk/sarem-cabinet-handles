@@ -4537,3 +4537,143 @@ html[dir="ltr"] input[type="search"] {
   gap: 0.6rem;
   flex-wrap: wrap;
 }
+
+
+/* ==========================================================================
+   Hero Stats Padding & Overflow Fix, Equal-Height Grid, Fixed Swatches Row,
+   Round Eyebrow Dot & Responsive Tablet/Mobile Text Safety
+   ========================================================================== */
+
+/* 1. Hero Stats — Generous padding, zero overflow, clean 3-column grid */
+.hero-stats {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0.75rem !important;
+  width: 100% !important;
+  margin-top: 1.5rem !important;
+  align-items: stretch !important;
+}
+
+.hero-stats .stat-divider {
+  display: none !important;
+}
+
+.hero-stats .stat-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 0.3rem !important;
+  padding: 0.95rem 0.75rem !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  border-radius: 18px !important;
+  background: var(--card-glass-strong) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04) !important;
+  overflow: hidden !important;
+}
+
+.hero-stats .stat-value {
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem) !important;
+  line-height: 1.25 !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  margin: 0 !important;
+}
+
+.hero-stats .stat-label {
+  font-size: 11.5px !important;
+  line-height: 1.45 !important;
+  color: var(--text-muted) !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  display: block !important;
+}
+
+@media (max-width: 520px) {
+  .hero-stats {
+    grid-template-columns: 1fr !important;
+    gap: 0.55rem !important;
+  }
+  .hero-stats .stat-item {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    text-align: start !important;
+    padding: 0.8rem 1rem !important;
+  }
+}
+
+/* 2. Round Eyebrow Pill & Circular Gold Dot */
+.eyebrow-pill {
+  border-radius: 9999px !important;
+  padding: 0.35rem 0.95rem !important;
+}
+
+.gold-dot {
+  border-radius: 50% !important;
+  width: 7px !important;
+  height: 7px !important;
+  flex-shrink: 0 !important;
+}
+
+/* 3. Balanced Equal-Height Hero Grid & Fixed Showcase Swatch Height (no jump) */
+@media (min-width: 960px) {
+  .hero-grid {
+    align-items: stretch !important;
+  }
+  .hero-glass-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    height: 100% !important;
+  }
+  .hero-showcase,
+  .showcase-card {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+
+#heroSwatchesRow,
+.hero-swatches-row {
+  min-height: 88px !important;
+  align-content: flex-start !important;
+  justify-content: center !important;
+}
+
+/* 4. Balanced Hero CTA Buttons Row */
+.hero-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.65rem !important;
+  align-items: center !important;
+}
+
+/* 5. Safe Card Button & Text Wrapping on Tablet/Mobile */
+.card-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+}
+
+.card-actions > .btn,
+.card-actions > .btn-card {
+  flex: 1 1 auto !important;
+  text-align: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+}
+
+.card-title,
+.card-desc,
+.province-card,
+.dealer-card,
+.craft-card,
+.contact-card,
+.phone-box {
+  min-width: 0 !important;
+  overflow-wrap: break-word !important;
+}

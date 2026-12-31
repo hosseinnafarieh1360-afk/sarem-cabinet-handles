@@ -61,7 +61,7 @@
 
   initStateFromCatalog();
 
-  const ASSET_VER = "20261231b";
+  const ASSET_VER = "20261231c";
 
   function assetUrl(relPath) {
     if (!relPath) return "";
